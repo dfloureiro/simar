@@ -172,7 +172,12 @@ class Calendario(unittest.TestCase):
                 self.assertEqual(ler(escolha).count(b"BEGIN:VEVENT"), quantos, escolha)
             self.assertIn(b"DTSTART:20270104T090000Z", ler("Unhos"))
             self.assertTrue(all(len(linha) <= 75 for linha in ler("Unhos").split(b"\r\n")))
-            ler("Unhos").decode("utf-8")
+            self.assertIn("SUMMARY:Corte de água: Unhos", ler("Unhos").decode("utf-8"))
+            ingles = (Path(pasta) / "en" / nomes["Unhos"]).read_text("utf-8")
+            self.assertIn("X-WR-CALNAME:Water outages: Unhos", ingles)
+            self.assertIn("SUMMARY:Planned water outage: Unhos", ingles)
+            self.assertIn("DTSTART:20270104T090000Z", ingles)
+            self.assertEqual({f.name for f in (Path(pasta) / "en").iterdir()}, set(nomes.values()))
 
 
 class Recolha(unittest.TestCase):

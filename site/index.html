@@ -700,7 +700,7 @@
     painel.append(el("p", t("Junte ao seu calendário os cortes programados para {0}. As avarias não entram, porque o calendário pode demorar até um dia a atualizar.", nome)));
     function botao(texto, url) { var a = el("a", texto, "botao"); a.href = url; botoes.append(a); }
     if (cal[chave]) {
-      var url = new URL("calendario/" + cal[chave], location.href).href.replace(/^https?:/, "webcal:");
+      var url = new URL("calendario/" + (LINGUA === "en" ? "en/" : "") + cal[chave], location.href).href.replace(/^https?:/, "webcal:");
       botao(t("iPhone e Mac"), url);
       botao("Google Calendar", "https://calendar.google.com/calendar/r?cid=" + encodeURIComponent(url));
     }

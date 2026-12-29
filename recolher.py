@@ -291,8 +291,20 @@ def nome_ficheiro(zona):
     return re.sub(r"[^a-z]+", "-", limpar(zona)).strip("-") + ".ics"
 
 
-def calendario(nome, avisos):
+TEXTOS = {
+    "pt": {"tudo": "Cortes de água: Loures e Odivelas", "concelho": "Cortes de água: concelho de {}", "zona": "Cortes de água: {}",
+           "corte": "Corte de água: ", "falta": "Possível falta de água: ", "sem_zona": "ver aviso", "original": ""},
+    "en": {"tudo": "Water outages: Loures and Odivelas", "concelho": "Water outages: municipality of {}", "zona": "Water outages: {}",
+           "corte": "Planned water outage: ", "falta": "Possible water disruption: ", "sem_zona": "see notice",
+           "original": "Original notice, in Portuguese:\n\n"},
+}
+
+
+def calendario(nome, avisos, lingua="pt"):
     """Um calendário iCalendar com os cortes programados."""
+    textos = TEXTOS[lingua]
+    sufixo = "" if lingua == "pt" else "-" + lingua
+
     def escapar(s):
         return s.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
 
@@ -312,28 +324,33 @@ def calendario(nome, avisos):
               "REFRESH-INTERVAL;VALUE=DURATION:PT1H", "X-PUBLISHED-TTL:PT1H"]
     for a in avisos:
         for n, p in enumerate(a["periodos"]):
-            linhas += ["BEGIN:VEVENT", f"UID:simar-{a['id']}-{n}@simar-avisos", "DTSTAMP:" + utc(a["publicado"]),
+            linhas += ["BEGIN:VEVENT", f"UID:simar-{a['id']}-{n}{sufixo}@simar-avisos", "DTSTAMP:" + utc(a["publicado"]),
                        "DTSTART:" + utc(p["inicio"]), "DTEND:" + utc(p["fim"]),
-                       "SUMMARY:" + escapar(("Corte de água: " if a["corte"] else "Possível falta de água: ") + (", ".join(a["zonas"]) or "ver aviso")),
-                       "DESCRIPTION:" + escapar(a["texto"] + "\n\n" + a["link"]), "URL:" + a["link"], "END:VEVENT"]
+                       "SUMMARY:" + escapar(textos["corte" if a["corte"] else "falta"] + (", ".join(a["zonas"]) or textos["sem_zona"])),
+                       "DESCRIPTION:" + escapar(textos["original"] + a["texto"] + "\n\n" + a["link"]), "URL:" + a["link"], "END:VEVENT"]
     return "\r\n".join(map(dobrar, linhas + ["END:VCALENDAR"])) + "\r\n"
 
 
 def gravar_calendarios(pasta, avisos):
-    """Um ficheiro por localidade, um por concelho e um com tudo. Devolve {escolha na página: ficheiro}."""
-    pasta.mkdir(exist_ok=True)
-    escolhas = {"": ("Cortes de água: Loures e Odivelas", list(ZONAS), "todos.ics")}
+    """Um ficheiro por localidade, um por concelho e um com tudo, em português e, na subpasta en, em inglês.
+
+    Devolve {escolha na página: ficheiro}. O nome do ficheiro é igual nas duas línguas.
+    """
+    escolhas = {"": ("tudo", "", list(ZONAS), "todos.ics")}
     for concelho in ("Loures", "Odivelas"):
         zonas = [z for z in ZONAS if (z in DE_ODIVELAS) == (concelho == "Odivelas")]
-        escolhas["c:" + concelho] = (f"Cortes de água: concelho de {concelho}", zonas, "concelho-" + nome_ficheiro(concelho))
+        escolhas["c:" + concelho] = ("concelho", concelho, zonas, "concelho-" + nome_ficheiro(concelho))
     for zona in ZONAS:
-        escolhas[zona] = (f"Cortes de água: {zona}", [zona], nome_ficheiro(zona))
+        escolhas[zona] = ("zona", zona, [zona], nome_ficheiro(zona))
     ativos = [a for a in avisos if not a["concluido"]]
-    for nome, zonas, ficheiro in escolhas.values():
-        # Sem localidade reconhecida, o aviso vai para todos os calendários.
-        meus = [a for a in ativos if not a["zonas"] or set(a["zonas"]) & set(zonas)]
-        (pasta / ficheiro).write_bytes(calendario(nome, meus).encode())
-    return {escolha: ficheiro for escolha, (_, _, ficheiro) in escolhas.items()}
+    for lingua, destino in (("pt", pasta), ("en", pasta / "en")):
+        destino.mkdir(parents=True, exist_ok=True)
+        for tipo, local, zonas, ficheiro in escolhas.values():
+            # Sem localidade reconhecida, o aviso vai para todos os calendários.
+            meus = [a for a in ativos if not a["zonas"] or set(a["zonas"]) & set(zonas)]
+            nome = TEXTOS[lingua][tipo].format(local)
+            (destino / ficheiro).write_bytes(calendario(nome, meus, lingua).encode())
+    return {escolha: ficheiro for escolha, (_, _, _, ficheiro) in escolhas.items()}
 
 
 def recolher(site=SITE, obter=descarregar, agora=None):

@@ -8,6 +8,8 @@
 
 [![Recolha de avisos](https://github.com/dfloureiro/simar/actions/workflows/recolher.yml/badge.svg)](https://github.com/dfloureiro/simar/actions/workflows/recolher.yml)
 
+**Português** · [English](README.en.md)
+
 ### [Abrir o site →](https://dfloureiro.github.io/simar/)
 
 <img src="imagens/computador.png" height="420" alt="O site num computador: estado dos cortes, mapa das freguesias e lista de avisos">
