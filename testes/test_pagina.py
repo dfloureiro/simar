@@ -5,7 +5,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 PAGINA = (Path(__file__).resolve().parent.parent / "site" / "index.html").read_text("utf-8")
-SEM_TRADUCAO = {"SIMAR", "WhatsApp", "English", "EN", "OpenStreetMap", ".", "219 848 500", "933 030 301", "800 100 250"}
+SEM_TRADUCAO = {"SIMAR", "WhatsApp", "English", "EN", "Português", "PT", "Língua / Language", "OpenStreetMap", ".", "219 848 500", "933 030 301", "800 100 250"}
 
 
 class Textos(HTMLParser):

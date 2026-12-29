@@ -47,7 +47,10 @@
   h1 { font-size: 27px; line-height: 1; font-weight: 700; letter-spacing: 0; }
   header p { font-size: 14px; line-height: 1.35; color: var(--suave); margin-top: 3px; }
 
-  .lingua { flex: none; margin-left: auto; min-width: 48px; min-height: 44px; padding: 8px 12px; font: inherit; font-size: 15px; font-weight: 600; color: inherit; background: none; border: 1px solid var(--linha); border-radius: 12px; cursor: pointer; }
+  .lingua { flex: none; margin-left: auto; display: flex; gap: 2px; padding: 3px; background: var(--carta); border: 1px solid var(--linha); border-radius: 999px; }
+  .lingua button { min-width: 42px; min-height: 38px; padding: 0 10px; font: inherit; font-size: 14px; font-weight: 600; color: var(--suave); background: none; border: 0; border-radius: 999px; cursor: pointer; }
+  .lingua button[aria-pressed="true"] { color: var(--sobre); background: var(--cobalto); }
+  @media (hover: hover) { .lingua button[aria-pressed="false"]:hover { color: var(--tinta); background: var(--vidrado); } }
   .escolha { position: relative; }
   .escolha label { position: absolute; left: 17px; top: 9px; font-size: 13px; color: var(--suave); pointer-events: none; }
   .escolha select { appearance: none; -webkit-appearance: none; width: 100%; min-height: 64px; padding: 26px 48px 8px 16px; font: inherit; font-size: 18px; font-weight: 600; color: inherit;
@@ -143,7 +146,10 @@
       <h1>SIMAR</h1>
       <p>Cortes de água em Loures e Odivelas. Página não oficial.</p>
     </div>
-    <button type="button" class="lingua" id="lingua" lang="en" aria-label="English">EN</button>
+    <div class="lingua" id="lingua" role="group" aria-label="Língua / Language">
+      <button type="button" data-lingua="pt" lang="pt" aria-label="Português" title="Português">PT</button>
+      <button type="button" data-lingua="en" lang="en" aria-label="English" title="English">EN</button>
+    </div>
   </header>
 
   <div class="escolha">
@@ -413,10 +419,7 @@
       if (f.atributo) f.no.setAttribute(f.atributo, t(f.texto));
       else f.no.nodeValue = f.antes.replace(f.texto, function () { return t(f.texto); });
     });
-    var b = document.getElementById("lingua");
-    b.textContent = LINGUA === "en" ? "PT" : "EN";
-    b.setAttribute("aria-label", LINGUA === "en" ? "Português" : "English");
-    b.lang = LINGUA === "en" ? "pt" : "en";
+    document.querySelectorAll("#lingua button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.lingua === LINGUA); });
   }
   LINGUA = linguaInicial();
   traduzirFixos();
@@ -826,8 +829,10 @@
     if (s.selectedIndex < 0) s.value = "";
     s.addEventListener("change", function () { escolher(s.value); });
     $("procurar").addEventListener("input", procurarRua);
-    $("lingua").addEventListener("click", function () {
-      LINGUA = LINGUA === "en" ? "pt" : "en";
+    $("lingua").addEventListener("click", function (e) {
+      var nova = e.target.dataset.lingua;
+      if (!nova || nova === LINGUA) return;
+      LINGUA = nova;
       try { localStorage.setItem(CHAVE_LINGUA, LINGUA); } catch (e) {}
       traduzirFixos();
       montarLista();
