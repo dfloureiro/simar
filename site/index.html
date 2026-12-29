@@ -34,6 +34,7 @@
             --cobalto: #2f58c9; --vidrado: #22325f; --terracota: #c4501f; --terracota-claro: #43261f; --ocre: #8a5f10; }
   }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   html { -webkit-text-size-adjust: 100%; }
   body { margin: 0; background: var(--fundo); color: var(--tinta); font: 16px/1.5 "Avenir Next", Avenir, "Segoe UI Variable Text", "Segoe UI", Roboto, system-ui, sans-serif;
          padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
@@ -103,7 +104,6 @@
   .estado .botao { margin-top: 16px; }
   .estado .botao:focus-visible { outline-color: #fff; }
   .partilha { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
-  .partilha[hidden] { display: none; }
   .estado .partilha .botao { margin-top: 0; }
   .partilha textarea { width: 100%; padding: 10px 12px; font: inherit; font-size: 16px; color: var(--tinta); background: var(--carta); border: 0; border-radius: 12px; }
   .botoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
@@ -453,9 +453,10 @@
 
     desenharAvisos(v);
     desenharNumeros(sel, em);
-    partilha = n || proximo ? { titulo: $("resumo").querySelector("h2").textContent, linhas: linhas, zona: v } : null;
-    $("partilhar").hidden = !partilha;
-    if (!partilha) mostrarOpcoes(false);
+    // Sem cortes partilha-se o site: "sem cortes" deixaria de ser verdade quando alguém lesse a mensagem.
+    partilha = n || proximo ? { titulo: $("resumo").querySelector("h2").textContent, linhas: linhas, zona: v }
+      : { titulo: "Veja se há cortes de água" + em, linhas: null, zona: v };
+    $("partilhar").hidden = false;
 
     var passados = historico.filter(function (r) { return r.desapareceu && interessa(r.zonas, sel); }).reverse();
     seccao("historico", "Cortes anteriores", passados.slice(0, 8).map(function (r) {
@@ -557,7 +558,7 @@
   function textoPartilha() {
     var url = location.origin + location.pathname + (partilha.zona ? "?zona=" + encodeURIComponent(partilha.zona) : "");
     var agora = new Date();
-    return { url: url, texto: partilha.titulo + ". " + partilha.linhas.join(" ") + " (Visto a " +
+    return { url: url, texto: !partilha.linhas ? partilha.titulo : partilha.titulo + ". " + partilha.linhas.join(" ") + " (Visto a " +
       agora.toLocaleDateString("pt-PT", { timeZone: FUSO, day: "numeric", month: "numeric" }) + " às " + hora(agora) + ")" };
   }
   function mostrarOpcoes(abrir) {
