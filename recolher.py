@@ -125,7 +125,7 @@ def periodos(texto, publicado):
     t = re.sub(r"\([^)]*\)", " ", limpar(texto))
     t = re.sub(r"\s+", " ", t)
     hora, mes = r"(\d{1,2})h(\d{2})?", "|".join(MESES)
-    horas = rf"as {hora},?(?: e)? (?:as|ate as) {hora}"
+    horas = rf"(?:as|da|a) {hora},?(?: e)? (?:as|ate as) {hora}"
     achados = []
     for m in re.finditer(rf"{horas}[ ,–-]*(?:(?:de|no|do) )?dia (\d{{1,2}})(?: de)? ({mes})", t):
         achados.append((m[5], m[6], m[1], m[2], m[3], m[4]))
@@ -151,6 +151,10 @@ def periodos(texto, publicado):
     return [{"inicio": i, "fim": f} for i, f in sorted(resultado)]
 
 
+# Títulos dos avisos de água. Nem todos dizem "interrupção": há "constrangimentos", "rotura"…
+AVISO_AGUA = (r"interrupcao no abastecimento|^rotura|manutencao no reservatorio|"
+              r"\b(?:constrangimentos?|perturbac\w+|condicionamentos?|falta|suspensao|cortes?)\b.*\b(?:agua|abastecimento|rede)\b")
+OUTRO_AVISO = r"encerramento|balc(?:ao|oes)|tolerancia de ponto|tempo severo|esclarecimento|aviso a populacao"
 TIPO_VIA = r"(?:Rua|Avenida|Av\.|Praceta|Praça|Largo|Travessa|Alameda|Estrada|Escadinhas|Beco|Calçada)"
 
 
@@ -166,15 +170,21 @@ def ruas_em(texto):
     return ruas
 
 
-def ler_lixo(avisos, agora):
-    """Escolhe os avisos sobre a recolha de lixo que ainda valem."""
-    lixo = []
+def assunto(titulo):
+    """Diz de que trata um aviso: "agua", "lixo", "outro" ou None (notícias, concursos, campanhas)."""
+    t = limpar(titulo)
+    if re.search(r"recolha de (?:residuos|monos|lixo)", t):
+        return "lixo" if re.search(r"constrangimento|aviso|suspens|perturba|condicionad|greve", t) else None
+    return "agua" if re.search(AVISO_AGUA, t) else "outro" if re.search(OUTRO_AVISO, t) else None
+
+
+def ler_gerais(avisos, agora, qual):
+    """Escolhe os avisos de um assunto ("lixo" ou "outro") que ainda valem."""
+    escolhidos = []
     for aviso in avisos:
         titulo = texto_de(aviso["title"]["rendered"])
-        if not re.search(r"recolha de (?:residuos|monos|lixo)", limpar(titulo)):
+        if assunto(titulo) != qual:
             continue
-        if not re.search(r"constrangimento|aviso|suspens|perturba|condicionad|greve", limpar(titulo)):
-            continue  # campanhas e notícias
         texto = texto_de(aviso["content"]["rendered"])
         publicado = datetime.fromisoformat(aviso["date"]).replace(tzinfo=LISBOA)
         # Vale até ao último dia mencionado; sem datas, durante uma semana.
@@ -194,10 +204,10 @@ def ler_lixo(avisos, agora):
         t = limpar(titulo + "\n" + texto)
         motivo = ("greve" if "greve" in t else "Natal e Ano Novo" if "natal" in limpar(titulo)
                   else "mau tempo" if re.search(r"depressao|tempo severo|meteorolog", t) else None)
-        lixo.append({"id": aviso["id"], "titulo": titulo, "link": aviso["link"], "publicado": publicado.isoformat(),
-                     "motivo": motivo, "ultimo_dia": (fim - timedelta(days=1)).date().isoformat() if ultimo else None,
-                     "fim": fim.isoformat(), "texto": texto})
-    return lixo
+        escolhidos.append({"id": aviso["id"], "titulo": titulo, "link": aviso["link"], "publicado": publicado.isoformat(),
+                           "motivo": motivo, "ultimo_dia": (fim - timedelta(days=1)).date().isoformat() if ultimo else None,
+                           "fim": fim.isoformat(), "texto": texto})
+    return escolhidos
 
 
 def ler_programados(avisos, agora):
@@ -205,8 +215,9 @@ def ler_programados(avisos, agora):
     programados = []
     for aviso in avisos:
         titulo = texto_de(aviso["title"]["rendered"])
-        if "interrupcao no abastecimento" not in limpar(titulo):
+        if assunto(titulo) != "agua":
             continue
+        corte = "interrupcao no abastecimento" in limpar(titulo)
         texto = texto_de(aviso["content"]["rendered"])
         texto = re.split(r"\nEstamos a trabalhar, todos os dias", texto)[0]
         publicado = datetime.fromisoformat(aviso["date"]).replace(tzinfo=LISBOA)
@@ -215,10 +226,10 @@ def ler_programados(avisos, agora):
         if lidos:
             if max(datetime.fromisoformat(p["fim"]) for p in lidos) < agora:
                 continue
-        elif agora - publicado > timedelta(days=7):
-            continue  # sem data legível, só se mostra enquanto é recente
+        elif agora - publicado > timedelta(days=7 if corte else 3):
+            continue  # sem data legível, só se mostra enquanto é recente; uma rotura resolve-se depressa
         programados.append({
-            "id": aviso["id"], "titulo": titulo, "link": aviso["link"], "publicado": publicado.isoformat(),
+            "id": aviso["id"], "corte": corte, "titulo": titulo, "link": aviso["link"], "publicado": publicado.isoformat(),
             "zonas": zonas, "periodos": lidos, "ruas": ruas_em(texto), "texto": texto,
             "concluido": bool(re.search(r"totalmente restabelecido|trabalhos estao concluidos", limpar(texto))),
         })
@@ -303,7 +314,7 @@ def calendario(nome, avisos):
         for n, p in enumerate(a["periodos"]):
             linhas += ["BEGIN:VEVENT", f"UID:simar-{a['id']}-{n}@simar-avisos", "DTSTAMP:" + utc(a["publicado"]),
                        "DTSTART:" + utc(p["inicio"]), "DTEND:" + utc(p["fim"]),
-                       "SUMMARY:" + escapar("Corte de água: " + (", ".join(a["zonas"]) or "ver aviso")),
+                       "SUMMARY:" + escapar(("Corte de água: " if a["corte"] else "Possível falta de água: ") + (", ".join(a["zonas"]) or "ver aviso")),
                        "DESCRIPTION:" + escapar(a["texto"] + "\n\n" + a["link"]), "URL:" + a["link"], "END:VEVENT"]
     return "\r\n".join(map(dobrar, linhas + ["END:VCALENDAR"])) + "\r\n"
 
@@ -332,6 +343,7 @@ def recolher(site=SITE, obter=descarregar, agora=None):
     dados.setdefault("ativos", {"verificado": None, "erro": None, "cortes": [], "por_ler": []})
     dados.setdefault("programados", {"verificado": None, "erro": None, "avisos": []})
     dados.setdefault("lixo", [])
+    dados.setdefault("outros", [])
     dados.pop("localidades", None)
     dados["tentativa"] = agora_iso
 
@@ -344,9 +356,10 @@ def recolher(site=SITE, obter=descarregar, agora=None):
         dados["ativos"]["erro"] = f"{type(erro).__name__}: {erro}"
     try:
         publicados = json.loads(obter(URL_AVISOS))
-        avisos, lixo = ler_programados(publicados, agora), ler_lixo(publicados, agora)
+        avisos = ler_programados(publicados, agora)
+        lixo, outros = (ler_gerais(publicados, agora, qual) for qual in ("lixo", "outro"))
         dados["calendarios"] = gravar_calendarios(site / "calendario", avisos)
-        dados["lixo"] = lixo
+        dados["lixo"], dados["outros"] = lixo, outros
         dados["programados"] = {"verificado": agora_iso, "erro": None, "avisos": avisos}
     except Exception as erro:
         dados["programados"]["erro"] = f"{type(erro).__name__}: {erro}"

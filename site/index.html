@@ -199,7 +199,7 @@
   <main class="listas">
     <section id="ativos"></section>
     <section id="blocoProgramados">
-      <h2>Cortes programados</h2>
+      <h2>Cortes programados e avisos</h2>
       <div class="rua" id="rua" hidden>
         <label for="procurar">Procurar a minha rua</label>
         <input id="procurar" type="search" placeholder="Por exemplo, Rua da Liberdade" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
@@ -208,6 +208,7 @@
       <div id="programados"></div>
     </section>
     <section id="lixo"></section>
+    <section id="outros"></section>
     <section id="avisos"></section>
     <section>
       <h2>O que fazer</h2>
@@ -294,6 +295,8 @@
   }
   function hora(d) { return d.toLocaleTimeString("pt-PT", { timeZone: FUSO, hour: "2-digit", minute: "2-digit" }); }
   function quando(iso) { var d = new Date(iso); return dia(d) + " às " + hora(d); }
+  // Os títulos dos SIMAR vêm quase todos em maiúsculas.
+  function frase(t) { return t === t.toUpperCase() ? maiuscula(t.toLowerCase()) : t; }
   function maiuscula(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
   function periodo(p) {
     var a = new Date(p.inicio), b = new Date(p.fim), meiaNoite = hora(b) === "00:00" && b - a <= 864e5;
@@ -396,7 +399,7 @@
     } else {
       proximo = programados.filter(function (a) { return a.periodos.length; })[0];
       if (proximo) linhas.push("Próximo corte programado: " + periodo(proximo.periodos.filter(function (p) { return new Date(p.fim) > Date.now(); })[0]).replace(/^./, function (c) { return c.toLowerCase(); }) + ".");
-      else if (programados.length) linhas.push("Há um aviso programado sem data legível. Leia-o na lista.");
+      else if (programados.length) linhas.push("Mas há um aviso para esta zona. Leia-o na lista.");
       mostrarEstado("ok", "Sem cortes anunciados" + em, linhas);
     }
     var visto = dados.ativos.verificado;
@@ -433,10 +436,11 @@
       var li = el("li"), d = el("details"), link = el("a", "Abrir no site dos SIMAR");
       li.id = "aviso-" + a.id;
       li.append(el("b", a.zonas.length ? a.zonas.join(", ") : "Localidade por identificar"));
+      if (a.corte === false) li.append(el("span", frase(a.titulo)));
       a.periodos.forEach(function (p) { li.append(el("span", periodo(p))); });
-      if (!a.periodos.length) li.append(el("span", "Não consegui ler a data. Veja o aviso."));
+      if (!a.periodos.length) li.append(el("span", a.corte === false ? "Publicado " + quando(a.publicado) : "Não consegui ler a data. Veja o aviso."));
       if (/^https:\/\/www\.simar-louresodivelas\.pt\//.test(a.link)) link.href = a.link;
-      d.append(el("summary", "Ver ruas afetadas"), el("p", a.texto), link);
+      d.append(el("summary", (a.ruas || []).length ? "Ver ruas afetadas" : "Ler o aviso"), el("p", a.texto), link);
       li.append(d);
       return li;
     }), "Nenhum corte programado" + em + ".");
@@ -445,6 +449,15 @@
       var li = el("li"), d = el("details"), link = el("a", "Abrir no site dos SIMAR");
       li.append(el("b", "Possíveis falhas na recolha" + (a.motivo ? ": " + a.motivo : "")),
         el("span", a.ultimo_dia ? "Até " + new Date(a.ultimo_dia + "T12:00:00Z").toLocaleDateString("pt-PT", { timeZone: FUSO, day: "numeric", month: "long" }) : "Publicado " + dia(new Date(a.publicado))));
+      if (/^https:\/\/www\.simar-louresodivelas\.pt\//.test(a.link)) link.href = a.link;
+      d.append(el("summary", "Ler o aviso"), el("p", a.texto), link);
+      li.append(d);
+      return li;
+    }));
+
+    seccao("outros", "Outros avisos", (dados.outros || []).filter(function (a) { return new Date(a.fim) > Date.now(); }).map(function (a) {
+      var li = el("li"), d = el("details"), link = el("a", "Abrir no site dos SIMAR");
+      li.append(el("b", frase(a.titulo)), el("span", "Publicado " + quando(a.publicado)));
       if (/^https:\/\/www\.simar-louresodivelas\.pt\//.test(a.link)) link.href = a.link;
       d.append(el("summary", "Ler o aviso"), el("p", a.texto), link);
       li.append(d);

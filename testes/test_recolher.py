@@ -84,6 +84,9 @@ class Programados(unittest.TestCase):
         self.assertEqual(self.ler("ENTRE AS 10H E AS 20H DE DIA 14 DE DEZEMBRO E AS 10H E AS 15H DE DIA 15 DE DEZEMBRO"),
                          [("2026-12-14T10:00", "2026-12-14T20:00"), ("2026-12-15T10:00", "2026-12-15T15:00")])
 
+    def test_da_uma(self):
+        self.assertEqual(self.ler("DA 1H ÀS 6H DO DIA 24 DE JUNHO", "2026-06-23T09:00:00")[0][0][-5:], "01:00")
+
     def test_passagem_de_ano(self):
         self.assertEqual(self.ler("entre as 9h e as 12h de dia 4 de janeiro", "2026-12-29T09:00:00"), [("2027-01-04T09:00", "2027-01-04T12:00")])
 
@@ -107,7 +110,7 @@ class Programados(unittest.TestCase):
 
 class Lixo(unittest.TestCase):
     def ler(self, titulo, texto, publicado, agora=AGORA):
-        return r.ler_lixo([aviso(titulo, texto, publicado)], agora)
+        return r.ler_gerais([aviso(titulo, texto, publicado)], agora, "lixo")
 
     def test_validade(self):
         natal = "NATAL E ANO NOVO – CONSTRANGIMENTOS NA RECOLHA DE RESÍDUOS"
@@ -120,6 +123,36 @@ class Lixo(unittest.TestCase):
 
     def test_ignora_campanhas(self):
         self.assertEqual(self.ler("NOVA RECOLHA DE RESÍDUOS ORGÂNICOS", "a partir de hoje", "2026-12-28T10:00:00"), [])
+
+
+class Assuntos(unittest.TestCase):
+    def test_titulos_reais(self):
+        for titulo, esperado in {
+            "INTERRUPÇÃO NO ABASTECIMENTO DE ÁGUA- FRIELAS": "agua",
+            "CONSTRANGIMENTOS NO ABASTECIMENTO DE ÁGUA – ENCOSTA DO MOURIGO E PEDERNAIS ( FAMÕES)": "agua",
+            "ROTURA NA REDE DE ABASTECIMENTO DE ÁGUA – RUA CIDADE DE BRAGA | FRIELAS": "agua",
+            "Rotura – Interrupção no abastecimento de água": "agua",
+            "Constrangimentos no restabelecimento da rede após ocorrência de rotura- FAMÕES": "agua",
+            "Trabalhos de manutenção no Reservatório do Bairro do Casal da Silveira, Famões": "agua",
+            "AVISO À POPULAÇÃO – LOURES CONSTRANGIMENTOS NA RECOLHA DE RESÍDUOS VOLUMOSOS “MONOS”": "lixo",
+            "AVISO DE TEMPO SEVERO CONSTRANGIMENTOS NA RECOLHA DE RESÍDUOS URBANOS": "lixo",
+            "ENCERRAMENTO DE BALCÕES DE ATENDIMENTO": "outro",
+            "TOLERÂNCIA DE PONTO": "outro",
+            "ALERTA DE TEMPO SEVERO | DEPRESSÃO MARTA": "outro",
+            "NOTA DE ESCLARECIMENTO À POPULAÇÃO – QUALIDADE DA ÁGUA NOS CONCELHOS DE LOURES E ODIVELAS": "outro",
+            "TRÊS NOVAS VIATURAS REFORÇAM PIQUETE DE ÁGUA DOS SIMAR": None,
+            "COMUNICAÇÃO DE ROTURAS DE ÁGUA NA VIA PÚBLICA": None,
+            "SIMAR INVESTEM NA REDE DE ABASTECIMENTO DE ÁGUA COM INTERVENÇÃO QUE ATRAVESSA A LINHA DO NORTE": None,
+            "SIMAR RECEBEM SELO DE QUALIDADE EXEMPLAR DA ÁGUA PARA CONSUMO HUMANO 2026": None,
+            "PROCEDIMENTOS CONCURSAIS EM FASE DE CANDIDATURA": None,
+        }.items():
+            self.assertEqual(r.assunto(titulo), esperado, titulo)
+
+    def test_rotura_sem_data(self):
+        rotura = aviso("ROTURA NA REDE DE ABASTECIMENTO DE ÁGUA – FRIELAS", "A reparar.", "2026-12-28T09:00:00")
+        lido = r.ler_programados([rotura], AGORA)[0]
+        self.assertEqual((lido["corte"], lido["zonas"], lido["periodos"]), (False, ["Frielas"], []))
+        self.assertEqual(r.ler_programados([dict(rotura, date="2026-12-24T09:00:00")], AGORA), [])
 
 
 class Calendario(unittest.TestCase):
