@@ -451,8 +451,8 @@
       return li;
     }));
 
-    desenharAvisos(v);
-    desenharNumeros(sel, em);
+    desenharAvisos(v, !programados.some(function (a) { return a.periodos.length; }));
+    desenharNumeros(sel);
     // Sem cortes partilha-se o site: "sem cortes" deixaria de ser verdade quando alguém lesse a mensagem.
     partilha = n || proximo ? { titulo: $("resumo").querySelector("h2").textContent, linhas: linhas, zona: v }
       : { titulo: "Veja se há cortes de água" + em, linhas: null, zona: v };
@@ -495,20 +495,21 @@
   }
 
   // ---- Calendário ----
-  function desenharAvisos(v) {
+  function desenharAvisos(v, vazio) {
     var s = $("avisos"), cal = dados.calendarios, chave = v;
     s.replaceChildren();
     if (!cal) return;
     var painel = el("div", "", "painel"), botoes = el("div", "", "botoes");
     if (v.slice(0, 2) === "f:") chave = DE_ODIVELAS.indexOf(v.slice(2)) >= 0 ? "c:Odivelas" : "c:Loures";
     var nome = !chave ? "Loures e Odivelas" : chave.slice(0, 2) === "c:" ? "o concelho de " + chave.slice(2) : chave;
-    painel.append(el("p", "Junte ao seu calendário os cortes programados para " + nome + ". O calendário pode demorar até um dia a atualizar."));
+    painel.append(el("p", "Junte ao seu calendário os cortes programados para " + nome + ". As avarias não entram, porque o calendário pode demorar até um dia a atualizar."));
     function botao(texto, url) { var a = el("a", texto, "botao"); a.href = url; botoes.append(a); }
     if (cal[chave]) {
       var url = new URL("calendario/" + cal[chave], location.href).href.replace(/^https?:/, "webcal:");
       botao("iPhone e Mac", url);
       botao("Google Calendar", "https://calendar.google.com/calendar/r?cid=" + encodeURIComponent(url));
     }
+    if (vazio) painel.append(el("p", "Agora não há nenhum, por isso o calendário começa vazio."));
     painel.append(botoes);
     s.append(el("h2", "Ser avisado"), painel);
   }
@@ -518,19 +519,14 @@
   function tempo(r) { return (new Date(r.desapareceu) - new Date(r.visto_primeiro)) / 6e4; }
   // Só se confia na duração se não houve uma falha longa na recolha quando o corte acabou.
   function medido(r) { return r.visto_ultimo && new Date(r.desapareceu) - new Date(r.visto_ultimo) < 2 * 36e5; }
-  function desenharNumeros(sel, em) {
+  function desenharNumeros(sel) {
     var s = $("numeros");
     s.replaceChildren();
-    if (!historico.length) return;
     var acabados = historico.filter(function (r) { return r.desapareceu && interessa(r.zonas, sel); });
+    if (acabados.length < MIN_CORTES) return;  // com poucos cortes, os números não dizem nada
     var painel = el("div", "", "painel");
     var desde = new Date(historico[0].visto_primeiro).toLocaleDateString("pt-PT", { timeZone: FUSO, day: "numeric", month: "long", year: "numeric" });
     s.append(el("h2", "Em números"), painel);
-    if (acabados.length < MIN_CORTES) {
-      painel.append(el("p", "Ainda há poucos dados" + em + ": " + (acabados.length === 1 ? "1 corte terminado" : acabados.length + " cortes terminados") +
-        " desde " + desde + ". Os números aparecem a partir de " + MIN_CORTES + "."));
-      return;
-    }
     var duracoes = acabados.filter(medido).map(tempo).sort(function (a, b) { return a - b; });
     var comHora = acabados.filter(function (r) { return medido(r) && r.previsoes[0]; });
     // Meia hora de tolerância, porque a lista só é lida de vez em quando.
