@@ -72,6 +72,12 @@ python3 -m unittest discover testes
 
 Encontrou um erro ou tem uma ideia? [Abra uma issue](https://github.com/dfloureiro/simar/issues).
 
+## Apoiar
+
+Se este site lhe for útil, pode apoiar o meu trabalho no Liberapay:
+
+<a href="https://liberapay.com/dfloureiro/donate"><img alt="Doar através do Liberapay" src="https://liberapay.com/assets/widgets/donate.svg"></a>
+
 ## Créditos
 
 Avisos: [SIMAR de Loures e Odivelas](https://www.simar-louresodivelas.pt/). Limites das freguesias: © colaboradores do [OpenStreetMap](https://www.openstreetmap.org/copyright).
