@@ -38,8 +38,13 @@ class Ativos(unittest.TestCase):
     def test_vazio_nao_tem_cortes(self):
         self.assertEqual(r.ler_ativos(pagina("")), ([], []))
 
+    def test_frase_real_sem_cortes(self):
+        self.assertEqual(r.ler_ativos(pagina("Não existe ocorrência de interrupção no abastecimento de água")), ([], []))
+
     def test_texto_desconhecido_nao_desaparece(self):
-        self.assertEqual(r.ler_ativos(pagina("Falta de água em Unhos")), ([], ["Falta de água em Unhos"]))
+        for texto in ("Falta de água em Unhos", "Sem água em Unhos por interrupção no abastecimento",
+                      "Não há interrupção no abastecimento de água em Loures, exceto em Unhos"):
+            self.assertEqual(r.ler_ativos(pagina(texto)), ([], [texto]))
 
     def test_pagina_mudada_da_erro(self):
         with self.assertRaises(r.FormatoDesconhecido):

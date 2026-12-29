@@ -102,7 +102,9 @@ def ler_ativos(pagina):
         local = re.search(r"na freguesia d[aeo]s? (.+?) na zona d[aeo]s? (.+?)"
                           r"(?=\s*(?:\.\s|\.$|com previs|prev[êe]-se|$))", texto, re.I)
         if not local:
-            if not re.search(r"\b(?:nao ha|nao existem|sem|nenhuma)\b.*interrup", limpar(texto)):
+            # Sem cortes, os SIMAR escrevem "Não existe ocorrência de interrupção no abastecimento de água".
+            if not re.match(r"(?:de momento,? )?nao (?:ha|existem?|se registam?) (?:qualquer |quaisquer |nenhuma )?"
+                            r"(?:ocorrencias? de )?interrup\w+ no abastecimento(?: de agua)?\.?$", limpar(texto)):
                 por_ler.append(texto)
             continue
         freguesia, zona = local.group(1).strip(), local.group(2).strip()
