@@ -474,9 +474,7 @@
     var passados = historico.filter(function (r) { return r.desapareceu && interessa(r.zonas, sel); }).reverse();
     seccao("historico", "Cortes anteriores", passados.slice(0, 8).map(function (r) {
       var li = el("li");
-      li.append(el("b", nomeLocal(r)), el("span", maiuscula(dia(new Date(r.visto_primeiro))) + ", " + (medido(r)
-        ? "cerca de " + duracao(tempo(r)) + " na lista dos SIMAR"
-        : "duração desconhecida")));
+      li.append(el("b", nomeLocal(r)), el("span", maiuscula(dia(new Date(r.visto_primeiro))) + ", " + quantoDurou(r)));
       return li;
     }));
   }
@@ -532,6 +530,14 @@
   function tempo(r) { return (new Date(r.desapareceu) - new Date(r.visto_primeiro)) / 6e4; }
   // Só se confia na duração se não houve uma falha longa na recolha quando o corte acabou.
   function medido(r) { return r.visto_ultimo && new Date(r.desapareceu) - new Date(r.visto_ultimo) < 2 * 36e5; }
+  function quantoDurou(r) {
+    var max = duracao(tempo(r)), min = (new Date(r.visto_ultimo) - new Date(r.visto_primeiro)) / 6e4;
+    if (medido(r)) return "cerca de " + max + " na lista dos SIMAR";
+    if (!r.visto_ultimo) return "duração desconhecida";
+    // A recolha falhou quando o corte acabou: só se sabe entre que leituras foi.
+    if (min < 15) return "no máximo " + max + " na lista dos SIMAR";
+    return (duracao(min) === max ? "cerca de " : "entre " + duracao(min) + " e ") + max + " na lista dos SIMAR";
+  }
   function desenharNumeros(sel) {
     var s = $("numeros");
     s.replaceChildren();
