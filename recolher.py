@@ -152,7 +152,7 @@ def periodos(texto, publicado):
 
 
 # Títulos dos avisos de água. Nem todos dizem "interrupção": há "constrangimentos", "rotura"…
-AVISO_AGUA = (r"interrupcao no abastecimento|^rotura|manutencao no reservatorio|"
+AVISO_AGUA = (r"interrupcao no abastecimento|^rotura|reparacao d[aeo]s? roturas?|manutencao no reservatorio|"
               r"\b(?:constrangimentos?|perturbac\w+|condicionamentos?|falta|suspensao|cortes?)\b.*\b(?:agua|abastecimento|rede)\b")
 OUTRO_AVISO = r"encerramento|balc(?:ao|oes)|tolerancia de ponto|tempo severo|esclarecimento|aviso a populacao"
 TIPO_VIA = r"(?:Rua|Avenida|Av\.|Praceta|Praça|Largo|Travessa|Alameda|Estrada|Escadinhas|Beco|Calçada)"

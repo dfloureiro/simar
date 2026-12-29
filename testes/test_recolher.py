@@ -132,6 +132,8 @@ class Assuntos(unittest.TestCase):
             "CONSTRANGIMENTOS NO ABASTECIMENTO DE ÁGUA – ENCOSTA DO MOURIGO E PEDERNAIS ( FAMÕES)": "agua",
             "ROTURA NA REDE DE ABASTECIMENTO DE ÁGUA – RUA CIDADE DE BRAGA | FRIELAS": "agua",
             "Rotura – Interrupção no abastecimento de água": "agua",
+            "ATUALIZAÇÃO – Reparação de Rotura – PRIOR VELHO.": "agua",
+            "Novo Canal para Comunicação de Roturas na via pública": None,
             "Constrangimentos no restabelecimento da rede após ocorrência de rotura- FAMÕES": "agua",
             "Trabalhos de manutenção no Reservatório do Bairro do Casal da Silveira, Famões": "agua",
             "AVISO À POPULAÇÃO – LOURES CONSTRANGIMENTOS NA RECOLHA DE RESÍDUOS VOLUMOSOS “MONOS”": "lixo",
