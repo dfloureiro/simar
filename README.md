@@ -81,3 +81,9 @@ Se este site lhe for útil, pode apoiar o meu trabalho no Liberapay:
 ## Créditos
 
 Avisos: [SIMAR de Loures e Odivelas](https://www.simar-louresodivelas.pt/). Limites das freguesias: © colaboradores do [OpenStreetMap](https://www.openstreetmap.org/copyright).
+
+## Licença
+
+© 2026 Diogo Loureiro. Todos os direitos reservados. O código está visível por transparência. Se o quiser usar, [fale comigo](https://github.com/dfloureiro/simar/issues).
+
+Isto não abrange os avisos, que são dos SIMAR, nem os limites das freguesias, que vêm do OpenStreetMap com a [licença ODbL](https://opendatacommons.org/licenses/odbl/).
