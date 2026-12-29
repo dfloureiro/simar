@@ -1,0 +1,178 @@
+import json
+import sys
+import tempfile
+import unittest
+from datetime import datetime
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import recolher as r
+
+AGORA = datetime(2026, 12, 29, 12, 30, tzinfo=r.LISBOA)
+
+
+def pagina(conteudo):
+    return ('<div><img src="/wp-content/uploads/2023/11/interrupcoes-002.jpg" alt="x"></div>\n'
+            f'<div style="padding-top: 50px;">{conteudo}</div>')
+
+
+def corte(zona, fim, freguesia="Camarate"):
+    return (f"Interrupção no abastecimento de água na freguesia de {freguesia} na zona de {zona}  "
+            f"com previsão de conclusão no dia {fim}<br><br>")
+
+
+def aviso(titulo, texto, data="2026-12-28T09:00:00"):
+    return {"id": 1, "date": data, "link": "https://www.simar-louresodivelas.pt/x",
+            "title": {"rendered": titulo}, "content": {"rendered": f"<p>{texto}</p>"}}
+
+
+class Ativos(unittest.TestCase):
+    def test_formatos_reais(self):
+        cortes, por_ler = r.ler_ativos(pagina(
+            "Interrupção no abastecimento de água na freguesia de Camarate na zona de Camarate. Dada a complexidade "
+            "técnica da resolução, prevê-se a conclusão no dia 29-12-2026 às 16h<br><br>" + corte("Camarate", "29-12-2026 às 13h")))
+        self.assertEqual([c["fim_previsto"][:16] for c in cortes], ["2026-12-29T16:00", "2026-12-29T13:00"])
+        self.assertEqual([c["zonas"] for c in cortes], [["Camarate"]] * 2)
+        self.assertEqual(por_ler, [])
+
+    def test_vazio_nao_tem_cortes(self):
+        self.assertEqual(r.ler_ativos(pagina("")), ([], []))
+
+    def test_texto_desconhecido_nao_desaparece(self):
+        self.assertEqual(r.ler_ativos(pagina("Falta de água em Unhos")), ([], ["Falta de água em Unhos"]))
+
+    def test_pagina_mudada_da_erro(self):
+        with self.assertRaises(r.FormatoDesconhecido):
+            r.ler_ativos("<html>manutenção</html>")
+
+    def test_odivelas(self):
+        self.assertEqual(r.ler_ativos(pagina(corte("Serra da Luz", "29-12-2026 às 13h", "Pontinha")))[0][0]["zonas"], ["Pontinha"])
+
+
+class Localidades(unittest.TestCase):
+    def test_variantes(self):
+        for texto, esperado in {
+            "STº ANTÓNIO DOS CAVALEIROS": "Santo António dos Cavaleiros",
+            "Sto. António dos Cavaleiros": "Santo António dos Cavaleiros",
+            "URB.CASAL DO MONTE – SANTO ANTÓNIO DOS CAVALEIROS": "Santo António dos Cavaleiros",
+            "S. JOÃO DA TALHA": "São João da Talha",
+            "SANTA IRIA DE AZOIA": "Santa Iria de Azóia",
+            "Urbanização da Portela": "Portela",
+            "PÓVOA DE STO. ADRIÃO": "Póvoa de Santo Adrião",
+            "Freguesia de Odivelas": "Odivelas",
+        }.items():
+            self.assertEqual(r.zonas_em(texto), [esperado], texto)
+
+    def test_nomes_de_ruas_e_rodape_nao_contam(self):
+        self.assertEqual(r.zonas_em("Rua Cidade de Loures, Avenida de Moscavide\nnos concelhos de Loures e Odivelas\nOs SIMAR de Loures e Odivelas"), [])
+
+
+class Programados(unittest.TestCase):
+    def ler(self, texto, publicado="2026-10-20T09:00:00"):
+        return [(p["inicio"][:16], p["fim"][:16]) for p in r.periodos(texto, datetime.fromisoformat(publicado))]
+
+    def test_periodos(self):
+        self.assertEqual(self.ler("ENTRE AS 8H30 E AS 16H DE DIA 12 DE NOVEMBRO (5ª FEIRA)"), [("2026-11-12T08:30", "2026-11-12T16:00")])
+        self.assertEqual(self.ler("Das 9h às 13h do dia 5 de novembro"), [("2026-11-05T09:00", "2026-11-05T13:00")])
+        self.assertEqual(self.ler("ENTRE AS 8H E AS 24H DE DIA 22 DE OUTUBRO"), [("2026-10-22T08:00", "2026-10-23T00:00")])
+        self.assertEqual(self.ler("das 10h do dia 3 de novembro, às 02h do dia 4 de novembro"), [("2026-11-03T10:00", "2026-11-04T02:00")])
+        self.assertEqual(self.ler("ENTRE AS 10H E AS 20H DE DIA 14 DE DEZEMBRO E AS 10H E AS 15H DE DIA 15 DE DEZEMBRO"),
+                         [("2026-12-14T10:00", "2026-12-14T20:00"), ("2026-12-15T10:00", "2026-12-15T15:00")])
+
+    def test_passagem_de_ano(self):
+        self.assertEqual(self.ler("entre as 9h e as 12h de dia 4 de janeiro", "2026-12-29T09:00:00"), [("2027-01-04T09:00", "2027-01-04T12:00")])
+
+    def test_escolha(self):
+        titulo = "INTERRUPÇÃO NO ABASTECIMENTO DE ÁGUA – "
+        futuro, passado = "Entre as 9h e as 12h de dia 4 de janeiro", "Entre as 9h e as 12h de dia 28 de dezembro"
+        ler = lambda *a: r.ler_programados([aviso(*a)], AGORA)
+        self.assertEqual(ler(titulo + "UNHOS", futuro)[0]["zonas"], ["Unhos"])
+        self.assertEqual(ler(titulo + "UNHOS", passado), [])
+        self.assertEqual(ler(titulo + "RAMADA", futuro)[0]["zonas"], ["Ramada"])
+        self.assertEqual(ler(titulo + "BAIRRO NOVO", futuro)[0]["zonas"], [])  # desconhecido: mostra-se
+        self.assertEqual(ler(titulo + "UNHOS", "Hoje, sem hora")[0]["periodos"], [])
+        self.assertEqual(ler("CONCURSO PÚBLICO", futuro), [])
+
+
+    def test_ruas(self):
+        self.assertEqual(r.ruas_em("BAIRRO X – Rua da Graça, Rua Dr. Agostinho Neto e Praceta João Villaret (nº 2, 4).\n"
+                                   "Avenida da República nº 10; Lote 32"),
+                         ["Rua da Graça", "Rua Dr. Agostinho Neto", "Praceta João Villaret", "Avenida da República"])
+
+
+class Lixo(unittest.TestCase):
+    def ler(self, titulo, texto, publicado, agora=AGORA):
+        return r.ler_lixo([aviso(titulo, texto, publicado)], agora)
+
+    def test_validade(self):
+        natal = "NATAL E ANO NOVO – CONSTRANGIMENTOS NA RECOLHA DE RESÍDUOS"
+        a = self.ler(natal, "nos dias 25 de dezembro e 1 de janeiro não haverá recolha", "2026-12-22T11:52:00")[0]
+        self.assertEqual((a["motivo"], a["ultimo_dia"]), ("Natal e Ano Novo", "2027-01-01"))
+        greve = "CONSTRANGIMENTOS NA RECOLHA DE RESÍDUOS URBANOS – POR MOTIVOS DE GREVE"
+        self.assertEqual(self.ler(greve, "dias 27 e 28 de dezembro", "2026-12-26T10:00:00"), [])
+        self.assertEqual(self.ler(greve, "dia 29 de dezembro", "2026-12-26T10:00:00")[0]["motivo"], "greve")
+        self.assertIsNone(self.ler("AVISO – RECOLHA DE MONOS", "na próxima semana", "2026-12-26T10:00:00")[0]["ultimo_dia"])
+
+    def test_ignora_campanhas(self):
+        self.assertEqual(self.ler("NOVA RECOLHA DE RESÍDUOS ORGÂNICOS", "a partir de hoje", "2026-12-28T10:00:00"), [])
+
+
+class Calendario(unittest.TestCase):
+    def test_ficheiros(self):
+        avisos = r.ler_programados([aviso("INTERRUPÇÃO NO ABASTECIMENTO DE ÁGUA – UNHOS", "Entre as 9h e as 12h de dia 4 de janeiro: " + "Rua Ção, " * 20)], AGORA)
+        with tempfile.TemporaryDirectory() as pasta:
+            nomes = r.gravar_calendarios(Path(pasta), avisos)
+            ler = lambda escolha: (Path(pasta) / nomes[escolha]).read_bytes()
+            self.assertEqual(len(set(nomes.values())), len(r.ZONAS) + 3)
+            for escolha, quantos in {"": 1, "c:Loures": 1, "Unhos": 1, "c:Odivelas": 0, "Loures": 0}.items():
+                self.assertEqual(ler(escolha).count(b"BEGIN:VEVENT"), quantos, escolha)
+            self.assertIn(b"DTSTART:20270104T090000Z", ler("Unhos"))
+            self.assertTrue(all(len(linha) <= 75 for linha in ler("Unhos").split(b"\r\n")))
+            ler("Unhos").decode("utf-8")
+
+
+class Recolha(unittest.TestCase):
+    def setUp(self):
+        self.pasta = tempfile.TemporaryDirectory()
+        self.addCleanup(self.pasta.cleanup)
+        self.site = Path(self.pasta.name)
+
+    def correr(self, conteudo, minuto, avisos="[]"):
+        def obter(url):
+            valor = conteudo if url == r.URL_ATIVOS else avisos
+            if isinstance(valor, Exception):
+                raise valor
+            return valor
+        return r.recolher(self.site, obter, AGORA.replace(minute=minuto))
+
+    def historico(self):
+        return json.loads((self.site / "historico.json").read_text("utf-8"))
+
+    def test_ciclo_de_vida(self):
+        self.correr(pagina(corte("A", "29-12-2026 às 13h") + corte("A", "29-12-2026 às 16h")), 0)
+        d = self.correr(pagina(corte("A", "29-12-2026 às 18h") + corte("A", "29-12-2026 às 13h")), 15)
+        self.assertEqual([len(x["previsoes"]) for x in self.historico()], [1, 2])
+        self.assertTrue(all(c["visto_primeiro"].startswith("2026-12-29T12:00") for c in d["ativos"]["cortes"]))
+        self.correr(pagina(""), 30)
+        self.assertTrue(all(x["desapareceu"].startswith("2026-12-29T12:30") for x in self.historico()))
+        self.assertTrue(all(x["visto_ultimo"].startswith("2026-12-29T12:15") for x in self.historico()))
+        self.correr(pagina(corte("A", "29-12-2026 às 20h")), 45)
+        self.assertEqual(len(self.historico()), 3)
+
+    def test_falha_nao_fecha_cortes_nem_avanca_a_hora(self):
+        self.correr(pagina(corte("A", "29-12-2026 às 13h")), 0)
+        for mau in (OSError("sem rede"), "<html>outra coisa</html>"):
+            d = self.correr(mau, 15)
+            self.assertEqual(len(d["ativos"]["cortes"]), 1)
+            self.assertTrue(d["ativos"]["verificado"].startswith("2026-12-29T12:00"))
+            self.assertIsNotNone(d["ativos"]["erro"])
+            self.assertIsNone(self.historico()[0]["desapareceu"])
+
+    def test_fontes_independentes(self):
+        d = self.correr(pagina(""), 0, OSError("falhou"))
+        self.assertIsNone(d["ativos"]["erro"])
+        self.assertIsNone(d["programados"]["verificado"])
+
+
+if __name__ == "__main__":
+    unittest.main()

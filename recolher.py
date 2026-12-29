@@ -1,0 +1,363 @@
+#!/usr/bin/env python3
+"""Recolhe os avisos dos SIMAR (cortes de água e recolha de lixo) e atualiza os ficheiros em site/.
+
+    python3 recolher.py
+
+Só usa a biblioteca padrão. Se uma fonte falhar, os últimos dados dela ficam como estavam e a hora
+da última verificação não avança: a página mostra então que a informação pode estar desatualizada.
+"""
+import html
+import json
+import re
+import sys
+import unicodedata
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+SIMAR = "https://www.simar-louresodivelas.pt"
+URL_ATIVOS = SIMAR + "/index.php/roturas-com-texto"
+URL_AVISOS = SIMAR + "/wp-json/wp/v2/posts?per_page=50&_fields=id,date,title,link,content"
+SITE = Path(__file__).resolve().parent / "site"
+LISBOA = ZoneInfo("Europe/Lisbon")
+
+# Localidades de Loures e de Odivelas (as antigas freguesias, que é como os avisos as nomeiam).
+ZONAS = {
+    "Apelação": r"apelacao",
+    "Bobadela": r"bobadela",
+    "Bucelas": r"bucelas",
+    "Camarate": r"camarate",
+    "Fanhões": r"fanhoes",
+    "Frielas": r"frielas",
+    "Loures": r"loures",
+    "Lousa": r"lousa",
+    "Moscavide": r"moscavide",
+    "Portela": r"portela",
+    "Prior Velho": r"prior velho",
+    "Sacavém": r"sacavem",
+    "Santa Iria de Azóia": r"(?:santa|sta) iria(?: d[ae] azoia)?",
+    "Santo Antão do Tojal": r"(?:santo|sto) antao(?: do tojal)?",
+    "Santo António dos Cavaleiros": r"(?:santo|sto) antonio d[aeo]s? cavaleiros",
+    "São João da Talha": r"(?:sao|s) joao da talha",
+    "São Julião do Tojal": r"(?:sao|s) juliao(?: do tojal)?",
+    "Unhos": r"unhos",
+    # Odivelas
+    "Caneças": r"canecas",
+    "Famões": r"famoes",
+    "Odivelas": r"odivelas",
+    "Olival Basto": r"olival (?:de )?basto",
+    "Pontinha": r"pontinha",
+    "Póvoa de Santo Adrião": r"(?:povoa de )?(?:santo|sto) adriao",
+    "Ramada": r"ramada",
+}
+DE_ODIVELAS = ["Caneças", "Famões", "Odivelas", "Olival Basto", "Pontinha", "Póvoa de Santo Adrião", "Ramada"]
+VIAS = (r"\b(?:rua|r|avenida|av|praceta|praca|largo|travessa|alameda|estrada|escadinhas|beco|calcada)"
+        r"\b[^,;:.\n–-]*")
+MESES = {m: i for i, m in enumerate(
+    "janeiro fevereiro marco abril maio junho julho agosto setembro outubro novembro dezembro".split(), 1)}
+
+
+class FormatoDesconhecido(Exception):
+    """A página dos SIMAR mudou e já não se sabe ler."""
+
+
+def limpar(texto):
+    """Minúsculas, sem acentos nem ordinais; mantém as quebras de linha."""
+    texto = re.sub(r"\b(st)(?=[ºª])", r"\1o", texto, flags=re.I)  # Stº António
+    texto = texto.replace("º", "").replace("ª", "")
+    texto = unicodedata.normalize("NFD", texto)
+    texto = "".join(c for c in texto if unicodedata.category(c) != "Mn").lower()
+    return re.sub(r"[ \t\xa0]+", " ", texto)
+
+
+def texto_de(fragmento):
+    fragmento = re.sub(r"<(script|style)\b.*?</\1>", "", fragmento, flags=re.S | re.I)
+    fragmento = re.sub(r"<(?:br|/p|/div|/li|/h\d)\b[^>]*>", "\n", fragmento, flags=re.I)
+    texto = html.unescape(re.sub(r"<[^>]+>", "", fragmento)).replace("\xa0", " ")
+    linhas = (re.sub(r"\s+", " ", linha).strip() for linha in texto.split("\n"))
+    return "\n".join(linha for linha in linhas if linha)
+
+
+def zonas_em(texto):
+    """Devolve as localidades nomeadas no texto, sem contar nomes de ruas."""
+    texto = re.sub(r"\bs\. ?(?=joao|juliao)", "s ", limpar(texto))
+    texto = re.sub(r"\bst([ao])\. ?", r"st\1 ", texto)
+    # "nos concelhos de Loures e Odivelas" ou "os SIMAR de Loures e Odivelas" não dizem onde é o corte.
+    texto = re.sub(r"\b(?:concelhos?|municipios?|simar|servicos [^.\n]*?)(?: de)? (?:loures(?: e(?: de)? odivelas)?|odivelas)\b", " ", texto)
+    texto = re.sub(VIAS, " ", texto)
+    return [nome for nome, padrao in ZONAS.items() if re.search(rf"\b(?:{padrao})\b", texto)]
+
+
+def ler_ativos(pagina):
+    """Lê os cortes não programados. Devolve (cortes, textos que não se conseguiu interpretar)."""
+    bloco = re.search(r'interrupcoes-\d+\.jpg.*?</div>\s*<div[^>]*>(.*?)</div>', pagina, re.S)
+    if not bloco:
+        raise FormatoDesconhecido("não encontrei o bloco dos cortes na página dos SIMAR")
+    cortes, por_ler = [], []
+    for parte in re.split(r"(?:<br\s*/?>\s*){2,}", bloco.group(1)):
+        texto = re.sub(r"\s+", " ", texto_de(parte)).strip()
+        if not texto:
+            continue
+        local = re.search(r"na freguesia d[aeo]s? (.+?) na zona d[aeo]s? (.+?)"
+                          r"(?=\s*(?:\.\s|\.$|com previs|prev[êe]-se|$))", texto, re.I)
+        if not local:
+            if not re.search(r"\b(?:nao ha|nao existem|sem|nenhuma)\b.*interrup", limpar(texto)):
+                por_ler.append(texto)
+            continue
+        freguesia, zona = local.group(1).strip(), local.group(2).strip()
+        zonas = zonas_em(freguesia + "\n" + zona)
+        fim = re.search(r"dia (\d{1,2})-(\d{1,2})-(\d{4}) às (\d{1,2})[h:]?(\d{2})?", texto, re.I)
+        cortes.append({"freguesia": freguesia, "zona": zona, "zonas": zonas, "texto": texto,
+                       "fim_previsto": instante(*map(int, (fim[3], fim[2], fim[1], fim[4], fim[5] or 0))) if fim else None})
+    return cortes, por_ler
+
+
+def instante(ano, mes, dia, hora, minuto=0):
+    base = datetime(ano, mes, dia) + timedelta(hours=hora, minutes=minuto)  # aceita as 24h
+    return base.replace(tzinfo=LISBOA).isoformat()
+
+
+def periodos(texto, publicado):
+    """Extrai os períodos de um aviso programado, como "entre as 8h30 e as 16h de dia 12 de novembro"."""
+    t = re.sub(r"\([^)]*\)", " ", limpar(texto))
+    t = re.sub(r"\s+", " ", t)
+    hora, mes = r"(\d{1,2})h(\d{2})?", "|".join(MESES)
+    horas = rf"as {hora},?(?: e)? (?:as|ate as) {hora}"
+    achados = []
+    for m in re.finditer(rf"{horas}[ ,–-]*(?:(?:de|no|do) )?dia (\d{{1,2}})(?: de)? ({mes})", t):
+        achados.append((m[5], m[6], m[1], m[2], m[3], m[4]))
+    for m in re.finditer(rf"(\d{{1,2}}) de ({mes}),? (?:entre |d){horas}", t):
+        achados.append((m[1], m[2], m[3], m[4], m[5], m[6]))
+    achados = [(d, m, h1, m1, d, m, h2, m2) for d, m, h1, m1, h2, m2 in achados]
+    # "das 10h do dia 3 de novembro, às 2h do dia 4 de novembro"
+    dia = rf"[ ,–-]*(?:de|no|do) dia (\d{{1,2}}) de ({mes})"
+    for m in re.finditer(rf"as {hora}{dia},?(?: e)? (?:as|ate as) {hora}{dia}", t):
+        achados.append((m[3], m[4], m[1], m[2], m[7], m[8], m[5], m[6]))
+    resultado = set()
+    for dia1, mes1, h1, m1, dia2, mes2, h2, m2 in achados:
+        # O aviso não diz o ano: é o da publicação, ou o seguinte se o mês já ficou para trás.
+        ano1, ano2 = (publicado.year + (MESES[nome] < publicado.month - 6) for nome in (mes1, mes2))
+        try:
+            inicio = instante(ano1, MESES[mes1], int(dia1), int(h1), int(m1 or 0))
+            fim = instante(ano2, MESES[mes2], int(dia2), int(h2), int(m2 or 0))
+        except ValueError:
+            continue
+        if datetime.fromisoformat(fim) <= datetime.fromisoformat(inicio):  # por exemplo, das 22h às 6h
+            fim = (datetime.fromisoformat(fim) + timedelta(days=1)).isoformat()
+        resultado.add((inicio, fim))
+    return [{"inicio": i, "fim": f} for i, f in sorted(resultado)]
+
+
+TIPO_VIA = r"(?:Rua|Avenida|Av\.|Praceta|Praça|Largo|Travessa|Alameda|Estrada|Escadinhas|Beco|Calçada)"
+
+
+def ruas_em(texto):
+    """Lista as ruas nomeadas num aviso, sem os números de porta."""
+    abreviatura = r"\b(?:Dr|Dra|Prof|Eng|Gen|Sta|Sto|St|Av|[A-Z])\.\s?"
+    ruas = []
+    for m in re.finditer(rf"\b{TIPO_VIA}\s(?:{abreviatura}|[^,;:.\n(–])+", texto, re.I):
+        for rua in re.split(rf"\s+e\s+(?={TIPO_VIA}\s)", m[0], flags=re.I):
+            rua = re.sub(r"\s+(?:n[º.o]s?|lotes?|lt)\s*\d.*$", "", rua, flags=re.I).strip(" -")
+            if len(rua.split()) > 1 and rua not in ruas:
+                ruas.append(rua)
+    return ruas
+
+
+def ler_lixo(avisos, agora):
+    """Escolhe os avisos sobre a recolha de lixo que ainda valem."""
+    lixo = []
+    for aviso in avisos:
+        titulo = texto_de(aviso["title"]["rendered"])
+        if not re.search(r"recolha de (?:residuos|monos|lixo)", limpar(titulo)):
+            continue
+        if not re.search(r"constrangimento|aviso|suspens|perturba|condicionad|greve", limpar(titulo)):
+            continue  # campanhas e notícias
+        texto = texto_de(aviso["content"]["rendered"])
+        publicado = datetime.fromisoformat(aviso["date"]).replace(tzinfo=LISBOA)
+        # Vale até ao último dia mencionado; sem datas, durante uma semana.
+        ultimo = None
+        for dia, mes in re.findall(rf"\b(\d{{1,2}}) de ({'|'.join(MESES)})\b", limpar(titulo + "\n" + texto)):
+            try:
+                data = datetime(publicado.year + (MESES[mes] < publicado.month - 6), MESES[mes], int(dia), tzinfo=LISBOA)
+            except ValueError:
+                continue
+            ultimo = max(ultimo or data, data)
+        if ultimo and "a partir de" in limpar(texto):  # só diz quando começa
+            ultimo = max(ultimo, publicado + timedelta(days=2))
+        fim = max(ultimo, publicado) + timedelta(days=1) if ultimo else publicado + timedelta(days=7)
+        fim = fim.replace(hour=0, minute=0, second=0)
+        if fim <= agora:
+            continue
+        t = limpar(titulo + "\n" + texto)
+        motivo = ("greve" if "greve" in t else "Natal e Ano Novo" if "natal" in limpar(titulo)
+                  else "mau tempo" if re.search(r"depressao|tempo severo|meteorolog", t) else None)
+        lixo.append({"id": aviso["id"], "titulo": titulo, "link": aviso["link"], "publicado": publicado.isoformat(),
+                     "motivo": motivo, "ultimo_dia": (fim - timedelta(days=1)).date().isoformat() if ultimo else None,
+                     "fim": fim.isoformat(), "texto": texto})
+    return lixo
+
+
+def ler_programados(avisos, agora):
+    """Escolhe os avisos programados que ainda não acabaram."""
+    programados = []
+    for aviso in avisos:
+        titulo = texto_de(aviso["title"]["rendered"])
+        if "interrupcao no abastecimento" not in limpar(titulo):
+            continue
+        texto = texto_de(aviso["content"]["rendered"])
+        texto = re.split(r"\nEstamos a trabalhar, todos os dias", texto)[0]
+        publicado = datetime.fromisoformat(aviso["date"]).replace(tzinfo=LISBOA)
+        zonas = zonas_em(titulo + "\n" + texto)
+        lidos = periodos(titulo + "\n" + texto, publicado)
+        if lidos:
+            if max(datetime.fromisoformat(p["fim"]) for p in lidos) < agora:
+                continue
+        elif agora - publicado > timedelta(days=7):
+            continue  # sem data legível, só se mostra enquanto é recente
+        programados.append({
+            "id": aviso["id"], "titulo": titulo, "link": aviso["link"], "publicado": publicado.isoformat(),
+            "zonas": zonas, "periodos": lidos, "ruas": ruas_em(texto), "texto": texto,
+            "concluido": bool(re.search(r"totalmente restabelecido|trabalhos estao concluidos", limpar(texto))),
+        })
+    return sorted(programados, key=lambda p: p["periodos"][0]["inicio"] if p["periodos"] else p["publicado"])
+
+
+def atualizar_historico(historico, cortes, agora, anterior=None):
+    """Abre, atualiza e fecha registos. O fim é a primeira verificação em que o corte já não aparece.
+
+    `anterior` é a hora da verificação com sucesso antes desta: a última em que o corte ainda lá estava.
+    """
+    agora_iso = agora.isoformat(timespec="seconds")
+    abertos = [r for r in historico if not r["desapareceu"]]
+    por_casar = list(cortes)
+    casados = []
+    for exato in (True, False):  # primeiro os que têm a mesma previsão, depois os que a mudaram
+        for corte in list(por_casar):
+            for registo in abertos:
+                if (registo["freguesia"], registo["zona"]) != (corte["freguesia"], corte["zona"]):
+                    continue
+                if exato and registo["previsoes"][-1] != corte["fim_previsto"]:
+                    continue
+                abertos.remove(registo)
+                por_casar.remove(corte)
+                casados.append((registo, corte))
+                break
+    for registo, corte in casados:
+        if registo["previsoes"][-1] != corte["fim_previsto"]:
+            registo["previsoes"].append(corte["fim_previsto"])
+        corte["visto_primeiro"] = registo["visto_primeiro"]
+    for registo in abertos:
+        registo["visto_ultimo"] = anterior or registo["visto_primeiro"]
+        registo["desapareceu"] = agora_iso
+    for corte in por_casar:
+        corte["visto_primeiro"] = agora_iso
+        historico.append({"freguesia": corte["freguesia"], "zona": corte["zona"], "zonas": corte["zonas"],
+                          "visto_primeiro": agora_iso, "desapareceu": None,
+                          "previsoes": [corte["fim_previsto"]]})
+    return historico
+
+
+def descarregar(url):
+    pedido = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; simar-avisos/0.1)"})
+    with urllib.request.urlopen(pedido, timeout=30) as resposta:
+        return resposta.read().decode("utf-8")
+
+
+def ler_json(caminho, omissao):
+    return json.loads(caminho.read_text("utf-8")) if caminho.exists() else omissao
+
+
+def gravar(caminho, dados):
+    temporario = caminho.with_suffix(".tmp")
+    temporario.write_text(json.dumps(dados, ensure_ascii=False, indent=1) + "\n", "utf-8")
+    temporario.replace(caminho)
+
+
+def nome_ficheiro(zona):
+    return re.sub(r"[^a-z]+", "-", limpar(zona)).strip("-") + ".ics"
+
+
+def calendario(nome, avisos):
+    """Um calendário iCalendar com os cortes programados."""
+    def escapar(s):
+        return s.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
+
+    def dobrar(linha):  # no máximo 75 octetos por linha, sem partir caracteres
+        partes, atual = [], ""
+        for c in linha:
+            if len((atual + c).encode()) > 73:
+                partes.append(atual)
+                atual = ""
+            atual += c
+        return "\r\n ".join(partes + [atual])
+
+    def utc(iso):
+        return datetime.fromisoformat(iso).astimezone(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+
+    linhas = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//simar-avisos//PT", "X-WR-CALNAME:" + escapar(nome),
+              "REFRESH-INTERVAL;VALUE=DURATION:PT1H", "X-PUBLISHED-TTL:PT1H"]
+    for a in avisos:
+        for n, p in enumerate(a["periodos"]):
+            linhas += ["BEGIN:VEVENT", f"UID:simar-{a['id']}-{n}@simar-avisos", "DTSTAMP:" + utc(a["publicado"]),
+                       "DTSTART:" + utc(p["inicio"]), "DTEND:" + utc(p["fim"]),
+                       "SUMMARY:" + escapar("Corte de água: " + (", ".join(a["zonas"]) or "ver aviso")),
+                       "DESCRIPTION:" + escapar(a["texto"] + "\n\n" + a["link"]), "URL:" + a["link"], "END:VEVENT"]
+    return "\r\n".join(map(dobrar, linhas + ["END:VCALENDAR"])) + "\r\n"
+
+
+def gravar_calendarios(pasta, avisos):
+    """Um ficheiro por localidade, um por concelho e um com tudo. Devolve {escolha na página: ficheiro}."""
+    pasta.mkdir(exist_ok=True)
+    escolhas = {"": ("Cortes de água: Loures e Odivelas", list(ZONAS), "todos.ics")}
+    for concelho in ("Loures", "Odivelas"):
+        zonas = [z for z in ZONAS if (z in DE_ODIVELAS) == (concelho == "Odivelas")]
+        escolhas["c:" + concelho] = (f"Cortes de água: concelho de {concelho}", zonas, "concelho-" + nome_ficheiro(concelho))
+    for zona in ZONAS:
+        escolhas[zona] = (f"Cortes de água: {zona}", [zona], nome_ficheiro(zona))
+    ativos = [a for a in avisos if not a["concluido"]]
+    for nome, zonas, ficheiro in escolhas.values():
+        # Sem localidade reconhecida, o aviso vai para todos os calendários.
+        meus = [a for a in ativos if not a["zonas"] or set(a["zonas"]) & set(zonas)]
+        (pasta / ficheiro).write_bytes(calendario(nome, meus).encode())
+    return {escolha: ficheiro for escolha, (_, _, ficheiro) in escolhas.items()}
+
+
+def recolher(site=SITE, obter=descarregar, agora=None):
+    agora = agora or datetime.now(LISBOA)
+    agora_iso = agora.isoformat(timespec="seconds")
+    dados = ler_json(site / "dados.json", {})
+    dados.setdefault("ativos", {"verificado": None, "erro": None, "cortes": [], "por_ler": []})
+    dados.setdefault("programados", {"verificado": None, "erro": None, "avisos": []})
+    dados.setdefault("lixo", [])
+    dados.pop("localidades", None)
+    dados["tentativa"] = agora_iso
+
+    try:
+        cortes, por_ler = ler_ativos(obter(URL_ATIVOS))
+        historico = atualizar_historico(ler_json(site / "historico.json", []), cortes, agora, dados["ativos"]["verificado"])
+        gravar(site / "historico.json", historico)
+        dados["ativos"] = {"verificado": agora_iso, "erro": None, "cortes": cortes, "por_ler": por_ler}
+    except Exception as erro:  # rede, formato: a página avisa que não há confirmação
+        dados["ativos"]["erro"] = f"{type(erro).__name__}: {erro}"
+    try:
+        publicados = json.loads(obter(URL_AVISOS))
+        avisos, lixo = ler_programados(publicados, agora), ler_lixo(publicados, agora)
+        dados["calendarios"] = gravar_calendarios(site / "calendario", avisos)
+        dados["lixo"] = lixo
+        dados["programados"] = {"verificado": agora_iso, "erro": None, "avisos": avisos}
+    except Exception as erro:
+        dados["programados"]["erro"] = f"{type(erro).__name__}: {erro}"
+
+    gravar(site / "dados.json", dados)
+    return dados
+
+
+if __name__ == "__main__":
+    d = recolher()
+    print(f"{len(d['ativos']['cortes'])} cortes ativos, {len(d['programados']['avisos'])} programados, "
+          f"{len(d['lixo'])} sobre lixo, {len(d['ativos']['por_ler'])} por interpretar")
+    erros = [d[f]["erro"] for f in ("ativos", "programados") if d[f]["erro"]]
+    for e in erros:
+        print("ERRO", e, file=sys.stderr)
+    sys.exit(1 if erros else 0)
