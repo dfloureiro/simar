@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.publicar.outputs.page_url }}
+      url: ${{ steps.publicar.outputs.page_url || steps.repetir.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -50,4 +50,11 @@ jobs:
         with:
           path: site
       - id: publicar
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      # Às vezes o GitHub ainda não encontra o ficheiro que acabou de guardar: espera e tenta outra vez.
+      - if: steps.publicar.outcome == 'failure'
+        run: sleep 30
+      - if: steps.publicar.outcome == 'failure'
+        id: repetir
         uses: actions/deploy-pages@v4

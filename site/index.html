@@ -42,14 +42,22 @@
   :focus-visible { outline: 3px solid var(--cobalto); outline-offset: 3px; }
   .pagina { max-width: 1040px; margin: 0 auto; padding: 16px 16px 40px; display: grid; gap: 16px; }
 
-  header { display: flex; align-items: center; gap: 12px; }
   header img { width: 46px; height: 46px; flex: none; }
   h1 { font-size: 27px; line-height: 1; font-weight: 700; letter-spacing: 0; }
   header p { font-size: 14px; line-height: 1.35; color: var(--suave); margin-top: 3px; }
 
-  .lingua { flex: none; margin-left: auto; display: flex; gap: 2px; padding: 3px; background: var(--carta); border: 1px solid var(--linha); border-radius: 999px; }
-  .lingua button { min-width: 42px; min-height: 38px; padding: 0 10px; font: inherit; font-size: 14px; font-weight: 600; color: var(--suave); background: none; border: 0; border-radius: 999px; cursor: pointer; }
+  /* O texto fica por baixo do nome e do seletor, para nenhum dos dois ficar espremido. */
+  header { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; column-gap: 12px; align-items: center; }
+  header img { grid-row: 1 / 3; }
+  header > div:not(.lingua) { display: contents; }
+  header p { grid-column: 2 / 4; }
+  .lingua { grid-column: 3; grid-row: 1; display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--linha); border-radius: 9px; overflow: hidden; background: var(--carta); }
+  .lingua button { -webkit-appearance: none; appearance: none; margin: 0; min-width: 40px; height: 30px; padding: 0 9px; font: inherit; font-size: 13px; line-height: 1; font-weight: 600; text-align: center;
+                   color: var(--suave); background: none; border: 0; border-radius: 0; cursor: pointer; }
   .lingua button[aria-pressed="true"] { color: var(--sobre); background: var(--cobalto); }
+  @media (pointer: coarse) { .lingua button { min-width: 44px; height: 36px; } }
+  .lingua button:focus-visible { outline-offset: -3px; }
+  .lingua button[aria-pressed="true"]:focus-visible { outline-color: #fff; }
   @media (hover: hover) { .lingua button[aria-pressed="false"]:hover { color: var(--tinta); background: var(--vidrado); } }
   .escolha { position: relative; }
   .escolha label { position: absolute; left: 17px; top: 9px; font-size: 13px; color: var(--suave); pointer-events: none; }
