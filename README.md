@@ -27,7 +27,7 @@
 - 🗑️ **Falhas na recolha de lixo**, por greve, mau tempo ou feriados
 - 📊 **Histórico e números** dos cortes em cada zona
 
-A localidade que escolher fica guardada só no seu browser.
+Em português e inglês. A localidade e a língua que escolher ficam guardadas só no seu browser.
 
 ## Como funciona
 

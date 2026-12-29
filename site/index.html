@@ -47,6 +47,7 @@
   h1 { font-size: 27px; line-height: 1; font-weight: 700; letter-spacing: 0; }
   header p { font-size: 14px; line-height: 1.35; color: var(--suave); margin-top: 3px; }
 
+  .lingua { flex: none; margin-left: auto; min-width: 48px; min-height: 44px; padding: 8px 12px; font: inherit; font-size: 15px; font-weight: 600; color: inherit; background: none; border: 1px solid var(--linha); border-radius: 12px; cursor: pointer; }
   .escolha { position: relative; }
   .escolha label { position: absolute; left: 17px; top: 9px; font-size: 13px; color: var(--suave); pointer-events: none; }
   .escolha select { appearance: none; -webkit-appearance: none; width: 100%; min-height: 64px; padding: 26px 48px 8px 16px; font: inherit; font-size: 18px; font-weight: 600; color: inherit;
@@ -142,6 +143,7 @@
       <h1>SIMAR</h1>
       <p>Cortes de água em Loures e Odivelas. Página não oficial.</p>
     </div>
+    <button type="button" class="lingua" id="lingua" lang="en" aria-label="English">EN</button>
   </header>
 
   <div class="escolha">
@@ -251,6 +253,174 @@
   var MAX_IDADE_MIN = 90;  // a partir daqui não se afirma que não há cortes
   var CHAVE = "simar:zona";
   var FUSO = "Europe/Lisbon";
+  var TELEFONE = "219\u00a0848\u00a0500";
+
+  // ---- Línguas ----
+  // A chave é o texto em português. Os testes confirmam que nenhum texto fica sem tradução.
+  var EN = {
+    "Cortes de água em Loures e Odivelas. Página não oficial.": "Water outages in Loures and Odivelas. Unofficial page.",
+    "Onde vive?": "Where do you live?",
+    "A carregar…": "Loading…",
+    "Partilhar": "Share",
+    "Copiar texto": "Copy text",
+    "Texto para partilhar": "Text to share",
+    "Mapa das freguesias de Loures e Odivelas": "Map of the parishes of Loures and Odivelas",
+    "Corte a decorrer": "Outage now",
+    "Corte programado": "Planned outage",
+    "O mapa pinta a freguesia inteira, mesmo que o corte só afete algumas ruas.": "The map colours the whole parish, even if the outage only affects a few streets.",
+    "Cortes programados e avisos": "Planned outages and notices",
+    "Procurar a minha rua": "Find my street",
+    "Por exemplo, Rua da Liberdade": "For example, Rua da Liberdade",
+    "O que fazer": "What to do",
+    "Antes de um corte programado": "Before a planned outage",
+    "Guarde água para beber, cozinhar e para a sanita.": "Store water for drinking, cooking and flushing the toilet.",
+    "Deixe as máquinas de lavar para outro dia.": "Leave the washing machine and dishwasher for another day.",
+    "Enquanto não há água": "While there is no water",
+    "Feche bem as torneiras, para não haver uma inundação quando a água voltar.": "Close all taps, so nothing floods when the water comes back.",
+    "Pergunte aos vizinhos. Se só falta em sua casa ou no prédio, o problema pode ser da canalização.": "Ask your neighbours. If only your home or building is affected, the problem may be the plumbing.",
+    "Se não houver nenhum corte anunciado, ligue ao piquete.": "If no outage has been announced, call the emergency line.",
+    "Quando a água voltar": "When the water comes back",
+    "Abra uma torneira devagar e deixe correr até a água sair limpa e sem ar.": "Open a tap slowly and let it run until the water is clear and free of air.",
+    "Só depois ligue as máquinas e o esquentador.": "Only then turn on washing machines and the water heater.",
+    "Se continuar turva ou com cheiro, não a beba e ligue aos SIMAR.": "If it is still cloudy or smells, do not drink it and call SIMAR.",
+    "Falar com os SIMAR": "Contact SIMAR",
+    "Falta de água e piquete": "No water, emergency line",
+    "Chamada para a rede fixa": "Portuguese landline",
+    "Rotura na rua": "Burst pipe in the street",
+    "Mensagem por WhatsApp": "WhatsApp message",
+    "Recolha de monos": "Bulky waste collection",
+    "Chamada gratuita": "Free call",
+    "Esta página não é oficial e não pertence aos SIMAR. Lê os avisos deles automaticamente, por isso pode falhar ou atrasar-se, e um corte pode começar antes de ser anunciado. Os conselhos são gerais, não são dos SIMAR. Confirme sempre no": "This page is not official and does not belong to SIMAR, the local water and waste service. It reads their notices automatically, so it can fail or run late, and an outage can start before it is announced. The advice is general and does not come from SIMAR. Always check the",
+    "site dos SIMAR": "SIMAR website",
+    "Encontrou um erro ou tem uma ideia?": "Found a mistake or have an idea?",
+    "Escreva no GitHub": "Write on GitHub",
+    ". Para falta de água, contacte os SIMAR.": ". If you have no water, contact SIMAR.",
+    "Limites das freguesias: © colaboradores do": "Parish boundaries: ©",
+    "♥ Apoiar no Liberapay": "♥ Support on Liberapay",
+    "SIMAR · cortes de água em Loures e Odivelas": "SIMAR · water outages in Loures and Odivelas",
+    "hoje": "today",
+    "ontem": "yesterday",
+    "amanhã": "tomorrow",
+    "{0} às {1}": "{0} at {1}",
+    "{0}, das {1} às {2}": "{0}, {1} to {2}",
+    "{0}, das {1} às {2} de {3}": "{0}, {1} to {2} {3}",
+    "{0} dias": "{0} days",
+    "em Loures e Odivelas": "in Loures and Odivelas",
+    "no concelho de {0}": "in the municipality of {0}",
+    "o concelho de {0}": "the municipality of {0}",
+    "Loures e Odivelas": "Loures and Odivelas",
+    "Não foi possível carregar os avisos": "Could not load the notices",
+    "Confirme com os SIMAR pelo {0}.": "Check with SIMAR on {0}.",
+    "Sem previsão de conclusão.": "No expected end time.",
+    "Pelo menos um não tem previsão de conclusão.": "At least one has no expected end time.",
+    "Devia ter terminado {0}, mas continua na lista dos SIMAR.": "It should have ended {0}, but it is still on SIMAR's list.",
+    "Deve terminar {0}.": "Expected to end {0}.",
+    "O último deve terminar {0}.": "The last one is expected to end {0}.",
+    "Atenção: esta informação pode estar desatualizada.": "Careful: this information may be out of date.",
+    "Há um corte sem localidade identificada": "There is an outage with no identified location",
+    "Veja o aviso para saber se o afeta.": "Read the notice to see if it affects you.",
+    "Corte de água {0}": "Water outage {0}",
+    "{0} cortes de água {1}": "{0} water outages {1}",
+    "Sem confirmação recente": "No recent confirmation",
+    "Não consigo ler os avisos há mais de uma hora. Confirme com os SIMAR pelo {0}.": "The notices have not been read for over an hour. Check with SIMAR on {0}.",
+    "Há um aviso que não consegui interpretar": "There is a notice this page could not interpret",
+    "Leia o texto original na lista.": "Read the original text in the list.",
+    "Próximo corte programado: {0}.": "Next planned outage: {0}.",
+    "Mas há um aviso para esta zona. Leia-o na lista.": "But there is a notice for this area. Read it in the list.",
+    "Sem cortes anunciados {0}": "No outages announced {0}",
+    "Verificado {0}": "Checked {0}",
+    "Ainda sem nenhuma verificação com sucesso": "Not checked successfully yet",
+    "A decorrer": "Happening now",
+    "Detetado {0}": "Detected {0}",
+    "Sem previsão de conclusão": "No expected end time",
+    "Já devia ter terminado": "Should have ended by now",
+    "Até {0}": "Until {0}",
+    "Aviso por interpretar": "Notice not interpreted",
+    "Localidade por identificar": "Location not identified",
+    "Publicado {0}": "Published {0}",
+    "Não consegui ler a data. Veja o aviso.": "The date could not be read. See the notice.",
+    "Ver ruas afetadas": "See affected streets",
+    "Ler o aviso": "Read the notice",
+    "Nenhum corte programado {0}.": "No planned outages {0}.",
+    "Recolha de lixo": "Waste collection",
+    "Possíveis falhas na recolha": "Collection may be disrupted",
+    "greve": "strike",
+    "mau tempo": "bad weather",
+    "Natal e Ano Novo": "Christmas and New Year",
+    "Outros avisos": "Other notices",
+    "Veja se há cortes de água {0}": "See if there are water outages {0}",
+    "Cortes anteriores": "Past outages",
+    "Não encontrei essa rua nos avisos programados. Os cortes por avaria só costumam indicar a zona, não a rua.": "That street is not in the planned notices. Unplanned outages usually only name the area, not the street.",
+    "Ver o aviso": "See the notice",
+    "data por confirmar": "date to be confirmed",
+    "Pode abranger só alguns números.": "It may only cover some door numbers.",
+    "E mais {0}. Escreva o nome completo.": "And {0} more. Type the full name.",
+    "Junte ao seu calendário os cortes programados para {0}. As avarias não entram, porque o calendário pode demorar até um dia a atualizar.": "Add planned outages for {0} to your calendar. Unplanned ones are not included, because calendars can take up to a day to update.",
+    "iPhone e Mac": "iPhone and Mac",
+    "Agora não há nenhum, por isso o calendário começa vazio.": "There are none right now, so the calendar starts empty.",
+    "Ser avisado": "Get notified",
+    "cerca de {0} na lista dos SIMAR": "about {0} on SIMAR's list",
+    "duração desconhecida": "unknown duration",
+    "no máximo {0} na lista dos SIMAR": "at most {0} on SIMAR's list",
+    "entre {0} e {1} na lista dos SIMAR": "between {0} and {1} on SIMAR's list",
+    "Em números": "In numbers",
+    "cortes por avaria": "unplanned outages",
+    "duração mais típica": "typical duration",
+    "passaram da primeira hora prevista": "ran past the first expected end time",
+    "Onde houve mais: {0}.": "Most affected: {0}.",
+    "Desde {0}. Conta o tempo na lista dos SIMAR, que pode ser diferente do tempo sem água.": "Since {0}. This counts time on SIMAR's list, which may differ from time without water.",
+    "(Visto a {0} às {1})": "(Seen on {0} at {1})",
+    "Copiado": "Copied",
+    "Abrir no site dos SIMAR": "Open on the SIMAR website",
+    "Aviso original, em português:": "Original notice, in Portuguese:",
+    "Concelho de {0}": "Municipality of {0}",
+    "Todo o concelho de {0}": "All of {0} municipality",
+    "Uniões de freguesias": "Parish unions"
+  };
+  var CHAVE_LINGUA = "simar:lingua", LINGUA = "pt";
+  function t(texto) {
+    var valores = Array.prototype.slice.call(arguments, 1);
+    return (LINGUA === "en" && EN[texto] || texto).replace(/\{(\d)\}/g, function (_, i) { return valores[i]; });
+  }
+  function local() { return LINGUA === "en" ? "en-GB" : "pt-PT"; }
+  function linguaInicial() {
+    var pedida = new URLSearchParams(location.search).get("lang"), guardada = null;
+    try { guardada = localStorage.getItem(CHAVE_LINGUA); } catch (e) {}
+    if (pedida === "en" || pedida === "pt") return pedida;
+    if (guardada === "en" || guardada === "pt") return guardada;
+    // Os motores de busca apresentam-se em inglês, mas devem indexar a página em português.
+    if (/bot|crawl|spider|inspection/i.test(navigator.userAgent)) return "pt";
+    return /^pt/i.test(navigator.language || "pt") ? "pt" : "en";
+  }
+  // Os textos fixos do HTML, guardados em português para se poder voltar atrás.
+  var fixos = [];
+  (function () {
+    var andar = document.createTreeWalker(document.querySelector(".pagina"), NodeFilter.SHOW_TEXT);
+    while (andar.nextNode()) {
+      var no = andar.currentNode, texto = no.nodeValue.trim();
+      if (EN[texto]) fixos.push({ no: no, texto: texto, antes: no.nodeValue });
+    }
+    document.querySelectorAll(".pagina [placeholder], .pagina [aria-label]").forEach(function (n) {
+      ["placeholder", "aria-label"].forEach(function (a) {
+        if (EN[n.getAttribute(a)]) fixos.push({ no: n, atributo: a, texto: n.getAttribute(a) });
+      });
+    });
+  })();
+  function traduzirFixos() {
+    document.documentElement.lang = LINGUA;
+    document.title = t("SIMAR · cortes de água em Loures e Odivelas");
+    fixos.forEach(function (f) {
+      if (f.atributo) f.no.setAttribute(f.atributo, t(f.texto));
+      else f.no.nodeValue = f.antes.replace(f.texto, function () { return t(f.texto); });
+    });
+    var b = document.getElementById("lingua");
+    b.textContent = LINGUA === "en" ? "PT" : "EN";
+    b.setAttribute("aria-label", LINGUA === "en" ? "Português" : "English");
+    b.lang = LINGUA === "en" ? "pt" : "en";
+  }
+  LINGUA = linguaInicial();
+  traduzirFixos();
+
   // Freguesia → localidades com que os avisos a nomeiam. Os nomes são os de ZONAS, em recolher.py.
   var FREGUESIAS = {
     "Bucelas": ["Bucelas"],
@@ -289,24 +459,38 @@
   }
   function diaDe(d) { return d.toLocaleDateString("pt-PT", { timeZone: FUSO, day: "numeric", month: "numeric", year: "numeric" }); }
   function dia(d) {
-    var dif = [["hoje", 0], ["ontem", -1], ["amanhã", 1]].filter(function (x) { return diaDe(new Date(Date.now() + x[1] * 864e5)) === diaDe(d); })[0];
-    return dif ? dif[0] : d.toLocaleDateString("pt-PT", { timeZone: FUSO, weekday: "long" }).replace("-feira", "") + ", " +
-      d.toLocaleDateString("pt-PT", { timeZone: FUSO, day: "numeric", month: "long" });
+    var dif = [[t("hoje"), 0], [t("ontem"), -1], [t("amanhã"), 1]].filter(function (x) { return diaDe(new Date(Date.now() + x[1] * 864e5)) === diaDe(d); })[0];
+    return dif ? dif[0] : d.toLocaleDateString(local(), { timeZone: FUSO, weekday: "long" }).replace("-feira", "") + ", " +
+      d.toLocaleDateString(local(), { timeZone: FUSO, day: "numeric", month: "long" });
   }
   function hora(d) { return d.toLocaleTimeString("pt-PT", { timeZone: FUSO, hour: "2-digit", minute: "2-digit" }); }
-  function quando(iso) { var d = new Date(iso); return dia(d) + " às " + hora(d); }
+  function quando(iso) { var d = new Date(iso); return t("{0} às {1}", dia(d), hora(d)); }
   // Os títulos dos SIMAR vêm quase todos em maiúsculas.
   function frase(t) { return t === t.toUpperCase() ? maiuscula(t.toLowerCase()) : t; }
+  function original(tag, texto) {  // texto dos SIMAR, sempre em português
+    var n = el(tag, texto);
+    n.lang = "pt";
+    return n;
+  }
+  function aviso(a, resumo) {
+    var d = el("details"), link = el("a", t("Abrir no site dos SIMAR"));
+    if (/^https:\/\/www\.simar-louresodivelas\.pt\//.test(a.link)) link.href = a.link;
+    d.append(el("summary", resumo));
+    if (LINGUA === "en") d.append(el("span", t("Aviso original, em português:")));
+    d.append(original("p", a.texto), link);
+    return d;
+  }
   function maiuscula(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
-  function periodo(p) {
+  function periodo(p, aMeio) {  // aMeio: a meio de uma frase, sem maiúscula
     var a = new Date(p.inicio), b = new Date(p.fim), meiaNoite = hora(b) === "00:00" && b - a <= 864e5;
-    return maiuscula(dia(a)) + ", das " + hora(a) + " às " + (meiaNoite ? "24:00" : hora(b)) + (diaDe(a) === diaDe(b) || meiaNoite ? "" : " de " + dia(b));
+    var inicio = aMeio ? dia(a) : maiuscula(dia(a)), fim = meiaNoite ? "24:00" : hora(b);
+    return diaDe(a) === diaDe(b) || meiaNoite ? t("{0}, das {1} às {2}", inicio, hora(a), fim) : t("{0}, das {1} às {2} de {3}", inicio, hora(a), fim, dia(b));
   }
   function minutos(iso) { return iso ? (Date.now() - new Date(iso)) / 6e4 : Infinity; }
   function duracao(min) {
     if (min < 60) return Math.max(1, Math.round(min)) + " min";
     if (min < 2880) return Math.round(min / 60) + " h";
-    return Math.round(min / 1440) + " dias";
+    return t("{0} dias", Math.round(min / 1440));
   }
 
   // Localidades escolhidas: null são os dois concelhos; "c:…" é um concelho e "f:…" uma freguesia inteira.
@@ -324,9 +508,15 @@
   function porAcabar(a) {
     return !a.concluido && (!a.periodos.length || a.periodos.some(function (p) { return new Date(p.fim) > Date.now(); }));
   }
-  function preposicao(nome) {
-    return (/^(Apelação|Bobadela|Portela|Pontinha|Póvoa|Ramada)/.test(nome) ? " na " : /^(Olival|Prior)/.test(nome) ? " no " : " em ") + nome;
+  // "em Loures", "na Pontinha", "no concelho de Odivelas"
+  function onde(v) {
+    if (!v) return t("em Loures e Odivelas");
+    if (v.slice(0, 2) === "c:") return t("no concelho de {0}", v.slice(2));
+    var nome = freguesia(v.replace(/^f:/, ""));
+    if (LINGUA === "en") return "in " + nome;
+    return (/^(Apelação|Bobadela|Portela|Pontinha|Póvoa|Ramada)/.test(nome) ? "na " : /^(Olival|Prior)/.test(nome) ? "no " : "em ") + nome;
   }
+  function freguesia(nome) { return LINGUA === "en" ? nome.replace(" e ", " and ") : nome; }
   function nomeLocal(c) { return c.zona === c.freguesia ? c.zona : c.zona + ", " + c.freguesia; }
 
   function seccao(id, titulo, itens, vazio) {
@@ -359,7 +549,7 @@
       var sel = v === "f:" + nome || zonas.indexOf(v) >= 0;
       c.setAttribute("class", estado);
       c.setAttribute("aria-pressed", sel);
-      c.setAttribute("aria-label", nome + (estado === "corte" ? ": corte a decorrer" : estado ? ": corte programado" : ""));
+      c.setAttribute("aria-label", freguesia(nome) + (estado === "corte" ? ": " + t("Corte a decorrer") : estado ? ": " + t("Corte programado") : ""));
       if (sel) contorno = c.getAttribute("d");
     });
     if (v.slice(0, 2) === "c:") contorno = document.querySelector('#mapa [data-c="' + v.slice(2) + '"]').getAttribute("d");
@@ -368,11 +558,11 @@
 
   function desenhar() {
     if (!dados) {
-      if (falhou) mostrarEstado("duvida", "Não foi possível carregar os avisos", ["Confirme com os SIMAR pelo 219\u00a0848\u00a0500."]);
+      if (falhou) mostrarEstado("duvida", t("Não foi possível carregar os avisos"), [t("Confirme com os SIMAR pelo {0}.", TELEFONE)]);
       return;
     }
     var sel = escolhidas(), v = $("zona").value;
-    var em = !v ? " em Loures e Odivelas" : v.slice(0, 2) === "c:" ? " no concelho de " + v.slice(2) : preposicao(v.replace(/^f:/, ""));
+    var em = onde(v);
     var todosProg = dados.programados.avisos.filter(porAcabar);
     var cortes = dados.ativos.cortes.filter(function (c) { return interessa(c.zonas, sel); });
     var programados = todosProg.filter(function (a) { return interessa(a.zonas, sel); });
@@ -385,45 +575,45 @@
         return a.periodos.filter(function (p) { return new Date(p.inicio) <= Date.now(); }).map(function (p) { return p.fim; }).pop();
       }));
       var ultimo = fins.every(Boolean) ? fins.sort(function (a, b) { return new Date(a) - new Date(b); }).pop() : null;
-      if (!ultimo) linhas.push(n === 1 ? "Sem previsão de conclusão." : "Pelo menos um não tem previsão de conclusão.");
-      else if (new Date(ultimo) < Date.now()) linhas.push("Devia ter terminado " + quando(ultimo) + ", mas continua na lista dos SIMAR.");
-      else linhas.push((n === 1 ? "Deve terminar " : "O último deve terminar ") + quando(ultimo) + ".");
-      if (velho) linhas.push("Atenção: esta informação pode estar desatualizada.");
+      if (!ultimo) linhas.push(n === 1 ? t("Sem previsão de conclusão.") : t("Pelo menos um não tem previsão de conclusão."));
+      else if (new Date(ultimo) < Date.now()) linhas.push(t("Devia ter terminado {0}, mas continua na lista dos SIMAR.", quando(ultimo)));
+      else linhas.push(n === 1 ? t("Deve terminar {0}.", quando(ultimo)) : t("O último deve terminar {0}.", quando(ultimo)));
+      if (velho) linhas.push(t("Atenção: esta informação pode estar desatualizada."));
       var semLocal = sel && todos.every(function (c) { return !c.zonas.length; });
-      if (semLocal) mostrarEstado("duvida", "Há um corte sem localidade identificada", ["Veja o aviso para saber se o afeta."].concat(linhas));
-      else mostrarEstado("corte", (n === 1 ? "Corte de água" : n + " cortes de água") + em, linhas);
+      if (semLocal) mostrarEstado("duvida", t("Há um corte sem localidade identificada"), [t("Veja o aviso para saber se o afeta.")].concat(linhas));
+      else mostrarEstado("corte", n === 1 ? t("Corte de água {0}", em) : t("{0} cortes de água {1}", n, em), linhas);
     } else if (velho) {
-      mostrarEstado("duvida", "Sem confirmação recente", ["Não consigo ler os avisos há mais de uma hora. Confirme com os SIMAR pelo 219\u00a0848\u00a0500."]);
+      mostrarEstado("duvida", t("Sem confirmação recente"), [t("Não consigo ler os avisos há mais de uma hora. Confirme com os SIMAR pelo {0}.", TELEFONE)]);
     } else if (porLer.length) {
-      mostrarEstado("duvida", "Há um aviso que não consegui interpretar", ["Leia o texto original na lista."]);
+      mostrarEstado("duvida", t("Há um aviso que não consegui interpretar"), [t("Leia o texto original na lista.")]);
     } else {
       proximo = programados.filter(function (a) { return a.periodos.length; })[0];
-      if (proximo) linhas.push("Próximo corte programado: " + periodo(proximo.periodos.filter(function (p) { return new Date(p.fim) > Date.now(); })[0]).replace(/^./, function (c) { return c.toLowerCase(); }) + ".");
-      else if (programados.length) linhas.push("Mas há um aviso para esta zona. Leia-o na lista.");
-      mostrarEstado("ok", "Sem cortes anunciados" + em, linhas);
+      if (proximo) linhas.push(t("Próximo corte programado: {0}.", periodo(proximo.periodos.filter(function (p) { return new Date(p.fim) > Date.now(); })[0], true)));
+      else if (programados.length) linhas.push(t("Mas há um aviso para esta zona. Leia-o na lista."));
+      mostrarEstado("ok", t("Sem cortes anunciados {0}", em), linhas);
     }
     var visto = dados.ativos.verificado;
     $("verificado").hidden = false;
-    $("verificado").textContent = visto ? "Verificado " + quando(visto) : "Ainda sem nenhuma verificação com sucesso";
+    $("verificado").textContent = visto ? t("Verificado {0}", quando(visto)) : t("Ainda sem nenhuma verificação com sucesso");
 
     pintarMapa(dados.ativos.cortes, todosProg);
 
-    seccao("ativos", "A decorrer", cortes.map(function (c) {
+    seccao("ativos", t("A decorrer"), cortes.map(function (c) {
       var li = el("li"), item = el("div", "", "item"), texto = el("div"), fim = c.fim_previsto && new Date(c.fim_previsto);
-      texto.append(el("b", nomeLocal(c)), el("span", "Detetado " + quando(c.visto_primeiro)));
-      if (!fim) texto.append(el("span", "Sem previsão de conclusão"));
-      else if (fim < Date.now()) texto.append(el("span", "Já devia ter terminado"));
+      texto.append(el("b", nomeLocal(c)), el("span", t("Detetado {0}", quando(c.visto_primeiro))));
+      if (!fim) texto.append(el("span", t("Sem previsão de conclusão")));
+      else if (fim < Date.now()) texto.append(el("span", t("Já devia ter terminado")));
       item.append(texto);
       if (fim) {
         var h = el("div", "", "hora");
-        h.append(el("small", "Até " + (diaDe(fim) === diaDe(new Date()) ? "hoje" : fim.toLocaleDateString("pt-PT", { timeZone: FUSO, day: "numeric", month: "numeric" }))), hora(fim));
+        h.append(el("small", t("Até {0}", diaDe(fim) === diaDe(new Date()) ? t("hoje") : fim.toLocaleDateString(local(), { timeZone: FUSO, day: "numeric", month: "numeric" }))), hora(fim));
         item.append(h);
       }
       li.append(item);
       return li;
-    }).concat(porLer.map(function (t) {
+    }).concat(porLer.map(function (texto) {
       var li = el("li");
-      li.append(el("b", "Aviso por interpretar"), el("span", t));
+      li.append(el("b", t("Aviso por interpretar")), original("span", texto));
       return li;
     })));
 
@@ -433,34 +623,28 @@
     procurarRua();
 
     seccao("programados", "", programados.map(function (a) {
-      var li = el("li"), d = el("details"), link = el("a", "Abrir no site dos SIMAR");
+      var li = el("li");
       li.id = "aviso-" + a.id;
-      li.append(el("b", a.zonas.length ? a.zonas.join(", ") : "Localidade por identificar"));
-      if (a.corte === false) li.append(el("span", frase(a.titulo)));
+      li.append(el("b", a.zonas.length ? a.zonas.join(", ") : t("Localidade por identificar")));
+      if (a.corte === false) li.append(original("span", frase(a.titulo)));
       a.periodos.forEach(function (p) { li.append(el("span", periodo(p))); });
-      if (!a.periodos.length) li.append(el("span", a.corte === false ? "Publicado " + quando(a.publicado) : "Não consegui ler a data. Veja o aviso."));
-      if (/^https:\/\/www\.simar-louresodivelas\.pt\//.test(a.link)) link.href = a.link;
-      d.append(el("summary", (a.ruas || []).length ? "Ver ruas afetadas" : "Ler o aviso"), el("p", a.texto), link);
-      li.append(d);
+      if (!a.periodos.length) li.append(el("span", a.corte === false ? t("Publicado {0}", quando(a.publicado)) : t("Não consegui ler a data. Veja o aviso.")));
+      li.append(aviso(a, (a.ruas || []).length ? t("Ver ruas afetadas") : t("Ler o aviso")));
       return li;
-    }), "Nenhum corte programado" + em + ".");
+    }), t("Nenhum corte programado {0}.", em));
 
-    seccao("lixo", "Recolha de lixo", (dados.lixo || []).filter(function (a) { return new Date(a.fim) > Date.now(); }).map(function (a) {
-      var li = el("li"), d = el("details"), link = el("a", "Abrir no site dos SIMAR");
-      li.append(el("b", "Possíveis falhas na recolha" + (a.motivo ? ": " + a.motivo : "")),
-        el("span", a.ultimo_dia ? "Até " + new Date(a.ultimo_dia + "T12:00:00Z").toLocaleDateString("pt-PT", { timeZone: FUSO, day: "numeric", month: "long" }) : "Publicado " + dia(new Date(a.publicado))));
-      if (/^https:\/\/www\.simar-louresodivelas\.pt\//.test(a.link)) link.href = a.link;
-      d.append(el("summary", "Ler o aviso"), el("p", a.texto), link);
-      li.append(d);
+    seccao("lixo", t("Recolha de lixo"), (dados.lixo || []).filter(function (a) { return new Date(a.fim) > Date.now(); }).map(function (a) {
+      var li = el("li");
+      li.append(el("b", t("Possíveis falhas na recolha") + (a.motivo ? ": " + t(a.motivo) : "")),
+        el("span", a.ultimo_dia ? t("Até {0}", new Date(a.ultimo_dia + "T12:00:00Z").toLocaleDateString(local(), { timeZone: FUSO, day: "numeric", month: "long" })) : t("Publicado {0}", dia(new Date(a.publicado)))));
+      li.append(aviso(a, t("Ler o aviso")));
       return li;
     }));
 
-    seccao("outros", "Outros avisos", (dados.outros || []).filter(function (a) { return new Date(a.fim) > Date.now(); }).map(function (a) {
-      var li = el("li"), d = el("details"), link = el("a", "Abrir no site dos SIMAR");
-      li.append(el("b", frase(a.titulo)), el("span", "Publicado " + quando(a.publicado)));
-      if (/^https:\/\/www\.simar-louresodivelas\.pt\//.test(a.link)) link.href = a.link;
-      d.append(el("summary", "Ler o aviso"), el("p", a.texto), link);
-      li.append(d);
+    seccao("outros", t("Outros avisos"), (dados.outros || []).filter(function (a) { return new Date(a.fim) > Date.now(); }).map(function (a) {
+      var li = el("li");
+      li.append(original("b", frase(a.titulo)), el("span", t("Publicado {0}", quando(a.publicado))));
+      li.append(aviso(a, t("Ler o aviso")));
       return li;
     }));
 
@@ -468,11 +652,11 @@
     desenharNumeros(sel);
     // Sem cortes partilha-se o site: "sem cortes" deixaria de ser verdade quando alguém lesse a mensagem.
     partilha = n || proximo ? { titulo: $("resumo").querySelector("h2").textContent, linhas: linhas, zona: v }
-      : { titulo: "Veja se há cortes de água" + em, linhas: null, zona: v };
+      : { titulo: t("Veja se há cortes de água {0}", em), linhas: null, zona: v };
     $("partilhar").hidden = false;
 
     var passados = historico.filter(function (r) { return r.desapareceu && interessa(r.zonas, sel); }).reverse();
-    seccao("historico", "Cortes anteriores", passados.slice(0, 8).map(function (r) {
+    seccao("historico", t("Cortes anteriores"), passados.slice(0, 8).map(function (r) {
       var li = el("li");
       li.append(el("b", nomeLocal(r)), el("span", maiuscula(dia(new Date(r.visto_primeiro))) + ", " + quantoDurou(r)));
       return li;
@@ -492,17 +676,17 @@
     var palavras = q.split(" ");
     var achadas = ruas.filter(function (r) { return palavras.every(function (p) { return (" " + r.simples).indexOf(" " + p) >= 0; }); });
     if (!achadas.length) {
-      alvo.append(el("p", "Não encontrei essa rua nos avisos programados. Os cortes por avaria só costumam indicar a zona, não a rua."));
+      alvo.append(el("p", t("Não encontrei essa rua nos avisos programados. Os cortes por avaria só costumam indicar a zona, não a rua.")));
       return;
     }
     achadas.slice(0, 5).forEach(function (r) {
-      var p = el("p", "", "achada"), a = el("a", "Ver o aviso");
+      var p = el("p", "", "achada"), a = el("a", t("Ver o aviso"));
       a.href = "#aviso-" + r.aviso.id;
       a.addEventListener("click", function () { document.querySelector("#aviso-" + r.aviso.id + " details").open = true; });
-      p.append(el("b", r.nome), ": " + (r.aviso.periodos.length ? r.aviso.periodos.map(periodo).join("; ") : "data por confirmar") + ". Pode abranger só alguns números. ", a);
+      p.append(el("b", r.nome), ": " + (r.aviso.periodos.length ? r.aviso.periodos.map(function (x) { return periodo(x); }).join("; ") : t("data por confirmar")) + ". " + t("Pode abranger só alguns números.") + " ", a);
       alvo.append(p);
     });
-    if (achadas.length > 5) alvo.append(el("p", "E mais " + (achadas.length - 5) + ". Escreva o nome completo."));
+    if (achadas.length > 5) alvo.append(el("p", t("E mais {0}. Escreva o nome completo.", achadas.length - 5)));
   }
 
   // ---- Calendário ----
@@ -512,17 +696,17 @@
     if (!cal) return;
     var painel = el("div", "", "painel"), botoes = el("div", "", "botoes");
     if (v.slice(0, 2) === "f:") chave = DE_ODIVELAS.indexOf(v.slice(2)) >= 0 ? "c:Odivelas" : "c:Loures";
-    var nome = !chave ? "Loures e Odivelas" : chave.slice(0, 2) === "c:" ? "o concelho de " + chave.slice(2) : chave;
-    painel.append(el("p", "Junte ao seu calendário os cortes programados para " + nome + ". As avarias não entram, porque o calendário pode demorar até um dia a atualizar."));
+    var nome = !chave ? t("Loures e Odivelas") : chave.slice(0, 2) === "c:" ? t("o concelho de {0}", chave.slice(2)) : chave;
+    painel.append(el("p", t("Junte ao seu calendário os cortes programados para {0}. As avarias não entram, porque o calendário pode demorar até um dia a atualizar.", nome)));
     function botao(texto, url) { var a = el("a", texto, "botao"); a.href = url; botoes.append(a); }
     if (cal[chave]) {
       var url = new URL("calendario/" + cal[chave], location.href).href.replace(/^https?:/, "webcal:");
-      botao("iPhone e Mac", url);
+      botao(t("iPhone e Mac"), url);
       botao("Google Calendar", "https://calendar.google.com/calendar/r?cid=" + encodeURIComponent(url));
     }
-    if (vazio) painel.append(el("p", "Agora não há nenhum, por isso o calendário começa vazio."));
+    if (vazio) painel.append(el("p", t("Agora não há nenhum, por isso o calendário começa vazio.")));
     painel.append(botoes);
-    s.append(el("h2", "Ser avisado"), painel);
+    s.append(el("h2", t("Ser avisado")), painel);
   }
 
   // ---- Estatísticas ----
@@ -532,11 +716,11 @@
   function medido(r) { return r.visto_ultimo && new Date(r.desapareceu) - new Date(r.visto_ultimo) < 2 * 36e5; }
   function quantoDurou(r) {
     var max = duracao(tempo(r)), min = (new Date(r.visto_ultimo) - new Date(r.visto_primeiro)) / 6e4;
-    if (medido(r)) return "cerca de " + max + " na lista dos SIMAR";
-    if (!r.visto_ultimo) return "duração desconhecida";
+    if (medido(r)) return t("cerca de {0} na lista dos SIMAR", max);
+    if (!r.visto_ultimo) return t("duração desconhecida");
     // A recolha falhou quando o corte acabou: só se sabe entre que leituras foi.
-    if (min < 15) return "no máximo " + max + " na lista dos SIMAR";
-    return (duracao(min) === max ? "cerca de " : "entre " + duracao(min) + " e ") + max + " na lista dos SIMAR";
+    if (min < 15) return t("no máximo {0} na lista dos SIMAR", max);
+    return duracao(min) === max ? t("cerca de {0} na lista dos SIMAR", max) : t("entre {0} e {1} na lista dos SIMAR", duracao(min), max);
   }
   function desenharNumeros(sel) {
     var s = $("numeros");
@@ -544,16 +728,16 @@
     var acabados = historico.filter(function (r) { return r.desapareceu && interessa(r.zonas, sel); });
     if (acabados.length < MIN_CORTES) return;  // com poucos cortes, os números não dizem nada
     var painel = el("div", "", "painel");
-    var desde = new Date(historico[0].visto_primeiro).toLocaleDateString("pt-PT", { timeZone: FUSO, day: "numeric", month: "long", year: "numeric" });
-    s.append(el("h2", "Em números"), painel);
+    var desde = new Date(historico[0].visto_primeiro).toLocaleDateString(local(), { timeZone: FUSO, day: "numeric", month: "long", year: "numeric" });
+    s.append(el("h2", t("Em números")), painel);
     var duracoes = acabados.filter(medido).map(tempo).sort(function (a, b) { return a - b; });
     var comHora = acabados.filter(function (r) { return medido(r) && r.previsoes[0]; });
     // Meia hora de tolerância, porque a lista só é lida de vez em quando.
     var tarde = comHora.filter(function (r) { return new Date(r.visto_ultimo) - new Date(r.previsoes[0]) > 18e5; }).length;
     var dl = el("dl", "", "numeros");
-    [[String(acabados.length), "cortes por avaria"],
-     [duracoes.length ? duracao(duracoes[Math.floor(duracoes.length / 2)]) : "–", "duração mais típica"],
-     [comHora.length ? Math.round(100 * tarde / comHora.length) + "%" : "–", "passaram da primeira hora prevista"]].forEach(function (x) {
+    [[String(acabados.length), t("cortes por avaria")],
+     [duracoes.length ? duracao(duracoes[Math.floor(duracoes.length / 2)]) : "–", t("duração mais típica")],
+     [comHora.length ? Math.round(100 * tarde / comHora.length) + "%" : "–", t("passaram da primeira hora prevista")]].forEach(function (x) {
       var d = el("div");
       d.append(el("dt", x[1]), el("dd", x[0]));
       dl.append(d);
@@ -563,9 +747,9 @@
       var conta = {};
       acabados.forEach(function (r) { r.zonas.forEach(function (z) { if (!sel || sel.indexOf(z) >= 0) conta[z] = (conta[z] || 0) + 1; }); });
       var top = Object.keys(conta).sort(function (a, b) { return conta[b] - conta[a] || a.localeCompare(b, "pt"); }).slice(0, 3);
-      if (top.length > 1) painel.append(el("p", "Onde houve mais: " + top.map(function (z) { return z + " (" + conta[z] + ")"; }).join(", ") + "."));
+      if (top.length > 1) painel.append(el("p", t("Onde houve mais: {0}.", top.map(function (z) { return z + " (" + conta[z] + ")"; }).join(", "))));
     }
-    painel.append(el("p", "Desde " + desde + ". Conta o tempo na lista dos SIMAR, que pode ser diferente do tempo sem água."));
+    painel.append(el("p", t("Desde {0}. Conta o tempo na lista dos SIMAR, que pode ser diferente do tempo sem água.", desde)));
   }
 
   // ---- Partilhar ----
@@ -573,30 +757,30 @@
   function textoPartilha() {
     var url = location.origin + location.pathname + (partilha.zona ? "?zona=" + encodeURIComponent(partilha.zona) : "");
     var agora = new Date();
-    return { url: url, texto: !partilha.linhas ? partilha.titulo : partilha.titulo + ". " + partilha.linhas.join(" ") + " (Visto a " +
-      agora.toLocaleDateString("pt-PT", { timeZone: FUSO, day: "numeric", month: "numeric" }) + " às " + hora(agora) + ")" };
+    return { url: url, texto: !partilha.linhas ? partilha.titulo : partilha.titulo + ". " + partilha.linhas.join(" ") + " " +
+      t("(Visto a {0} às {1})", agora.toLocaleDateString(local(), { timeZone: FUSO, day: "numeric", month: "numeric" }), hora(agora)) };
   }
   function mostrarOpcoes(abrir) {
     $("opcoes").hidden = !abrir;
     $("partilhar").setAttribute("aria-expanded", abrir);
-    $("copiar").textContent = "Copiar texto";
+    $("copiar").textContent = t("Copiar texto");
     $("textoPartilha").hidden = true;
     if (!abrir) return;
-    var t = textoPartilha();
-    $("whatsapp").href = "https://wa.me/?text=" + encodeURIComponent(t.texto + "\n" + t.url);
+    var m = textoPartilha();
+    $("whatsapp").href = "https://wa.me/?text=" + encodeURIComponent(m.texto + "\n" + m.url);
   }
   $("partilhar").addEventListener("click", function () {
     if (!partilha) return;
     // O menu do sistema só é de confiança em ecrãs táteis: em alguns browsers de computador existe mas falha.
     if (navigator.share && matchMedia("(pointer: coarse)").matches) {
-      var t = textoPartilha();
-      navigator.share({ title: partilha.titulo, text: t.texto, url: t.url }).catch(function (e) {
+      var m = textoPartilha();
+      navigator.share({ title: partilha.titulo, text: m.texto, url: m.url }).catch(function (e) {
         if (e.name !== "AbortError") mostrarOpcoes(true);
       });
     } else mostrarOpcoes($("opcoes").hidden);
   });
   $("copiar").addEventListener("click", function () {
-    var t = textoPartilha(), tudo = t.texto + "\n" + t.url;
+    var m = textoPartilha(), tudo = m.texto + "\n" + m.url;
     var aMao = function () {  // sem acesso à área de transferência (por exemplo, em http fora do localhost)
       var c = $("textoPartilha");
       c.value = tudo;
@@ -605,7 +789,7 @@
       c.select();
     };
     if (!navigator.clipboard) { aMao(); return; }
-    navigator.clipboard.writeText(tudo).then(function () { $("copiar").textContent = "Copiado"; }, aMao);
+    navigator.clipboard.writeText(tudo).then(function () { $("copiar").textContent = t("Copiado"); }, aMao);
   });
 
   function escolher(v) {
@@ -615,33 +799,47 @@
     try { localStorage.setItem(CHAVE, v); } catch (e) {}
     desenhar();
   }
-  (function preparar() {
-    var s = $("zona");
+  function montarLista() {
+    var s = $("zona"), v = s.value;
+    s.replaceChildren();
     var grupo = function (nome, opcoes) {
       var g = el("optgroup");
       g.label = nome;
       opcoes.forEach(function (o) { g.append(o); });
       s.append(g);
     };
-    s.append(new Option("Loures e Odivelas", ""));
+    s.append(new Option(t("Loures e Odivelas"), ""));
     Object.keys(CONCELHOS).forEach(function (c) {
-      grupo("Concelho de " + c, [new Option("Todo o concelho de " + c, "c:" + c)].concat(
+      grupo(t("Concelho de {0}", c), [new Option(t("Todo o concelho de {0}", c), "c:" + c)].concat(
         localidades(c).map(function (z) { return new Option(z, z); })));
     });
-    grupo("Uniões de freguesias", Object.keys(FREGUESIAS).filter(function (f) { return FREGUESIAS[f].length > 1; })
-      .map(function (f) { return new Option(f, "f:" + f); }));
+    grupo(t("Uniões de freguesias"), Object.keys(FREGUESIAS).filter(function (f) { return FREGUESIAS[f].length > 1; })
+      .map(function (f) { return new Option(freguesia(f), "f:" + f); }));
+    s.value = v;
+  }
+  (function preparar() {
+    var s = $("zona");
+    montarLista();
     try { s.value = localStorage.getItem(CHAVE) || ""; } catch (e) {}
     var pedida = new URLSearchParams(location.search).get("zona");  // de um link partilhado; não substitui a guardada
     if (pedida && Array.prototype.some.call(s.options, function (o) { return o.value === pedida; })) s.value = pedida;
     if (s.selectedIndex < 0) s.value = "";
     s.addEventListener("change", function () { escolher(s.value); });
     $("procurar").addEventListener("input", procurarRua);
+    $("lingua").addEventListener("click", function () {
+      LINGUA = LINGUA === "en" ? "pt" : "en";
+      try { localStorage.setItem(CHAVE_LINGUA, LINGUA); } catch (e) {}
+      traduzirFixos();
+      montarLista();
+      mostrarOpcoes(false);
+      desenhar();
+    });
     caminhos.forEach(function (c) {
       var valor = FREGUESIAS[c.dataset.f].length === 1 ? c.dataset.f : "f:" + c.dataset.f;
       var alternar = function () { escolher(c.getAttribute("aria-pressed") === "true" ? "" : valor); };
       c.setAttribute("role", "button");
       c.setAttribute("tabindex", "0");
-      c.setAttribute("aria-label", c.dataset.f);
+      c.setAttribute("aria-label", freguesia(c.dataset.f));
       c.addEventListener("click", alternar);
       var realcar = function () { $("sobre").setAttribute("d", c.getAttribute("d")); };
       var largar = function () { $("sobre").setAttribute("d", ""); };
