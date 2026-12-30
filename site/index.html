@@ -43,7 +43,8 @@
   .pagina { max-width: 1040px; margin: 0 auto; padding: 16px 16px 40px; display: grid; gap: 16px; }
 
   header img { width: 46px; height: 46px; flex: none; }
-  h1 { font-size: 27px; line-height: 1; font-weight: 700; letter-spacing: 0; }
+  h1 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 9px; font-size: 27px; line-height: 1; font-weight: 700; letter-spacing: 0; }
+  .selo { font-size: 12px; line-height: 1; font-weight: 600; color: var(--suave); padding: 4px 7px; border: 1px solid var(--linha); border-radius: 6px; background: var(--carta); white-space: nowrap; }
   header p { font-size: 14px; line-height: 1.35; color: var(--suave); margin-top: 3px; }
 
   /* O texto fica por baixo do nome e do seletor, para nenhum dos dois ficar espremido. */
@@ -174,7 +175,7 @@
   <header>
     <img src="icone.svg" alt="">
     <div>
-      <h1>SIMAR</h1>
+      <h1>SIMAR <span class="selo">não oficial</span></h1>
       <p>Cortes de água em Loures e Odivelas</p>
     </div>
     <div class="lingua" id="lingua" role="group" aria-label="Língua / Language">
@@ -300,6 +301,7 @@
   // A chave é o texto em português. Os testes confirmam que nenhum texto fica sem tradução.
   var EN = {
     "Cortes de água em Loures e Odivelas": "Water outages in Loures and Odivelas",
+    "não oficial": "unofficial",
     "Onde vive?": "Where do you live?",
     "A carregar…": "Loading…",
     "Partilhar": "Share",
