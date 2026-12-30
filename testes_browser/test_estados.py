@@ -80,6 +80,12 @@ CENARIOS = {
                     aviso(3, ["Lousa"], -40, -35), aviso(4, ["Unhos"], 40, 45)], ""),
     "rua_encontrada": ("", dados(avisos=[aviso(1, ["Unhos"], 30, 34, ruas=["Rua António Aleixo", "Rua Nova"])]), [], [],
                        ESCREVER_RUA % "antonio alei"),
+    "rua_com_horario": ("", dados(avisos=[aviso(1, ["Unhos"], 30, 34, ruas=["Rua Nova", "Rua Velha"], horarios={"Rua Nova": [1]}, periodos=[
+        {"inicio": "2030-04-29T08:00:00+01:00", "fim": "2030-04-29T13:00:00+01:00"},
+        {"inicio": "2030-04-30T14:00:00+01:00", "fim": "2030-04-30T20:00:00+01:00"}])]), [], [], ESCREVER_RUA % "rua nova"),
+    "rua_sem_horario": ("", dados(avisos=[aviso(1, ["Unhos"], 30, 34, ruas=["Rua Velha"], periodos=[
+        {"inicio": "2030-04-29T08:00:00+01:00", "fim": "2030-04-29T13:00:00+01:00"},
+        {"inicio": "2030-04-30T14:00:00+01:00", "fim": "2030-04-30T20:00:00+01:00"}])]), [], [], ESCREVER_RUA % "rua velha"),
     "rua_nao_encontrada": ("", dados(avisos=[aviso(1, ["Unhos"], 30, 34, ruas=["Rua Nova"])]), [], [], ESCREVER_RUA % "rua velha"),
     "mapa": ("", dados([avaria("Unhos")]), [], [], "document.querySelector('[data-f=\"Bucelas\"]').dispatchEvent(new MouseEvent('click', { bubbles: true }));"),
     "ingles": ("lang=en&zona=Unhos", dados([avaria("Unhos")]), [], [], ""),
@@ -224,6 +230,14 @@ class Estados(unittest.TestCase):
         self.assertIn("Rua António Aleixo", v)
         self.assertNotIn("Rua Nova", v)
         self.assertIn("Não encontrei essa rua", self.ver("rua_nao_encontrada")["ruaResultado"])
+
+    def test_rua_mostra_so_o_seu_horario(self):
+        v = self.ver("rua_com_horario")["ruaResultado"]
+        self.assertIn("14:00", v)
+        self.assertNotIn("08:00", v)
+        v = self.ver("rua_sem_horario")["ruaResultado"]
+        self.assertIn("vários horários", v)
+        self.assertNotIn("08:00", v)
 
     def test_mapa_escolhe_a_localidade(self):
         self.assertEqual(self.confirmar("mapa", "ok", "em Bucelas")["zona"], "Bucelas")

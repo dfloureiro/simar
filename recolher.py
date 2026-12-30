@@ -64,7 +64,7 @@ UNIOES = {
     "Santo Antão e São Julião do Tojal": ["Santo Antão do Tojal", "São Julião do Tojal"],
     "Santo António dos Cavaleiros e Frielas": ["Santo António dos Cavaleiros", "Frielas"],
 }
-VIAS = (r"\b(?:rua|r|avenida|av|praceta|praca|largo|travessa|alameda|estrada|escadinhas|beco|calcada)"
+VIAS = (r"\b(?:rua|r|avenida|av|praceta|pct|praca|largo|lg|travessa|tv|trav|alameda|al|estrada|escadinhas?|beco|bc|calcada|azinhaga)"
         r"\b[^,;:.\n|–-]*")
 MESES = {m: i for i, m in enumerate(
     "janeiro fevereiro marco abril maio junho julho agosto setembro outubro novembro dezembro".split(), 1)}
@@ -170,19 +170,71 @@ def periodos(texto, publicado):
 AVISO_AGUA = (r"interrupcao no abastecimento|^rotura|^intervencao na rede de abastecimento|reparacao d[aeo]s? roturas?|manutencao no reservatorio|"
               r"\b(?:constrangimentos?|perturbac\w+|condicionamentos?|falta|suspensao|cortes?)\b.*\b(?:agua|abastecimento|rede)\b")
 OUTRO_AVISO = r"encerramento|^encerrad|alerta\b.*\b(?:populacao|falsos?|falsas)\b|balc(?:ao|oes)|tolerancia de ponto|tempo severo|esclarecimento|aviso a populacao"
-TIPO_VIA = r"(?:Rua|Avenida|Av\.|Praceta|Praça|Largo|Travessa|Alameda|Estrada|Escadinhas|Beco|Calçada)"
+# Tipos de via e as abreviaturas que os SIMAR usam: "Avª. Luís de Camões" passa a "Avenida Luís de Camões".
+ABREVIATURAS = {"Avenida": r"Av[ªa]?\.?", "Travessa": r"(?:Tv|Trav)\.?", "Largo": r"Lg\.?", "Praceta": r"Pct[ªa]?\.?",
+                "Alameda": r"Al\.", "Beco": r"Bc\.?"}
+TIPO_VIA = (r"(?:Rua|Avenida|Praceta|Praça|Largo|Travessa|Alameda|Estrada|Escadinhas?|Beco|Calçada|Azinhaga|"
+            + "|".join(ABREVIATURAS.values()) + ")")
+# O que vem depois do nome: "nº 2", "do nº23 ao nº53", "nºs pares de 28 a 98", "LT3", "lote 12"…
+NUMEROS_DE_PORTA = (r"\s+(?:(?:d[aeo]s?|com|e|entre|os?)\s+)*"
+                    r"(?:n\.?[º°ª]s?|n[os]{0,2}\.?(?=\s*\d)|n[úu]meros?\s+\d|(?:[ií]m)?pares\s+(?:d[eo]|\d)|lotes?\b|lt\.?\s*\d|portas?\s+(?:n|\d)).*$")
+
+
+def juntar_linhas(texto):
+    """Une os nomes partidos entre duas linhas, como "Rua de" + "São Mateus"."""
+    return re.sub(rf"(\b{TIPO_VIA}(?:\s+[^\s,;:]+)*?\s+d[aeo]s?)[ \t]*\n[ \t]*(?=[A-ZÀ-Ý])", r"\1 ", texto, flags=re.I)
 
 
 def ruas_em(texto):
     """Lista as ruas nomeadas num aviso, sem os números de porta."""
-    abreviatura = r"\b(?:Dr|Dra|Prof|Eng|Gen|Sta|Sto|St|Av|[A-Z])\.\s?"
+    abreviatura = r"\b(?:Dr|Dra|Prof|Eng|Gen|Sta|Sto|St|Av|[A-Z])\. ?"
+    texto = juntar_linhas(texto)
     ruas = []
     for m in re.finditer(rf"\b{TIPO_VIA}\s(?:{abreviatura}|[^,;:.\n(–])+", texto, re.I):
-        for rua in re.split(rf"\s+e\s+(?={TIPO_VIA}\s)", m[0], flags=re.I):
-            rua = re.sub(r"\s+(?:n[º.o]s?|lotes?|lt)\s*\d.*$", "", rua, flags=re.I).strip(" -")
-            if len(rua.split()) > 1 and rua not in ruas:
+        for rua in re.split(rf"\s+e\s+(?={TIPO_VIA}\s)|(?<!\sd[aeo])(?<!\s[àa])\s+(?=Rua\s)", m[0], flags=re.I):
+            rua = re.sub(r"\s+e\s+(?:o\s+)?(?:Bairro|Urbanização|Casal|Quinta|Vivendas?)\s.*$", "", rua, flags=re.I)
+            rua = re.sub(NUMEROS_DE_PORTA, "", rua, flags=re.I)
+            # Restos no fim, como em "Rua Vieira da Silva do nº23", sem estragar a "Rua A" nem a "Rua E".
+            rua = re.sub(r"^(\S+\s.*?\S)(?:\s+(?:d[aeo]s?|e|ao?|até|com|entre))+$", r"\1", rua.strip(" -."), flags=re.I)
+            rua = re.sub(r"^(\S+\s+(?!Nacional\b)\S+\s.*?)\s+\d+$", r"\1", rua, flags=re.I)
+            for tipo, curto in ABREVIATURAS.items():
+                rua = re.sub(rf"^{curto}\s+", tipo + " ", rua, flags=re.I)
+            if len(rua.split()) > 1 and not re.search(r"^\S+\s+(?:d[aeo]s?|da|n[ºo°]?)$", rua) and rua not in ruas:
                 ruas.append(rua)
     return ruas
+
+
+def zonas_do_aviso(titulo, texto):
+    """As localidades de um aviso. "ZONAS ABRANGIDAS EM FRIELAS:" vale mais do que a linha "FREGUESIA:", que dá
+    o nome da união de freguesias inteira ("SANTO ANTÓNIO DOS CAVALEIROS E FRIELAS")."""
+    if any(zonas_em(m) for m in re.findall(r"^(?:zonas|locais) abrangid[ao]s (em [^:\n]+)", limpar(texto), re.M)):
+        texto = re.sub(r"^\s*freguesias?\s*:.*$", "", texto, flags=re.I | re.M)
+    return zonas_em(titulo + "\n" + texto)
+
+
+def horarios_das_ruas(texto, publicado, lidos):
+    """Quando um aviso tem vários períodos, diz quais são os de cada rua: {rua: [posições em `lidos`]}.
+
+    Uma linha com data e horas vale para as ruas dela e das linhas seguintes, até haver outra. Se um horário
+    não tiver ruas a seguir, o aviso está escrito de outra maneira e não se liga nenhuma. As ruas sem horário
+    ficam de fora: a página manda ler o aviso, em vez de adivinhar.
+    """
+    if len(lidos) < 2:
+        return {}
+    horarios, atuais, com_ruas = {}, [], True
+    for linha in juntar_linhas(texto).split("\n"):
+        novos = [lidos.index(p) for p in periodos(linha, publicado) if p in lidos]
+        if novos:
+            if not com_ruas:
+                return {}
+            atuais, com_ruas = novos, False
+        for rua in ruas_em(linha):
+            if atuais:
+                com_ruas = True
+                horarios[rua] = sorted(set(horarios.get(rua, []) + atuais))
+    if not com_ruas:
+        return {}
+    return horarios
 
 
 def assunto(titulo):
@@ -233,11 +285,12 @@ def ler_aviso_agua(aviso):
     texto = texto_de(aviso["content"]["rendered"])
     texto = re.split(r"\nEstamos a trabalhar, todos os dias", texto)[0]
     publicado = datetime.fromisoformat(aviso["date"]).replace(tzinfo=LISBOA)
+    lidos, ruas = periodos(titulo + "\n" + texto, publicado), ruas_em(texto)
     return {
         "id": aviso["id"], "corte": "interrupcao no abastecimento" in limpar(titulo), "titulo": titulo,
         "link": aviso["link"], "publicado": publicado.isoformat(), "modificado": aviso.get("modified"),
-        "zonas": zonas_em(titulo + "\n" + texto), "periodos": periodos(titulo + "\n" + texto, publicado),
-        "ruas": ruas_em(texto), "texto": texto,
+        "zonas": zonas_do_aviso(titulo, texto), "periodos": lidos,
+        "ruas": ruas, "horarios": horarios_das_ruas(texto, publicado, lidos), "texto": texto,
         "concluido": bool(re.search(r"totalmente restabelecido|trabalhos estao concluidos", limpar(texto))),
     }
 
@@ -255,7 +308,7 @@ def ler_programados(avisos, agora):
     return sorted(programados, key=lambda p: p["periodos"][0]["inicio"] if p["periodos"] else p["publicado"])
 
 
-CAMPOS_GUARDADOS = ("id", "corte", "titulo", "link", "publicado", "modificado", "zonas", "ruas", "periodos", "concluido")
+CAMPOS_GUARDADOS = ("id", "corte", "titulo", "link", "publicado", "modificado", "zonas", "ruas", "horarios", "periodos", "concluido")
 
 
 def atualizar_programados(guardados, avisos):
@@ -336,20 +389,60 @@ def juntar_historico(guardado, publicado):
     return juntos + publicado[len(guardado):]
 
 
-def dados_validos(dados):
-    """Diz se um dados.json tem a forma que a recolha e a página esperam."""
-    return (isinstance(dados, dict)
-            and all(isinstance(dados.get(fonte), dict) and {"verificado", "erro", lista} <= set(dados[fonte])
-                    and isinstance(dados[fonte][lista], list)
-                    for fonte, lista in (("ativos", "cortes"), ("programados", "avisos"))))
+def e_texto(v):
+    return isinstance(v, str) and bool(v)
+
+
+def e_data(v):
+    try:
+        return datetime.fromisoformat(v).tzinfo is not None
+    except (TypeError, ValueError):
+        return False
+
+
+def ou_nada(teste):
+    return lambda v: v is None or teste(v)
+
+
+def lista_de(teste):
+    return lambda v: isinstance(v, list) and all(map(teste, v))
+
+
+def com_campos(**campos):
+    """Um objeto com estes campos, cada um a passar no seu teste. Pode ter outros."""
+    return lambda v: isinstance(v, dict) and all(nome in v and teste(v[nome]) for nome, teste in campos.items())
+
+
+def e_logico(v):
+    return isinstance(v, bool)
+
+
+def e_numero(v):
+    return isinstance(v, int) and not isinstance(v, bool)
+
+
+# Os campos que a página usa sem confirmar se existem. Se a página passar a usar outro, junte-o aqui.
+e_periodo = com_campos(inicio=e_data, fim=e_data)
+AVISO = dict(id=e_numero, titulo=e_texto, link=e_texto, publicado=e_data)
+PROGRAMADO = dict(AVISO, corte=e_logico, concluido=e_logico, zonas=lista_de(e_texto), ruas=lista_de(e_texto),
+                  periodos=lista_de(e_periodo))
+GERAL = dict(AVISO, texto=e_texto, motivo=ou_nada(e_texto), ultimo_dia=ou_nada(e_texto), fim=e_data)
+CORTE = dict(freguesia=e_texto, zona=e_texto, zonas=lista_de(e_texto), visto_primeiro=e_data)
+dados_validos = com_campos(
+    ativos=com_campos(verificado=ou_nada(e_data), erro=ou_nada(e_texto), por_ler=lista_de(e_texto),
+                      cortes=lista_de(com_campos(**CORTE, texto=e_texto, fim_previsto=ou_nada(e_data)))),
+    programados=com_campos(verificado=ou_nada(e_data), erro=ou_nada(e_texto),
+                           avisos=lista_de(com_campos(**PROGRAMADO, texto=e_texto))),
+    lixo=lista_de(com_campos(**GERAL)), outros=lista_de(com_campos(**GERAL)))
+historico_valido = lista_de(com_campos(**CORTE, desapareceu=ou_nada(e_data),
+                                       previsoes=lambda v: bool(v) and lista_de(ou_nada(e_data))(v)))
+programados_validos = lista_de(lambda v: com_campos(**PROGRAMADO)(v) and bool(v["periodos"]))
 
 
 def problemas(site=SITE):
     """Lista o que impede o site de ser publicado. Vazia se estiver tudo bem."""
     maus = []
-    for nome, valido in (("dados", dados_validos),
-                         ("historico", lambda h: isinstance(h, list) and all("visto_primeiro" in r and r.get("previsoes") for r in h)),
-                         ("programados", lambda p: isinstance(p, list) and all(r.get("periodos") for r in p))):
+    for nome, valido in (("dados", dados_validos), ("historico", historico_valido), ("programados", programados_validos)):
         caminho = site / f"{nome}.json"
         try:
             if not valido(json.loads(caminho.read_text("utf-8"))):

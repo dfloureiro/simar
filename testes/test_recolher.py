@@ -248,7 +248,7 @@ class Recolha(unittest.TestCase):
             self.assertEqual(len(d["programados"]["avisos"]), na_pagina, (dia, hora))
             self.assertEqual(len(self.programados()), 1)
         guardado = self.programados()[0]
-        self.assertEqual(set(guardado), {"id", "corte", "titulo", "link", "publicado", "modificado", "zonas", "ruas", "periodos", "concluido"})
+        self.assertEqual(set(guardado), {"id", "corte", "titulo", "link", "publicado", "modificado", "zonas", "ruas", "horarios", "periodos", "concluido"})
         self.assertEqual((guardado["zonas"], guardado["ruas"]), (["Unhos"], ["Rua Nova", "Rua Velha"]))
 
     def test_programado_ja_acabado_na_primeira_vez(self):
@@ -353,6 +353,55 @@ class Recolha(unittest.TestCase):
             self.assertEqual(len(r.problemas(self.site)), 1, (ficheiro, mau))
             caminho.write_text(antes, "utf-8")
         self.assertEqual(r.problemas(self.site), [])
+
+    def test_validar_os_campos_da_pagina(self):
+        d = self.correr(pagina(corte("A", "29-12-2026 às 13h")), 0)
+        self.assertTrue(r.dados_validos(d))
+        for fonte, campo in (("ativos", "por_ler"), ("ativos", "cortes"), ("programados", "avisos"), ("programados", "erro")):
+            mau = json.loads(json.dumps(d))
+            del mau[fonte][campo]
+            self.assertFalse(r.dados_validos(mau), campo)
+        for campo in ("zonas", "fim_previsto", "visto_primeiro"):
+            mau = json.loads(json.dumps(d))
+            del mau["ativos"]["cortes"][0][campo]
+            self.assertFalse(r.dados_validos(mau), campo)
+        mau = json.loads(json.dumps(d))
+        mau["ativos"]["cortes"][0]["fim_previsto"] = "amanhã"
+        self.assertFalse(r.dados_validos(mau))
+        d["ativos"]["cortes"][0]["fim_previsto"] = None  # os SIMAR nem sempre dizem quando acaba
+        self.assertTrue(r.dados_validos(d))
+
+    def test_ruas(self):
+        for texto, ruas in (
+                ("Avª. Luís de Camões nº60 (LT91)", ["Avenida Luís de Camões"]),
+                ("Rua Vieira da Silva do nº23 ao nº53.", ["Rua Vieira da Silva"]),
+                ("Rua da República nºs pares de 28 a 98 e nºs ímpares de 55 a 93", ["Rua da República"]),
+                ("Al. do Porto Pinheiro, Bc. do Leal, Tv. da Prezinha", ["Alameda do Porto Pinheiro", "Beco do Leal", "Travessa da Prezinha"]),
+                ("Rua de\nSão Mateus , Rua Nova", ["Rua de São Mateus", "Rua Nova"]),
+                ("Beco do Cuco Rua Catarina Eufémia", ["Beco do Cuco", "Rua Catarina Eufémia"]),
+                ("Rua Olivença e Bairro do Contador", ["Rua Olivença"]),
+                ("Rua Particular à Rua das Giestas", ["Rua Particular à Rua das Giestas"]),
+                ("Travessa da Rua Nova", ["Travessa da Rua Nova"]),
+                ("Rua A, Rua E e Rua 1", ["Rua A", "Rua E", "Rua 1"]),
+                ("Rua Portas do Sol, Estrada Nacional 115, Rua 25 de Abril LT3", ["Rua Portas do Sol", "Estrada Nacional 115", "Rua 25 de Abril"]),
+                ("Rua de São Tomé e Príncipe", ["Rua de São Tomé e Príncipe"])):
+            self.assertEqual(r.ruas_em(texto), ruas, texto)
+
+    def test_horarios_das_ruas(self):
+        publicado = datetime(2026, 4, 20, tzinfo=r.LISBOA)
+
+        def horarios(texto):
+            return r.horarios_das_ruas(texto, publicado, r.periodos(texto, publicado))
+        manha, tarde = "29 DE ABRIL, ENTRE AS 8H E AS 13H", "29 DE ABRIL, ENTRE AS 13H E AS 18H"
+        self.assertEqual(horarios(f"Obras na Rua C.\n{manha}: Rua A.\n{tarde}:\nRua B\nRua A"), {"Rua A": [0, 1], "Rua B": [1]})
+        self.assertEqual(horarios(f"{manha}: Rua A."), {})  # um só horário vale para todas
+        # As ruas antes do horário: não se adivinha.
+        self.assertEqual(horarios(f"Rua A\n{manha}\nRua B\n{tarde}"), {})
+
+    def test_zonas_abrangidas_valem_mais_do_que_a_freguesia(self):
+        uniao = "FREGUESIA: SANTO ANTÓNIO DOS CAVALEIROS E FRIELAS\n"
+        self.assertEqual(r.zonas_do_aviso("Interrupção", uniao + "ZONAS ABRANGIDAS EM FRIELAS:\nRua A"), ["Frielas"])
+        self.assertEqual(r.zonas_do_aviso("Interrupção", uniao + "ZONAS ABRANGIDAS: Rua A"), ["Frielas", "Santo António dos Cavaleiros"])
 
     def test_alerta_de_avisos_por_interpretar(self):
         def alerta(dia, hora, texto="Formato novo"):

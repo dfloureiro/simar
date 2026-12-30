@@ -23,8 +23,7 @@ class AvisosReais(unittest.TestCase):
                 self.assertEqual(r.assunto(r.texto_de(aviso["title"]["rendered"])), esperado["assunto"])
                 if esperado["assunto"] == "agua":
                     lido = r.ler_aviso_agua(aviso)
-                    lido.update(assunto="agua", periodos=[[p["inicio"], p["fim"]] for p in lido["periodos"]],
-                                quantas_ruas=len(lido["ruas"]), primeira_rua=(lido["ruas"] or [None])[0])
+                    lido.update(assunto="agua", periodos=[[p["inicio"], p["fim"]] for p in lido["periodos"]])
                 else:
                     publicado = datetime.fromisoformat(aviso["date"]).replace(tzinfo=r.LISBOA)
                     lido = dict(r.ler_gerais([aviso], publicado, esperado["assunto"])[0], assunto=esperado["assunto"])

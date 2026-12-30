@@ -18,8 +18,7 @@
    "corte": true,
    "concluido": false,
    "zonas": [
-    "Frielas",
-    "Santo António dos Cavaleiros"
+    "Frielas"
    ],
    "periodos": [
     [
@@ -31,8 +30,55 @@
      "2026-12-15T15:00:00+00:00"
     ]
    ],
-   "quantas_ruas": 9,
-   "primeira_rua": "Rua Cidade da Covilhã"
+   "ruas": [
+    "Rua Cidade da Covilhã",
+    "Rua Cidade de Braga",
+    "Rua Cidade de Santarém",
+    "Rua Cidade de Loures",
+    "Rua das Lameiras",
+    "Rua Cidade de Beja",
+    "Rua Cidade de Évora",
+    "Rua Cidade de Faro",
+    "Rua Cidade de Lisboa"
+   ],
+   "horarios": {
+    "Rua Cidade da Covilhã": [
+     0,
+     1
+    ],
+    "Rua Cidade de Braga": [
+     0,
+     1
+    ],
+    "Rua Cidade de Santarém": [
+     0,
+     1
+    ],
+    "Rua Cidade de Loures": [
+     0,
+     1
+    ],
+    "Rua das Lameiras": [
+     0,
+     1
+    ],
+    "Rua Cidade de Beja": [
+     0,
+     1
+    ],
+    "Rua Cidade de Évora": [
+     0,
+     1
+    ],
+    "Rua Cidade de Faro": [
+     0,
+     1
+    ],
+    "Rua Cidade de Lisboa": [
+     0,
+     1
+    ]
+   }
   }
  },
  {
@@ -62,8 +108,10 @@
      "2026-12-17T17:00:00+00:00"
     ]
    ],
-   "quantas_ruas": 1,
-   "primeira_rua": "RUA DOM AFONSO HENRIQUES"
+   "ruas": [
+    "RUA DOM AFONSO HENRIQUES"
+   ],
+   "horarios": {}
   }
  },
  {
@@ -95,8 +143,37 @@
      "2026-12-03T18:00:00+00:00"
     ]
    ],
-   "quantas_ruas": 28,
-   "primeira_rua": "Rua José Duarte Lexim"
+   "ruas": [
+    "Rua José Duarte Lexim",
+    "Rua Heróis de Chaimite",
+    "Rua Norberto Oliveira",
+    "Praceta António José da Silva",
+    "Praceta Camilo Pessanha",
+    "Rua Álvaro de Campos",
+    "Rua Marechal Humberto Delgado",
+    "Rua Diu",
+    "Rua de Angola",
+    "Rua Ilha da Madeira",
+    "Rua de Timor",
+    "Rua Damão",
+    "Rua de Moçambique",
+    "Praceta Sidónio Muralha",
+    "Rua Pedro Álvares Cabral",
+    "Largo José Afonso",
+    "Praceta de Goa",
+    "Rua Macau",
+    "Rua Manuel Ferreira",
+    "Avenida das Forças Armadas",
+    "Praceta Maria Lamas",
+    "Rua de Cabo Verde",
+    "Rua dos Açores",
+    "Rua de São Tomé e Príncipe",
+    "Rua da Guiné",
+    "Rua Presidente Samora Machel",
+    "Rua Júlio Borba",
+    "Rua General Alves Roçadas"
+   ],
+   "horarios": {}
   }
  },
  {
@@ -127,8 +204,65 @@
      "2026-09-10T21:00:00+01:00"
     ]
    ],
-   "quantas_ruas": 56,
-   "primeira_rua": "Rua da Caiada"
+   "ruas": [
+    "Rua da Caiada",
+    "Praceta Francisco A. Taborda",
+    "Rua Alves da Cunha",
+    "Rua Mário Viegas",
+    "Praceta Ivone Silva",
+    "Rua Palmira Bastos",
+    "Rua João Villaret",
+    "Praceta João Villaret",
+    "Rua Casalinho do Outeiro",
+    "Rua Alfredo Ruas",
+    "Rua Aura Abranches",
+    "Praceta Augusto Rosa",
+    "Travessa Palmira Bastos",
+    "Rua Torcato Jorge",
+    "Rua Nascimento Fernandes",
+    "Escadinhas José Carlos dos Santos",
+    "Rua Ivone Silva",
+    "Praceta Rogério Paulo",
+    "Rua Maria Matos",
+    "Rua Estevão Amarante",
+    "Rua António Sousa Bastos",
+    "Praceta Terra da Mina",
+    "Rua Comandante Sacadura Cabral",
+    "Rua da Solidariedade",
+    "Praceta da Concórdia",
+    "Rua Vasco Santana",
+    "Praceta Pêro Escobar",
+    "Praceta Nuno Tristão",
+    "Praceta Diogo Gomes",
+    "Rua Cristóvão Colombo",
+    "Praça da Ordem de Cristo",
+    "Rua João de Santarém",
+    "Rua D. Tristão Vaz Teixeira",
+    "Praceta Diogo de Teive",
+    "Rua D. João de Castro",
+    "Rua Bartolomeu Perestrelo",
+    "Praceta 25 de Agosto",
+    "Rua Diogo de Silves",
+    "Rua Dr. Francisco de Almeida",
+    "Praceta Paulo Gama",
+    "Praceta Gonçalves Zarco",
+    "Praceta João Paiva",
+    "Rua Almada Negreiros",
+    "Rua Tony de Matos",
+    "Praceta David Mourão Ferreira",
+    "Travessa do Pomarinho",
+    "Rua do Pomarinho",
+    "Rua Artur Bual",
+    "Rua Soares dos Reis",
+    "Rua Alfredo Keil",
+    "Rua Abel Manta",
+    "Rua Vieira da Silva",
+    "Rua Beatriz Costa",
+    "Rua Laura Alves",
+    "Avenida Amália Rodrigues",
+    "Largo Artur Semedo"
+   ],
+   "horarios": {}
   }
  },
  {
@@ -158,8 +292,23 @@
      "2026-07-08T18:00:00+01:00"
     ]
    ],
-   "quantas_ruas": 14,
-   "primeira_rua": "Rua Cidade de Lamego"
+   "ruas": [
+    "Rua Cidade de Lamego",
+    "Avenida do Vale Grande",
+    "Rua Cidade de Santarém",
+    "Rua Cidade de Leiria",
+    "Rua de São Pedro",
+    "Rua de São Domingos",
+    "Rua Cidade de Loures",
+    "Rua Cidade de Alcobaça",
+    "Rua de São Martinho",
+    "Rua Cidade de Aveiro",
+    "Rua Cidade de Odivelas",
+    "Rua Cidade da Figueira da Foz",
+    "Rua de São José",
+    "Rua Cidade de Castelo Branco"
+   ],
+   "horarios": {}
   }
  },
  {
@@ -190,8 +339,8 @@
      "2026-06-24T06:00:00+01:00"
     ]
    ],
-   "quantas_ruas": 0,
-   "primeira_rua": null
+   "ruas": [],
+   "horarios": {}
   }
  },
  {
@@ -233,8 +382,30 @@
      "2026-04-30T20:00:00+01:00"
     ]
    ],
-   "quantas_ruas": 5,
-   "primeira_rua": "Rua do Poder Local"
+   "ruas": [
+    "Rua do Poder Local",
+    "Largo da Amoreira",
+    "Rua Adriano Correia de Oliveira",
+    "Rua 25 de Abril",
+    "Rua Almirante Gago Coutinho"
+   ],
+   "horarios": {
+    "Largo da Amoreira": [
+     0
+    ],
+    "Rua Adriano Correia de Oliveira": [
+     1
+    ],
+    "Rua 25 de Abril": [
+     2
+    ],
+    "Rua do Poder Local": [
+     2
+    ],
+    "Rua Almirante Gago Coutinho": [
+     3
+    ]
+   }
   }
  },
  {
@@ -259,8 +430,10 @@
     "Frielas"
    ],
    "periodos": [],
-   "quantas_ruas": 1,
-   "primeira_rua": "Rua Cidade de Braga"
+   "ruas": [
+    "Rua Cidade de Braga"
+   ],
+   "horarios": {}
   }
  },
  {
@@ -290,8 +463,18 @@
      "2025-12-16T18:30:00+00:00"
     ]
    ],
-   "quantas_ruas": 9,
-   "primeira_rua": "Rua Cidade de Oslo"
+   "ruas": [
+    "Rua Cidade de Oslo",
+    "Rua Cidade de Madrid",
+    "Rua Cidade de Paris",
+    "Rua Cidade de Bruxelas",
+    "Rua Cidade de Lisboa",
+    "Rua Cidade de Viena",
+    "Rua Cidade de Amsterdão",
+    "Praceta Cidade de Roma",
+    "Praceta Cidade de Londres"
+   ],
+   "horarios": {}
   }
  },
  {
@@ -323,8 +506,49 @@
      "2025-11-04T02:00:00+00:00"
     ]
    ],
-   "quantas_ruas": 38,
-   "primeira_rua": "Rua Santa Catarina"
+   "ruas": [
+    "Rua Santa Catarina",
+    "Rua Alto da Carrasqueira",
+    "Rua Casal da Mata",
+    "Travessa de Santa Catarina",
+    "Largo da Laje",
+    "Rua das Antas",
+    "Rua da Escola Primária",
+    "Rua da Caneja",
+    "Rua da Carrasqueira",
+    "Rua do Casal das Figueiras",
+    "Travessa Dário Cannas",
+    "Estrada do Ceirão",
+    "Rua Progresso",
+    "Rua Eng.º Carlos Santos",
+    "Rua dos Rouxinóis",
+    "Rua do Campo Desportivo",
+    "Rua da Ermida",
+    "Rua Sociedade Recreativa Beneficência Montemorense",
+    "Beco Eng.º Carlos Santos",
+    "Rua Major Rosa Bastos",
+    "Largo da Boa Vontade",
+    "Azinhaga da Caneja",
+    "Largo da Saudade",
+    "Beco Particular ao Pombal",
+    "Rua do Olival",
+    "Rua da Belavista",
+    "Rua Olivença",
+    "Rua Barbosa du Bocage",
+    "Rua Cesário Verde",
+    "Rua Alves Redol",
+    "Rua Alexandre Herculano",
+    "Rua Eça de Queiróz",
+    "Travessa do Duque",
+    "Rua Boavista",
+    "Rua da Boa Esperança",
+    "Rua da Eira",
+    "Escadinha do Borrageiro",
+    "Travessa de Santo António",
+    "Rua da Boa Vontade",
+    "Estrada de Montemor"
+   ],
+   "horarios": {}
   }
  },
  {
@@ -355,8 +579,19 @@
      "2025-09-13T17:00:00+01:00"
     ]
    ],
-   "quantas_ruas": 9,
-   "primeira_rua": "Rua Bernardino António Gomes"
+   "ruas": [
+    "Rua Bernardino António Gomes",
+    "Rua D. João de Castro",
+    "Rua Carlos Ribeiro",
+    "Rua Manuel Valadares",
+    "Rua Rómulo de Carvalho",
+    "Rua Correia da Serra",
+    "Rua José Anastácio da Cunha",
+    "Rua Sebastião e Silva",
+    "Avenida Luís de Camões",
+    "Rua Vieira da Silva"
+   ],
+   "horarios": {}
   }
  },
  {
@@ -384,8 +619,8 @@
     "Unhos"
    ],
    "periodos": [],
-   "quantas_ruas": 0,
-   "primeira_rua": null
+   "ruas": [],
+   "horarios": {}
   }
  },
  {
@@ -415,8 +650,8 @@
      "2025-03-05T12:00:00+00:00"
     ]
    ],
-   "quantas_ruas": 0,
-   "primeira_rua": null
+   "ruas": [],
+   "horarios": {}
   }
  },
  {
@@ -447,8 +682,56 @@
      "2024-11-26T14:00:00+00:00"
     ]
    ],
-   "quantas_ruas": 46,
-   "primeira_rua": "Rua Gil Vicente"
+   "ruas": [
+    "Rua Gil Vicente",
+    "Rua Augusto Gil",
+    "Rua Lobito",
+    "Rua S. José",
+    "Rua Cesário Verde",
+    "Rua João das Regras",
+    "Rua Duque da Terceira",
+    "Avenida Magalhães Coutinho",
+    "Rua Fernando Namora",
+    "Rua Mário Moreira",
+    "Travessa Gregório Rodrigues Fernandes",
+    "Rua Pulido Valente",
+    "Rua João Maria Porto",
+    "Avenida Reinaldo dos Santos",
+    "Praceta Fernando de Almeida",
+    "Praceta Manuel Álvares",
+    "Praceta Ladislau Patrício",
+    "Praceta Aleixo Abreu",
+    "Praceta Tiago Augusto de Almeida",
+    "Rua Silva Carvalho",
+    "Praceta Álvaro António Pinheiro Rodrigues",
+    "Rua Cristóvão da Costa",
+    "Rua Maria José Cardo",
+    "Praça Portugal",
+    "Rua Augusto da Cunha Lamas",
+    "Rua Antero de Quental",
+    "Rua Diogo Guilherme Silva Alves Furtado",
+    "Avenida das Acácias",
+    "Praceta José Maria Bomtempo",
+    "Rua Eusébio Leão",
+    "Praceta Manuel Nazaré Cordeiro Ferreira",
+    "Praceta Francisco Cambournac",
+    "Praceta Afonso Dinis Portugal",
+    "Rua Rodrigo Paganino",
+    "Travessa Augusto da Cunha Lamas",
+    "Alameda do Porto Pinheiro",
+    "Rua Lima Basto",
+    "Praceta Bernardino de Almeida",
+    "Rua S. Pedro",
+    "Rua Filipa Vacondeus",
+    "Avenida das Oliveiras",
+    "Avenida Dr. António Manuel Silva Marques",
+    "Rua Embaixador Aristides de Sousa Mendes",
+    "Praceta dos Girassóis",
+    "Avenida Dr. Salgado Zenha",
+    "Avenida António dos Santos Rodrigues",
+    "Rua Veríssimo Sim Sim"
+   ],
+   "horarios": {}
   }
  },
  {
@@ -479,8 +762,54 @@
      "2024-06-28T12:00:00+01:00"
     ]
    ],
-   "quantas_ruas": 44,
-   "primeira_rua": "Largo dos Autocarros"
+   "ruas": [
+    "Largo dos Autocarros",
+    "Rua das Mouriscas",
+    "Beco do Luar",
+    "Rua da Peça",
+    "Rua Nova",
+    "Rua S. Sebastião",
+    "Rua da Fonte Velha",
+    "Rua da Paz",
+    "Rua dos Unidos",
+    "Rua Fernando Namora",
+    "Rua do Poço",
+    "Rua da Padaria",
+    "Travessa Santo André",
+    "Rua Portela das Maunças",
+    "Rua Combatentes do Ultramar",
+    "Rua do Sol",
+    "Calçada da Azenha",
+    "Rua das Hortas",
+    "Rua da Bola",
+    "Rua Salvador Hermenegildo",
+    "Beco dos Unidos",
+    "Rua dos Moinhos",
+    "Rua dos Depósitos",
+    "Rua Maria da Conceição Silva",
+    "Rua Casal dos Pomares",
+    "Beco do Poço",
+    "Rua Maria Etelvina Estácio Batista",
+    "Rua das Flores",
+    "Rua da Estrada Velha",
+    "Rua Principal",
+    "Largo Marechal Carmona",
+    "Estrada de Santa Eulália",
+    "Rua Angola",
+    "Rua das Fontelas",
+    "Rua Joaquim Caetano Dias",
+    "Rua António da Silva Capela",
+    "Rua das Lavadeiras",
+    "Rua do Parque",
+    "Rua do Rossio",
+    "Rua das Irinhas",
+    "Travessa do Parque",
+    "Azinhaga da Torre",
+    "Rua do Silval",
+    "Travessa Maria Etelvina Estácio Batista",
+    "Rua das Ruivas"
+   ],
+   "horarios": {}
   }
  },
  {
@@ -510,8 +839,53 @@
      "2024-05-09T17:00:00+01:00"
     ]
    ],
-   "quantas_ruas": 40,
-   "primeira_rua": "Rua da Mouraria"
+   "ruas": [
+    "Rua da Mouraria",
+    "Rua Dr. António Carvalho Figueiredo",
+    "Rua Dr. António Antunes de Almeida",
+    "Rua António Frade",
+    "Rua Francisco Sales Ribeiro",
+    "Rua Casal das Torres",
+    "Rua José Afonso",
+    "Rua Maria Guilhermina Ascenso",
+    "Rua António Rodrigues Ascenso",
+    "Rua Dário Cannas",
+    "Rua Comandante Carvalho Araújo",
+    "Rua Telhados",
+    "Rua Cabine",
+    "Rua Guilherme Custódio Lopes",
+    "Rua Campo da Bola",
+    "Rua do Alecrim",
+    "Rua CSL das Cobras",
+    "Rua Francisco Simões",
+    "Rua Maria Amália Vaz de Carvalho",
+    "Rua das Rosas",
+    "Rua Sta. Petronilha",
+    "Travessa Guilherme Custódio Lopes",
+    "Rua Manuel Miguel Brazuna",
+    "Rua das Dálias",
+    "Rua Luís de Camões",
+    "Rua José Lopes Casquilho",
+    "Rua de Santo António",
+    "Largo Rancho Velho",
+    "Rua António Cardoso Ivo",
+    "Rua da Escola Primária",
+    "Rua José Gomes Carapinha",
+    "Rua São Miguel",
+    "Travessa da Prezinha",
+    "Rua São Silvestre",
+    "Rua de São João",
+    "Rua de Santa Rita de Cássia",
+    "Rua da Ermida",
+    "Rua de Santa Filomena",
+    "Rua de Santa Maria Madalena",
+    "Beco Dr. António Carvalho Figueiredo",
+    "Rua das Várzeas",
+    "Rua de São Pedro",
+    "Rua de Santa Luzia da Boavista",
+    "Rua do Sol"
+   ],
+   "horarios": {}
   }
  },
  {

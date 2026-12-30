@@ -300,6 +300,7 @@
   // A chave é o texto em português. Os testes confirmam que nenhum texto fica sem tradução.
   var EN = {
     "Cortes de água em Loures e Odivelas": "Water outages in Loures and Odivelas",
+    "o aviso tem vários horários, veja nele o desta rua": "the notice has several times, check it for this street",
     "Onde vive?": "Where do you live?",
     "A carregar…": "Loading…",
     "Partilhar": "Share",
@@ -840,6 +841,13 @@
     return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
       .replace(/\b(rua|avenida|av|praceta|praca|largo|travessa|alameda|estrada|escadinhas|beco|calcada|de|da|do|das|dos)\b/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
   }
+  // Com vários horários no aviso, só se mostra o desta rua. Se não se souber qual é, manda-se ler o aviso.
+  function quandoNaRua(r) {
+    var todos = r.aviso.periodos, desta = (r.aviso.horarios || {})[r.nome];
+    if (!todos.length) return t("data por confirmar");
+    if (todos.length > 1 && !desta) return t("o aviso tem vários horários, veja nele o desta rua");
+    return (desta ? desta.map(function (i) { return todos[i]; }) : todos).map(function (x) { return periodo(x); }).join("; ");
+  }
   function procurarRua() {
     var alvo = el("div"), q = simples($("procurar").value);
     preencherRua(alvo, q);
@@ -857,7 +865,7 @@
       var p = el("p", "", "achada"), a = el("a", t("Ver o aviso"));
       a.href = "#aviso-" + r.aviso.id;
       a.addEventListener("click", function () { document.querySelector("#aviso-" + r.aviso.id + " details").open = true; });
-      p.append(el("b", r.nome), ": " + (r.aviso.periodos.length ? r.aviso.periodos.map(function (x) { return periodo(x); }).join("; ") : t("data por confirmar")) + ". " + t("Pode abranger só alguns números.") + " ", a);
+      p.append(el("b", r.nome), ": " + quandoNaRua(r) + ". " + t("Pode abranger só alguns números.") + " ", a);
       alvo.append(p);
     });
     if (achadas.length > 5) alvo.append(el("p", t("E mais {0}. Escreva o nome completo.", achadas.length - 5)));

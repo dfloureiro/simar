@@ -10,6 +10,7 @@
    "Prior Velho"
   ],
   "ruas": [],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2024-02-02T09:00:00+00:00",
@@ -29,6 +30,7 @@
    "Santo António dos Cavaleiros"
   ],
   "ruas": [],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2024-02-14T08:30:00+00:00",
@@ -69,26 +71,31 @@
    "Rua Maria Amália Vaz de Carvalho",
    "Rua das Rosas",
    "Rua Sta. Petronilha",
+   "Travessa Guilherme Custódio Lopes",
    "Rua Manuel Miguel Brazuna",
    "Rua das Dálias",
    "Rua Luís de Camões",
    "Rua José Lopes Casquilho",
    "Rua de Santo António",
+   "Largo Rancho Velho",
    "Rua António Cardoso Ivo",
    "Rua da Escola Primária",
    "Rua José Gomes Carapinha",
    "Rua São Miguel",
+   "Travessa da Prezinha",
    "Rua São Silvestre",
    "Rua de São João",
    "Rua de Santa Rita de Cássia",
    "Rua da Ermida",
    "Rua de Santa Filomena",
    "Rua de Santa Maria Madalena",
+   "Beco Dr. António Carvalho Figueiredo",
    "Rua das Várzeas",
    "Rua de São Pedro",
    "Rua de Santa Luzia da Boavista",
    "Rua do Sol"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2024-05-09T08:00:00+01:00",
@@ -150,10 +157,12 @@
    "Rua do Rossio",
    "Rua das Irinhas",
    "Travessa do Parque",
+   "Azinhaga da Torre",
    "Rua do Silval",
    "Travessa Maria Etelvina Estácio Batista",
    "Rua das Ruivas"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2024-06-12T09:00:00+01:00",
@@ -331,6 +340,7 @@
    "Rua Cova da Igreja",
    "Rua dos Arneiros"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2024-06-25T09:00:00+01:00",
@@ -381,6 +391,7 @@
    "AVENIDA ARISTIDES DE SOUSA MENDES",
    "AVENIDA 25 DE ABRIL"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2024-06-27T08:45:00+01:00",
@@ -442,10 +453,12 @@
    "Rua do Rossio",
    "Rua das Irinhas",
    "Travessa do Parque",
+   "Azinhaga da Torre",
    "Rua do Silval",
    "Travessa Maria Etelvina Estácio Batista",
    "Rua das Ruivas"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2024-06-28T09:00:00+01:00",
@@ -498,6 +511,7 @@
    "Rua Brunilde Júdice",
    "Rua Casalinho do Outeiro"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2024-07-11T08:00:00+01:00",
@@ -523,6 +537,7 @@
    "Rua Beira Tejo",
    "Travessa Beira Tejo"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2024-09-05T09:00:00+01:00",
@@ -544,6 +559,7 @@
   "ruas": [
    "Avenida Salgado Zenha"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2024-09-16T09:00:00+01:00",
@@ -584,6 +600,7 @@
    "Largo Elina Guimarães",
    "Rua Doutora Maria Máxima Vaz"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2024-10-03T09:30:00+01:00",
@@ -613,7 +630,7 @@
    "Travessa do Ribeiro",
    "Rua 14 de Dezembro",
    "Rua Maria Lamas",
-   "Av. São Sebastião",
+   "Avenida São Sebastião",
    "Rua da Fé",
    "Rua do Vale de Santo António",
    "Rua 24 de Junho",
@@ -696,7 +713,7 @@
    "Rua dos Franciscos",
    "Rua B",
    "Rua A",
-   "Rua C.\nCASAL DA SERRA",
+   "Rua C",
    "Rua General Humberto Delgado",
    "Rua Vicente António de Sousa",
    "Rua da Quinta Vicente António",
@@ -706,6 +723,7 @@
    "Rua Impasse",
    "Rua Marechal Gomes da Costa"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2024-10-16T00:00:00+01:00",
@@ -782,6 +800,7 @@
    "Praceta Carriscoop",
    "Praceta dos Montes Agudos"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2024-10-22T08:00:00+01:00",
@@ -858,6 +877,7 @@
    "Praceta Carriscoop",
    "Praceta dos Montes Agudos"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2024-11-05T09:00:00+00:00",
@@ -883,6 +903,7 @@
    "Rua Cidade de Goa",
    "Rua Particular à Rua Cidade de Goa"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2024-11-21T14:00:00+00:00",
@@ -909,6 +930,7 @@
    "Rua Cândido Fernandes de Oliveira",
    "Rua Alves Redol"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2024-11-22T09:00:00+00:00",
@@ -936,13 +958,13 @@
    "Rua Cesário Verde",
    "Rua João das Regras",
    "Rua Duque da Terceira",
-   "Av. Magalhães Coutinho",
+   "Avenida Magalhães Coutinho",
    "Rua Fernando Namora",
    "Rua Mário Moreira",
    "Travessa Gregório Rodrigues Fernandes",
    "Rua Pulido Valente",
    "Rua João Maria Porto",
-   "Av. Reinaldo dos Santos",
+   "Avenida Reinaldo dos Santos",
    "Praceta Fernando de Almeida",
    "Praceta Manuel Álvares",
    "Praceta Ladislau Patrício",
@@ -956,7 +978,7 @@
    "Rua Augusto da Cunha Lamas",
    "Rua Antero de Quental",
    "Rua Diogo Guilherme Silva Alves Furtado",
-   "Av. das Acácias",
+   "Avenida das Acácias",
    "Praceta José Maria Bomtempo",
    "Rua Eusébio Leão",
    "Praceta Manuel Nazaré Cordeiro Ferreira",
@@ -964,18 +986,20 @@
    "Praceta Afonso Dinis Portugal",
    "Rua Rodrigo Paganino",
    "Travessa Augusto da Cunha Lamas",
+   "Alameda do Porto Pinheiro",
    "Rua Lima Basto",
    "Praceta Bernardino de Almeida",
    "Rua S. Pedro",
    "Rua Filipa Vacondeus",
-   "Av. das Oliveiras",
-   "Av. Dr. António Manuel Silva Marques",
+   "Avenida das Oliveiras",
+   "Avenida Dr. António Manuel Silva Marques",
    "Rua Embaixador Aristides de Sousa Mendes",
    "Praceta dos Girassóis",
-   "Av. Dr. Salgado Zenha",
-   "Av. António dos Santos Rodrigues",
+   "Avenida Dr. Salgado Zenha",
+   "Avenida António dos Santos Rodrigues",
    "Rua Veríssimo Sim Sim"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2024-11-26T08:00:00+00:00",
@@ -1009,6 +1033,7 @@
    "Rua José Augusto Gouveia",
    "Rua Coronel João Brás de Oliveira"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2024-11-28T00:10:00+00:00",
@@ -1134,6 +1159,7 @@
    "Travessa do Forte",
    "Rua João Pedro Valente",
    "Rua Maria Eusébia",
+   "Azinhaga do Mouquito",
    "Rua do Serradinho",
    "Largo General Humberto Delgado",
    "Rua João Pereira Borges",
@@ -1146,6 +1172,7 @@
    "Rua do Moinho",
    "Rua Direita",
    "Escadinhas do Duque",
+   "Azinhaga do Vale",
    "Rua Casal do Toneca",
    "Beco do Joca",
    "Beco da Aroeira",
@@ -1162,6 +1189,7 @@
    "Rua Alfredo Dinis",
    "Rua Forno da Cal"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2024-12-19T08:30:00+00:00",
@@ -1222,7 +1250,7 @@
    "Rua José Saramago",
    "Rua dos Besouros",
    "Rua Cidade de Luanda",
-   "Rua de",
+   "Rua de São Mateus",
    "Avenida 25 de Abril",
    "Rua Ilha do Porto Santo",
    "Rua Heróis dos Dembos",
@@ -1231,9 +1259,10 @@
    "Rua Capitão Salgueiro Maia",
    "Rua de Cabo Delgado",
    "Rua Ramiro Esteves Coluna",
-   "Praceta do",
+   "Praceta do Poder Local",
    "Rua de São Marcos"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2025-02-04T15:00:00+00:00",
@@ -1292,6 +1321,7 @@
    "Travessa da Primavera",
    "Travessa do Ouro"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2025-02-25T08:30:00+00:00",
@@ -1407,6 +1437,7 @@
    "Rua Miguel Bombarda",
    "Rua Almirante Gago Coutinho"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2025-02-26T09:00:00+00:00",
@@ -1426,6 +1457,7 @@
    "Odivelas"
   ],
   "ruas": [],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2025-03-05T10:00:00+00:00",
@@ -1483,6 +1515,7 @@
    "Rua Quinta da Moita",
    "Rua Quinta das Lamas"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2025-03-10T08:00:00+00:00",
@@ -1508,7 +1541,7 @@
    "Rua Ary dos Santos",
    "Praceta Salgado Zenha",
    "Alameda Salgueiro Maia",
-   "Av. Salgado Zenha",
+   "Avenida Salgado Zenha",
    "Praceta David Mourão Ferreira",
    "Rua Nossa Senhora da Nazaré",
    "Rua José Augusto Gouveia",
@@ -1597,6 +1630,7 @@
    "Rua Henrique dos Santos",
    "Rua Dr. Mário Sacramento"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2025-03-26T09:00:00+00:00",
@@ -1695,6 +1729,236 @@
    "Praceta dos Girassóis",
    "Avenida Dr. Salgado Zenha"
   ],
+  "horarios": {
+   "Rua António de Freitas": [
+    0
+   ],
+   "Travessa Bulhão Pato": [
+    0
+   ],
+   "Rua Augusto Gil": [
+    0
+   ],
+   "Rua Dr. Sidónio Pais": [
+    0
+   ],
+   "Rua Dr. António Prior do Crato": [
+    0
+   ],
+   "Rua António Nobre": [
+    0
+   ],
+   "Rua Stig Husted-Andersen": [
+    0
+   ],
+   "Rua Gil Vicente": [
+    0
+   ],
+   "Rua Lobito": [
+    0
+   ],
+   "Rua S. José": [
+    0
+   ],
+   "Rua Cesário Verde": [
+    0
+   ],
+   "Rua João das Regras": [
+    0
+   ],
+   "Rua Duque da Terceira": [
+    0
+   ],
+   "Rua António Feijó": [
+    0
+   ],
+   "Praceta Alexandre O’Neill": [
+    0
+   ],
+   "Rua da Paiã": [
+    0
+   ],
+   "Rua Antero de Quental": [
+    0
+   ],
+   "Rua Actor José Camacho Costa": [
+    0
+   ],
+   "Rua Sebastião da Gama": [
+    0
+   ],
+   "Rua Pulido Valente": [
+    0
+   ],
+   "Avenida Miguel Torga": [
+    0
+   ],
+   "Rua Francisco Sanches": [
+    0
+   ],
+   "Rua Alfredo da Costa": [
+    0
+   ],
+   "Rua Gama Pinto": [
+    0
+   ],
+   "Praceta Álvaro António Pinheiro Rodrigues": [
+    0
+   ],
+   "Praça Cidade de Odivelas": [
+    0
+   ],
+   "Praceta Afonso Dinis de Portugal": [
+    0
+   ],
+   "Avenida Magalhães Coutinho": [
+    0
+   ],
+   "Rua Fernando Namora": [
+    0
+   ],
+   "Rua Mário Moreira": [
+    0
+   ],
+   "Travessa Gregório Rodrigues Fernandes": [
+    0
+   ],
+   "Rua João Maria Porto": [
+    0
+   ],
+   "Avenida Reinaldo dos Santos": [
+    0
+   ],
+   "Praceta Fernando de Almeida": [
+    0
+   ],
+   "Praceta Manuel Álvares": [
+    0
+   ],
+   "Praceta Ladislau Patrício": [
+    0
+   ],
+   "Praceta Aleixo Abreu": [
+    0
+   ],
+   "Praceta Tiago Augusto de Almeida": [
+    0
+   ],
+   "Rua Silva Carvalho": [
+    0
+   ],
+   "Rua Cristóvão da Costa": [
+    0
+   ],
+   "Rua Maria José Cardo": [
+    0
+   ],
+   "Praceta de Portugal": [
+    0
+   ],
+   "Rua Augusto da Cunha Lamas": [
+    0
+   ],
+   "Rua Diogo Guilherme Silva Alves Furtado": [
+    0
+   ],
+   "Avenida das Acácias": [
+    0
+   ],
+   "Praceta José Maria Bomtempo": [
+    0
+   ],
+   "Rua Eusébio Leão": [
+    0
+   ],
+   "Praceta Manuel Nazaré Cordeiro Ferreira": [
+    0
+   ],
+   "Praceta Francisco Cambournac": [
+    0
+   ],
+   "Rua Rodrigo Paganino": [
+    0
+   ],
+   "Travessa Augusto da Cunha Lamas": [
+    0
+   ],
+   "Alameda do Porto Pinheiro": [
+    0
+   ],
+   "Praceta Sacadura Cabral": [
+    0
+   ],
+   "Rua Gago Coutinho": [
+    0
+   ],
+   "Rua S. Pedro": [
+    0
+   ],
+   "Rua de Santo António": [
+    0
+   ],
+   "Estrada da Paiã": [
+    0
+   ],
+   "Rua Projetada à Estrada de Paiã": [
+    0
+   ],
+   "Rua Quinta da Cabaça": [
+    0
+   ],
+   "Avenida José Francisco Guerreiro": [
+    0
+   ],
+   "Rua Padre Américo Monteiro de Aguiar": [
+    0
+   ],
+   "Rua da Urmeira": [
+    0
+   ],
+   "Rua Casal dos Moinhos": [
+    0
+   ],
+   "Rua Particular à Quinta das Urmeiras": [
+    0
+   ],
+   "Rua Ribeira do Troca": [
+    0
+   ],
+   "Rua Serra das Umbelinas": [
+    0
+   ],
+   "Rua Quinta da Moita": [
+    0
+   ],
+   "Rua Quinta das Lamas": [
+    0
+   ],
+   "Rua Filipa Vacondeus": [
+    0
+   ],
+   "Avenida das Oliveira": [
+    0
+   ],
+   "Avenida Dr. António Manuel Silva Marques": [
+    0
+   ],
+   "Avenida António dos Santos Rodrigues": [
+    0
+   ],
+   "Rua Veríssimo Sim Sim": [
+    0
+   ],
+   "Rua Embaixador Aristides de Sousa Mendes": [
+    0
+   ],
+   "Praceta dos Girassóis": [
+    0
+   ],
+   "Avenida Dr. Salgado Zenha": [
+    0
+   ]
+  },
   "periodos": [
    {
     "inicio": "2025-04-14T08:00:00+01:00",
@@ -1723,6 +1987,7 @@
    "Praceta José Rosalino Ferreira",
    "Rua Combatentes da Grande Guerra"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2025-06-03T08:00:00+01:00",
@@ -1762,6 +2027,7 @@
    "Rua Raúl Solnado",
    "Praceta Américo Nunes"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2025-06-25T09:00:00+01:00",
@@ -1784,6 +2050,7 @@
    "Rua Combatentes do Ultramar",
    "Largo Mateus Gregório Rodrigues da Costa"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2025-07-10T09:00:00+01:00",
@@ -1815,6 +2082,7 @@
    "Rua 16 de Junho",
    "Rua Associação Moradores Os Progressistas"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2025-07-24T08:00:00+01:00",
@@ -1838,6 +2106,17 @@
    "RUA GUILHERME MARCONI",
    "RUA ALVES DA COSTA"
   ],
+  "horarios": {
+   "RUA CRISTIANO AUGUSTO": [
+    0
+   ],
+   "RUA GUILHERME MARCONI": [
+    0
+   ],
+   "RUA ALVES DA COSTA": [
+    1
+   ]
+  },
   "periodos": [
    {
     "inicio": "2025-08-06T10:00:00+01:00",
@@ -1865,6 +2144,7 @@
    "Rua Aníbal José Rodrigues",
    "Rua Professor Dr. Henrique de Barros"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2025-08-11T09:00:00+01:00",
@@ -1893,6 +2173,7 @@
    "Rua Manuel Severino Júnior",
    "Rua Luís de Camões"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2025-09-10T08:00:00+01:00",
@@ -1921,8 +2202,10 @@
    "Rua Correia da Serra",
    "Rua José Anastácio da Cunha",
    "Rua Sebastião e Silva",
-   "Rua Vieira da Silva do"
+   "Avenida Luís de Camões",
+   "Rua Vieira da Silva"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2025-09-13T09:00:00+01:00",
@@ -1947,13 +2230,14 @@
    "Travessa do Pinhal",
    "Rua 11 de Maio",
    "Avenida Major Rosa Bastos",
-   "Rua da República nºs pares de 28 a 98 e nºs ímpares de 55 a 93",
+   "Rua da República",
    "Rua Henrique Farinha",
-   "Rua Barbosa Resende nºs pares de 8 a 20",
+   "Rua Barbosa Resende",
    "Travessa Barbosa Resende",
    "Travessa Santana",
    "Travessa Joaquim Saraiva"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2025-09-17T08:30:00+01:00",
@@ -1973,8 +2257,10 @@
    "Caneças"
   ],
   "ruas": [
-   "Estrada do Lugar de Além"
+   "Estrada do Lugar de Além",
+   "Azinhaga do Pinhal"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2025-09-18T09:00:00+01:00",
@@ -2017,11 +2303,12 @@
    "Beco Eng.º Carlos Santos",
    "Rua Major Rosa Bastos",
    "Largo da Boa Vontade",
+   "Azinhaga da Caneja",
    "Largo da Saudade",
    "Beco Particular ao Pombal",
    "Rua do Olival",
    "Rua da Belavista",
-   "Rua Olivença e Bairro do Contador",
+   "Rua Olivença",
    "Rua Barbosa du Bocage",
    "Rua Cesário Verde",
    "Rua Alves Redol",
@@ -2031,10 +2318,12 @@
    "Rua Boavista",
    "Rua da Boa Esperança",
    "Rua da Eira",
+   "Escadinha do Borrageiro",
    "Travessa de Santo António",
    "Rua da Boa Vontade",
    "Estrada de Montemor"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2025-10-23T10:00:00+01:00",
@@ -2077,11 +2366,12 @@
    "Beco Eng.º Carlos Santos",
    "Rua Major Rosa Bastos",
    "Largo da Boa Vontade",
+   "Azinhaga da Caneja",
    "Largo da Saudade",
    "Beco Particular ao Pombal",
    "Rua do Olival",
    "Rua da Belavista",
-   "Rua Olivença e Bairro do Contador",
+   "Rua Olivença",
    "Rua Barbosa du Bocage",
    "Rua Cesário Verde",
    "Rua Alves Redol",
@@ -2091,10 +2381,12 @@
    "Rua Boavista",
    "Rua da Boa Esperança",
    "Rua da Eira",
+   "Escadinha do Borrageiro",
    "Travessa de Santo António",
    "Rua da Boa Vontade",
    "Estrada de Montemor"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2025-10-29T10:00:00+00:00",
@@ -2137,11 +2429,12 @@
    "Beco Eng.º Carlos Santos",
    "Rua Major Rosa Bastos",
    "Largo da Boa Vontade",
+   "Azinhaga da Caneja",
    "Largo da Saudade",
    "Beco Particular ao Pombal",
    "Rua do Olival",
    "Rua da Belavista",
-   "Rua Olivença e Bairro do Contador",
+   "Rua Olivença",
    "Rua Barbosa du Bocage",
    "Rua Cesário Verde",
    "Rua Alves Redol",
@@ -2151,10 +2444,12 @@
    "Rua Boavista",
    "Rua da Boa Esperança",
    "Rua da Eira",
+   "Escadinha do Borrageiro",
    "Travessa de Santo António",
    "Rua da Boa Vontade",
    "Estrada de Montemor"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2025-11-03T10:00:00+00:00",
@@ -2209,6 +2504,7 @@
    "Rua Comandante Carvalho Araújo",
    "Rua Francisco Franco Canas"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2025-12-02T14:00:00+00:00",
@@ -2238,6 +2534,7 @@
    "Praceta Cidade de Roma",
    "Praceta Cidade de Londres"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2025-12-16T08:00:00+00:00",
@@ -2325,6 +2622,7 @@
    "Rua dos Patrícios",
    "Rua Capitão Renato Baptista"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2026-01-21T08:30:00+00:00",
@@ -2380,6 +2678,7 @@
    "Rua Povo de Timor",
    "Travessa da Ajuda"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2026-01-26T09:00:00+00:00",
@@ -2406,6 +2705,7 @@
    "Rua Nuno Gonçalves",
    "Praceta Sarah Afonso"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2026-03-05T09:00:00+00:00",
@@ -2434,12 +2734,14 @@
    "Rua 9 de Abril",
    "Rua do Olival",
    "Rua da Boavista",
+   "Azinhaga dos Cucos",
    "Rua de Santo António",
    "Rua Miguel Pereira da Silva",
    "Rua do Norte",
    "Rua de São Vicente",
    "Rua 25 de Março",
    "Rua Doutor Francisco Salgado Zenha",
+   "Azinhaga das Mós",
    "Rua de São Cristóvão",
    "Travessa do Olival",
    "Praceta São José",
@@ -2509,7 +2811,6 @@
    "Rua Doutor José Tomás de Sousa Martins",
    "Rua Capitão Henrique Galvão",
    "Rua Particular",
-   "Rua dos Bombeiros Voluntários e Bairro das Loureiras",
    "Travessa de Fetais",
    "Rua da Beira",
    "Praceta da Liberdade",
@@ -2520,10 +2821,9 @@
    "Rua dos Fundadores",
    "Rua Marechal Humberto Delgado",
    "Rua dos Martírios",
-   "Rua Principal e Bairro Cassapia",
+   "Rua Principal",
    "Rua 31 de Outubro",
    "Rua Casal do Cucos",
-   "Rua Principal",
    "Rua dos Sacrifícios",
    "Rua do Poço",
    "Rua 20 de Abril",
@@ -2538,6 +2838,7 @@
    "Rua 25 de Outubro",
    "Rua do Forte"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2026-04-09T09:00:00+01:00",
@@ -2571,6 +2872,7 @@
    "Rua Pedro Álvares Cabral",
    "Rua Cimo de Vila"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2026-04-20T09:00:00+01:00",
@@ -2596,6 +2898,23 @@
    "Rua 25 de Abril",
    "Rua Almirante Gago Coutinho"
   ],
+  "horarios": {
+   "Largo da Amoreira": [
+    0
+   ],
+   "Rua Adriano Correia de Oliveira": [
+    1
+   ],
+   "Rua 25 de Abril": [
+    2
+   ],
+   "Rua do Poder Local": [
+    2
+   ],
+   "Rua Almirante Gago Coutinho": [
+    3
+   ]
+  },
   "periodos": [
    {
     "inicio": "2026-04-29T08:00:00+01:00",
@@ -2630,6 +2949,7 @@
    "Avenida Severiano Falcão",
    "Avenida Severiano falcão"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2026-05-13T09:00:00+01:00",
@@ -2650,6 +2970,7 @@
    "Unhos"
   ],
   "ruas": [],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2026-06-24T01:00:00+01:00",
@@ -2731,6 +3052,7 @@
    "Rua Francisco Ribeiro",
    "Largo Artur Semedo"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2026-06-26T08:00:00+01:00",
@@ -2765,6 +3087,7 @@
    "Rua de São José",
    "Rua Cidade de Castelo Branco"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2026-07-08T08:30:00+01:00",
@@ -2824,6 +3147,7 @@
    "Rua Bernardo Santareno",
    "Rua Armindo Sttau Monteiro"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2026-08-07T08:30:00+01:00",
@@ -2927,6 +3251,7 @@
    "Rua N",
    "Rua Cimo de Vila"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2026-08-24T09:00:00+01:00",
@@ -3004,6 +3329,7 @@
    "Avenida Amália Rodrigues",
    "Largo Artur Semedo"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2026-09-10T09:00:00+01:00",
@@ -3111,6 +3437,7 @@
    "Travessa da Bica",
    "Avenida do Rallis"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2026-10-15T09:00:00+01:00",
@@ -3202,9 +3529,8 @@
    "Rua da Ponte",
    "Rua dos Quintais",
    "Rua da Primavera",
-   "Rua do Sol Nascente 17",
+   "Rua do Sol Nascente",
    "Rua Senhora do Almortão",
-   "Rua Principal ímpares de 27 até 43",
    "Rua 1 de Maio",
    "Rua Estrada da Cruzinha",
    "Rua 1 de Setembro",
@@ -3346,7 +3672,7 @@
    "Rua D. Afonso Henriques",
    "Travessa da Figueira",
    "Rua Padre António Vieira",
-   "Rua D. João de Castro pares de 18 até 28",
+   "Rua D. João de Castro",
    "Rua Eça de Queiróz",
    "Travessa da Fonte",
    "Avenida de Santa Iria",
@@ -3697,6 +4023,7 @@
    "Rua Dr. Henrique Barbas de Albuquerque",
    "Rua João Pedro Valente",
    "Rua Maria Eusébia",
+   "Azinhaga do Mosquito",
    "Rua do Serradinho",
    "Largo General Humberto Delgado",
    "Rua João Pereira Borges",
@@ -3735,7 +4062,6 @@
    "Largo da Madalena",
    "Beco do Espiga",
    "Beco do Poço",
-   "Rua Almirante Gago Coutinho nºs ímpares de 1 até 23",
    "Rua Augusto Primavera",
    "Rua Luís de Camões",
    "Rua Fernando Pessoa",
@@ -3771,7 +4097,6 @@
    "Rua do Lagar Velho",
    "Rua Professora Dona Irene Severina Vieira da Cruz",
    "Rua dos Moinhos",
-   "Rua do Sol Nascente",
    "Rua Dr. Zeca Afonso",
    "Rua Dr. Alberto Alves de Oliveira",
    "Rua Francisco José Lúcio Fialho",
@@ -3785,7 +4110,7 @@
    "Rua Dr. Barbas de Albuquerque",
    "Beco Egas Moniz",
    "Rua Bombeiro José Rosa Serra",
-   "Beco do Cuco Rua Catarina Eufémia",
+   "Beco do Cuco",
    "Rua Rio da Pipa",
    "Rua da Cascalheira",
    "Calçada da Tapada",
@@ -3850,6 +4175,7 @@
    "Beco dos Currais",
    "Largo da Cooperativa"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2026-10-22T08:00:00+01:00",
@@ -3889,6 +4215,7 @@
    "Largo António Aleixo",
    "Travessa Alexander Search"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2026-11-12T08:30:00+00:00",
@@ -4078,6 +4405,7 @@
    "Rua Dr. Henrique Barbas de Albuquerque",
    "Rua João Pedro Valente",
    "Rua Maria Eusebia",
+   "Azinhaga do Mosquito",
    "Rua do Serradinho",
    "Largo General Humberto Delgado",
    "Rua João Pereira Borges",
@@ -4087,6 +4415,7 @@
    "Rua do Varatojo",
    "Rua da Boavista",
    "Escadinhas do Duque",
+   "Azinhaga do Vale",
    "Beco do Joca",
    "Rua Visconde de Bucelas",
    "Rua da Paciência",
@@ -4178,7 +4507,8 @@
    "Rua Marquês de Pombal",
    "Beco Egas Moniz",
    "Rua Bombeiro José Rosa Serra",
-   "Beco do Cuco Rua Catarina Eufémia",
+   "Beco do Cuco",
+   "Rua Catarina Eufémia",
    "Rua Rio da Pipa",
    "Rua da Cascalheira",
    "Rua Movimento das Forças Armadas",
@@ -4258,6 +4588,7 @@
    "Rua José Gomes Ferreira",
    "Largo da Cooperativa"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2026-11-17T08:00:00+00:00",
@@ -4308,6 +4639,7 @@
    "Rua Júlio Borba",
    "Rua General Alves Roçadas"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2026-12-03T07:00:00+00:00",
@@ -4324,8 +4656,7 @@
   "publicado": "2026-12-11T09:28:06+00:00",
   "modificado": "2026-12-17T13:04:59",
   "zonas": [
-   "Frielas",
-   "Santo António dos Cavaleiros"
+   "Frielas"
   ],
   "ruas": [
    "Rua Cidade da Covilhã",
@@ -4338,6 +4669,44 @@
    "Rua Cidade de Faro",
    "Rua Cidade de Lisboa"
   ],
+  "horarios": {
+   "Rua Cidade da Covilhã": [
+    0,
+    1
+   ],
+   "Rua Cidade de Braga": [
+    0,
+    1
+   ],
+   "Rua Cidade de Santarém": [
+    0,
+    1
+   ],
+   "Rua Cidade de Loures": [
+    0,
+    1
+   ],
+   "Rua das Lameiras": [
+    0,
+    1
+   ],
+   "Rua Cidade de Beja": [
+    0,
+    1
+   ],
+   "Rua Cidade de Évora": [
+    0,
+    1
+   ],
+   "Rua Cidade de Faro": [
+    0,
+    1
+   ],
+   "Rua Cidade de Lisboa": [
+    0,
+    1
+   ]
+  },
   "periodos": [
    {
     "inicio": "2026-12-14T10:00:00+00:00",
@@ -4363,6 +4732,7 @@
   "ruas": [
    "RUA DOM AFONSO HENRIQUES"
   ],
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2026-12-17T09:00:00+00:00",
