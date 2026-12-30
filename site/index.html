@@ -88,9 +88,13 @@
   .legenda svg { width: 16px; height: 16px; border-radius: 4px; flex: none; }
   .mapa .nota { font-size: 13px; color: var(--suave); margin-top: 6px; }
 
-  .listas { display: grid; gap: 24px; align-content: start; }
+  /* Em telemóvel é tudo uma coluna: a ajuda fica antes do histórico, que é comprido. */
+  .listas { display: contents; }
+  .ajuda { display: grid; gap: 24px; align-content: start; }
+  .listas > section, .ajuda { margin-top: 8px; }
+  .ajuda { order: 1; } #historico, #numeros { order: 2; } footer { order: 3; }
   .listas:empty, section:empty { display: none; }
-  .listas h2 { font-size: 20px; letter-spacing: -0.015em; margin-bottom: 10px; }
+  .listas h2, .ajuda h2 { font-size: 20px; letter-spacing: -0.015em; margin-bottom: 10px; }
   .itens { list-style: none; background: var(--carta); border: 1px solid var(--linha); border-radius: var(--raio); overflow: hidden; }
   .itens > li { padding: 14px 16px; overflow-wrap: anywhere; }
   .itens > li + li { border-top: 1px solid var(--linha); }
@@ -140,9 +144,14 @@
   footer { font-size: 14px; color: var(--suave); display: grid; gap: 8px; max-width: 68ch; }
 
   @media (min-width: 820px) {
-    .pagina { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 32px; padding: 32px 32px 56px; align-items: start; }
+    /* À esquerda o que é fixo, à direita o que muda. A última linha absorve a diferença de altura das colunas. */
+    .pagina { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; gap: 24px 32px; padding: 32px 32px 56px; align-items: start; }
     header { grid-column: 1; }
     .escolha { grid-column: 2; }
+    .lado { grid-column: 1; grid-row: 2; }
+    .ajuda { grid-column: 1; grid-row: 3; }
+    .listas { display: grid; gap: 24px; align-content: start; grid-column: 2; grid-row: 2 / 4; }
+    .listas > section, .ajuda { margin-top: 0; }
     footer { grid-column: 1 / -1; margin-top: 12px; }
     .estado h2 { font-size: 38px; }
   }
@@ -229,6 +238,19 @@
     </section>
     <section id="lixo"></section>
     <section id="outros"></section>
+    <section id="historico"></section>
+    <section id="numeros"></section>
+  </main>
+
+  <aside class="ajuda">
+    <section>
+      <h2>Falar com os SIMAR</h2>
+      <ul class="itens contactos">
+        <li><a href="tel:+351219848500"><span><b>Falta de água e piquete</b>Chamada para a rede fixa</span><strong>219 848 500</strong></a></li>
+        <li><a href="https://wa.me/351933030301"><span><b>Rotura na rua</b>Mensagem por WhatsApp</span><strong>933 030 301</strong></a></li>
+        <li><a href="tel:+351800100250"><span><b>Recolha de monos</b>Chamada gratuita</span><strong>800 100 250</strong></a></li>
+      </ul>
+    </section>
     <section id="avisos"></section>
     <section>
       <h2>O que fazer</h2>
@@ -246,17 +268,7 @@
           <li>Se continuar turva ou com cheiro, não a beba e ligue aos SIMAR.</li></ul></details></li>
       </ul>
     </section>
-    <section id="historico"></section>
-    <section id="numeros"></section>
-    <section>
-      <h2>Falar com os SIMAR</h2>
-      <ul class="itens contactos">
-        <li><a href="tel:+351219848500"><span><b>Falta de água e piquete</b>Chamada para a rede fixa</span><strong>219 848 500</strong></a></li>
-        <li><a href="https://wa.me/351933030301"><span><b>Rotura na rua</b>Mensagem por WhatsApp</span><strong>933 030 301</strong></a></li>
-        <li><a href="tel:+351800100250"><span><b>Recolha de monos</b>Chamada gratuita</span><strong>800 100 250</strong></a></li>
-      </ul>
-    </section>
-  </main>
+  </aside>
 
   <footer>
     <p>Esta página não é oficial e não pertence aos SIMAR. Lê os avisos deles automaticamente, por isso pode falhar ou atrasar-se, e um corte pode começar antes de ser anunciado. Os conselhos são gerais, não são dos SIMAR. Confirme sempre no <a href="https://www.simar-louresodivelas.pt/index.php/roturas-com-texto">site dos SIMAR</a>.</p>
