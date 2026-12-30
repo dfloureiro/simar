@@ -210,30 +210,53 @@ def ler_gerais(avisos, agora, qual):
     return escolhidos
 
 
+def ler_aviso_agua(aviso):
+    """Lê um aviso de água, já acabado ou não. Devolve None se o aviso for de outro assunto."""
+    titulo = texto_de(aviso["title"]["rendered"])
+    if assunto(titulo) != "agua":
+        return None
+    texto = texto_de(aviso["content"]["rendered"])
+    texto = re.split(r"\nEstamos a trabalhar, todos os dias", texto)[0]
+    publicado = datetime.fromisoformat(aviso["date"]).replace(tzinfo=LISBOA)
+    return {
+        "id": aviso["id"], "corte": "interrupcao no abastecimento" in limpar(titulo), "titulo": titulo,
+        "link": aviso["link"], "publicado": publicado.isoformat(),
+        "zonas": zonas_em(titulo + "\n" + texto), "periodos": periodos(titulo + "\n" + texto, publicado),
+        "ruas": ruas_em(texto), "texto": texto,
+        "concluido": bool(re.search(r"totalmente restabelecido|trabalhos estao concluidos", limpar(texto))),
+    }
+
+
 def ler_programados(avisos, agora):
     """Escolhe os avisos programados que ainda não acabaram."""
     programados = []
-    for aviso in avisos:
-        titulo = texto_de(aviso["title"]["rendered"])
-        if assunto(titulo) != "agua":
-            continue
-        corte = "interrupcao no abastecimento" in limpar(titulo)
-        texto = texto_de(aviso["content"]["rendered"])
-        texto = re.split(r"\nEstamos a trabalhar, todos os dias", texto)[0]
-        publicado = datetime.fromisoformat(aviso["date"]).replace(tzinfo=LISBOA)
-        zonas = zonas_em(titulo + "\n" + texto)
-        lidos = periodos(titulo + "\n" + texto, publicado)
-        if lidos:
-            if max(datetime.fromisoformat(p["fim"]) for p in lidos) < agora:
+    for lido in filter(None, map(ler_aviso_agua, avisos)):
+        if lido["periodos"]:
+            if max(datetime.fromisoformat(p["fim"]) for p in lido["periodos"]) < agora:
                 continue
-        elif agora - publicado > timedelta(days=7 if corte else 3):
+        elif agora - datetime.fromisoformat(lido["publicado"]) > timedelta(days=7 if lido["corte"] else 3):
             continue  # sem data legível, só se mostra enquanto é recente; uma rotura resolve-se depressa
-        programados.append({
-            "id": aviso["id"], "corte": corte, "titulo": titulo, "link": aviso["link"], "publicado": publicado.isoformat(),
-            "zonas": zonas, "periodos": lidos, "ruas": ruas_em(texto), "texto": texto,
-            "concluido": bool(re.search(r"totalmente restabelecido|trabalhos estao concluidos", limpar(texto))),
-        })
+        programados.append(lido)
     return sorted(programados, key=lambda p: p["periodos"][0]["inicio"] if p["periodos"] else p["publicado"])
+
+
+CAMPOS_GUARDADOS = ("id", "corte", "titulo", "link", "publicado", "zonas", "ruas", "periodos", "concluido")
+
+
+def atualizar_programados(guardados, avisos):
+    """Junta ao histórico os avisos de água com data legível, um registo por aviso, sem o texto.
+
+    Um aviso alterado substitui o que estava guardado. Um que já não venha na lista fica como estava.
+    """
+    por_id = {g["id"]: g for g in guardados}
+    for lido in filter(None, map(ler_aviso_agua, avisos)):
+        registo = {campo: lido[campo] for campo in CAMPOS_GUARDADOS}
+        if not registo["periodos"]:
+            if registo["id"] not in por_id:
+                continue
+            registo["periodos"] = por_id[registo["id"]]["periodos"]  # a alteração tirou a data: fica a que se sabia
+        por_id[registo["id"]] = registo
+    return sorted(por_id.values(), key=lambda g: (datetime.fromisoformat(g["periodos"][0]["inicio"]), g["id"]))
 
 
 def atualizar_historico(historico, cortes, agora, anterior=None):
@@ -373,6 +396,10 @@ def recolher(site=SITE, obter=descarregar, agora=None):
         dados["ativos"]["erro"] = f"{type(erro).__name__}: {erro}"
     try:
         publicados = json.loads(obter(URL_AVISOS))
+        guardados = ler_json(site / "programados.json", [])
+        novos = atualizar_programados(guardados, publicados)
+        if novos != guardados:  # sem mudanças não se mexe no ficheiro, para não criar commits vazios
+            gravar(site / "programados.json", novos)
         avisos = ler_programados(publicados, agora)
         lixo, outros = (ler_gerais(publicados, agora, qual) for qual in ("lixo", "outro"))
         dados["calendarios"] = gravar_calendarios(site / "calendario", avisos)

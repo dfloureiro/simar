@@ -27,7 +27,7 @@
 - 🗓️ **Planned outages**, with a street search and a calendar for your phone
 - 🗺️ **Map** of the parishes in both municipalities
 - 🗑️ **Waste collection disruptions** caused by strikes, bad weather or public holidays
-- 📊 **History and figures** for outages in each area
+- 📊 **History** of unplanned and planned outages in each area, and figures for the unplanned ones
 
 Available in Portuguese and English. SIMAR's own notices stay in Portuguese. Your location and language are stored only in your browser.
 
@@ -39,7 +39,8 @@ There is no server. Several times an hour, a [GitHub workflow](.github/workflows
 | --- | --- |
 | [`recolher.py`](recolher.py) | Reads the [unplanned outages](https://www.simar-louresodivelas.pt/index.php/roturas-com-texto) and the notices published by SIMAR |
 | [`site/index.html`](site/index.html) | The site, in a single file |
-| [`site/historico.json`](site/historico.json) | When each outage entered and left SIMAR's list |
+| [`site/historico.json`](site/historico.json) | When each unplanned outage entered and left SIMAR's list |
+| [`site/programados.json`](site/programados.json) | The planned outages SIMAR has announced since 2023 |
 | `site/dados.json` and `site/calendario/` | Current status and calendars, generated on every run |
 
 ### When in doubt, the site says so
@@ -52,6 +53,7 @@ There is no server. Several times an hour, a [GitHub workflow](.github/workflows
 
 - Locations, streets and dates come from free text, so reading can fail if the format changes.
 - The length of an outage is the time it spent on SIMAR's list, which may differ from the time without water.
+- For planned outages, only the announcement is known, not when the water came back.
 - The figures only count unplanned outages and appear once at least 5 have ended.
 - GitHub may delay or skip runs.
 

@@ -27,7 +27,7 @@
 - 🗓️ **Cortes programados**, com procura por rua e calendário para o telemóvel
 - 🗺️ **Mapa** das freguesias dos dois concelhos
 - 🗑️ **Falhas na recolha de lixo**, por greve, mau tempo ou feriados
-- 📊 **Histórico e números** dos cortes em cada zona
+- 📊 **Histórico** das avarias e dos cortes programados em cada zona, e números sobre as avarias
 
 Em português e inglês. A localidade e a língua que escolher ficam guardadas só no seu browser.
 
@@ -39,7 +39,8 @@ Não há servidor. De 15 em 15 minutos, uma [tarefa do GitHub](.github/workflows
 | --- | --- |
 | [`recolher.py`](recolher.py) | Lê as [interrupções não programadas](https://www.simar-louresodivelas.pt/index.php/roturas-com-texto) e os avisos publicados pelos SIMAR |
 | [`site/index.html`](site/index.html) | O site, num só ficheiro |
-| [`site/historico.json`](site/historico.json) | Quando cada corte entrou e saiu da lista dos SIMAR |
+| [`site/historico.json`](site/historico.json) | Quando cada corte por avaria entrou e saiu da lista dos SIMAR |
+| [`site/programados.json`](site/programados.json) | Os cortes programados que os SIMAR anunciaram, desde 2023 |
 | `site/dados.json` e `site/calendario/` | Estado atual e calendários, gerados em cada recolha |
 
 ### Em caso de dúvida, o site di-lo
@@ -52,6 +53,7 @@ Não há servidor. De 15 em 15 minutos, uma [tarefa do GitHub](.github/workflows
 
 - As localidades, ruas e datas vêm de texto livre, por isso a leitura pode falhar com um formato novo.
 - A duração de um corte é o tempo que esteve na lista dos SIMAR, que pode ser diferente do tempo sem água.
+- Dos cortes programados só se sabe o que foi anunciado, não quando a água voltou.
 - Os números só contam cortes por avaria e aparecem a partir de 5 já terminados.
 - O GitHub pode atrasar ou saltar recolhas.
 

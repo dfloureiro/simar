@@ -40,7 +40,8 @@ jobs:
         continue-on-error: true
       - name: Guardar o histórico
         run: |
-          git add site/historico.json || exit 0
+          # Um de cada vez: com os dois juntos, se um faltasse o git não guardava nenhum.
+          for f in site/historico.json site/programados.json; do [ ! -f "$f" ] || git add "$f"; done
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

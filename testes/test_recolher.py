@@ -217,6 +217,63 @@ class Recolha(unittest.TestCase):
             self.assertIsNotNone(d["ativos"]["erro"])
             self.assertIsNone(self.historico()[0]["desapareceu"])
 
+    # ---- Histórico dos programados ----
+    TITULO = "INTERRUPÇÃO NO ABASTECIMENTO DE ÁGUA – "
+
+    def programados(self):
+        return json.loads((self.site / "programados.json").read_text("utf-8"))
+
+    def recolher_avisos(self, *avisos, agora=AGORA):
+        return r.recolher(self.site, lambda url: pagina("") if url == r.URL_ATIVOS else json.dumps(avisos), agora)
+
+    def test_programado_antes_durante_e_depois(self):
+        a = aviso(self.TITULO + "UNHOS", "Entre as 9h e as 12h de dia 4 de janeiro. Rua Nova, Rua Velha")
+        for dia, hora, na_pagina in ((2, 10, 1), (4, 10, 1), (4, 13, 0), (20, 10, 0)):
+            d = self.recolher_avisos(a, agora=datetime(2027, 1, dia, hora, tzinfo=r.LISBOA))
+            self.assertEqual(len(d["programados"]["avisos"]), na_pagina, (dia, hora))
+            self.assertEqual(len(self.programados()), 1)
+        guardado = self.programados()[0]
+        self.assertEqual(set(guardado), {"id", "corte", "titulo", "link", "publicado", "zonas", "ruas", "periodos", "concluido"})
+        self.assertEqual((guardado["zonas"], guardado["ruas"]), (["Unhos"], ["Rua Nova", "Rua Velha"]))
+
+    def test_programado_ja_acabado_na_primeira_vez(self):
+        self.recolher_avisos(aviso(self.TITULO + "UNHOS", "Entre as 9h e as 12h de dia 3 de dezembro", "2026-12-01T09:00:00"))
+        self.assertEqual(self.programados()[0]["periodos"][0]["inicio"][:16], "2026-12-03T09:00")
+
+    def test_programado_alterado_nao_duplica(self):
+        self.recolher_avisos(aviso(self.TITULO + "UNHOS", "Entre as 9h e as 12h de dia 4 de janeiro"))
+        self.recolher_avisos(aviso(self.TITULO + "UNHOS", "Entre as 9h e as 18h de dia 5 de janeiro"))
+        self.assertEqual([p["periodos"][0]["fim"][:16] for p in self.programados()], ["2027-01-05T18:00"])
+        # A atualização já não diz a data: fica a que se sabia, mas passa a concluído.
+        self.recolher_avisos(aviso(self.TITULO + "UNHOS", "Abastecimento totalmente restabelecido."))
+        self.assertEqual([(p["periodos"][0]["fim"][:16], p["concluido"]) for p in self.programados()], [("2027-01-05T18:00", True)])
+
+    def test_programado_que_sai_da_lista_fica_e_ordem(self):
+        tarde = dict(aviso(self.TITULO + "UNHOS", "Entre as 9h e as 12h de dia 9 de janeiro"), id=1)
+        cedo = dict(aviso(self.TITULO + "BUCELAS", "Entre as 9h e as 12h de dia 4 de janeiro"), id=2)
+        self.recolher_avisos(tarde)
+        self.recolher_avisos(cedo)
+        self.assertEqual([p["id"] for p in self.programados()], [2, 1])
+
+    def test_programado_sem_periodo_nao_se_guarda(self):
+        self.recolher_avisos(aviso(self.TITULO + "UNHOS", "Hoje, sem hora"), aviso("CONCURSO PÚBLICO", "Entre as 9h e as 12h de dia 4 de janeiro"))
+        self.assertFalse((self.site / "programados.json").exists())
+
+    def test_programados_com_falha_ou_sem_mudancas_ficam_intactos(self):
+        a = aviso(self.TITULO + "UNHOS", "Entre as 9h e as 12h de dia 4 de janeiro")
+        self.recolher_avisos(a)
+        ficheiro = self.site / "programados.json"
+        antes, marca = ficheiro.read_bytes(), ficheiro.stat().st_mtime_ns
+        self.recolher_avisos(a, agora=AGORA.replace(minute=45))
+        for mau in (OSError("sem rede"), "<html>erro</html>"):
+            d = self.correr(pagina(""), 50, mau)
+            self.assertIsNotNone(d["programados"]["erro"])
+        self.assertEqual((ficheiro.read_bytes(), ficheiro.stat().st_mtime_ns), (antes, marca))
+
+    def test_programados_separados_das_avarias(self):
+        self.recolher_avisos(aviso(self.TITULO + "UNHOS", "Entre as 9h e as 12h de dia 4 de janeiro"))
+        self.assertEqual(self.historico(), [])
+
     def test_fontes_independentes(self):
         d = self.correr(pagina(""), 0, OSError("falhou"))
         self.assertIsNone(d["ativos"]["erro"])

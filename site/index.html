@@ -98,6 +98,10 @@
   .itens span { display: block; font-size: 15px; color: var(--suave); }
   .itens b { color: var(--tinta); }
   .item { display: flex; gap: 14px; justify-content: space-between; align-items: flex-start; }
+  .anterior { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 12px; }
+  .anterior b { flex: 1 1 60%; }
+  .itens .etiqueta { flex: none; font-size: 13px; font-weight: 600; line-height: 1.5; padding: 1px 9px; border: 1px solid var(--linha); border-radius: 7px; }
+  #historico li > a { display: inline-block; font-size: 15px; font-weight: 600; padding: 6px 0; }
   .hora { flex: none; text-align: right; background: var(--terracota-claro); border-radius: 12px; padding: 6px 12px 7px; font-size: 21px; line-height: 1.15; font-weight: 700; font-variant-numeric: tabular-nums; }
   .hora small { display: block; font-size: 13px; font-weight: 500; }
   .vazio { color: var(--suave); }
@@ -267,6 +271,7 @@
   var MAX_IDADE_MIN = 90;  // a partir daqui não se afirma que não há cortes
   var CHAVE = "simar:zona";
   var FUSO = "Europe/Lisbon";
+  var LIGACAO_SIMAR = /^https:\/\/www\.simar-louresodivelas\.pt\//;
   var TELEFONE = "219\u00a0848\u00a0500";
 
   // ---- Línguas ----
@@ -387,6 +392,12 @@
     "Copiado": "Copied",
     "Abrir no site dos SIMAR": "Open on the SIMAR website",
     "Aviso original, em português:": "Original notice, in Portuguese:",
+    "Avaria": "Unplanned",
+    "Programado": "Planned",
+    "Aviso": "Notice",
+    "Anunciado: {0}": "Announced: {0}",
+    "Fim previsto: {0}": "Expected end: {0}",
+    "{0} de {1}": "{0} {1}",
     "Concelho de {0}": "Municipality of {0}",
     "Todo o concelho de {0}": "All of {0} municipality",
     "Uniões de freguesias": "Parish unions"
@@ -460,7 +471,7 @@
   }
   var $ = function (id) { return document.getElementById(id); };
   var caminhos = Array.prototype.slice.call(document.querySelectorAll("#mapa path[data-f]"));
-  var dados = null, historico = [], falhou = false;
+  var dados = null, historico = [], anunciados = [], falhou = false;
 
   function el(tag, texto, classe) {
     var n = document.createElement(tag);
@@ -485,17 +496,23 @@
   }
   function aviso(a, resumo) {
     var d = el("details"), link = el("a", t("Abrir no site dos SIMAR"));
-    if (/^https:\/\/www\.simar-louresodivelas\.pt\//.test(a.link)) link.href = a.link;
+    if (LIGACAO_SIMAR.test(a.link)) link.href = a.link;
     d.append(el("summary", resumo));
     if (LINGUA === "en") d.append(el("span", t("Aviso original, em português:")));
     d.append(original("p", a.texto), link);
     return d;
   }
   function maiuscula(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
-  function periodo(p, aMeio) {  // aMeio: a meio de uma frase, sem maiúscula
+  // Nos cortes antigos o ano faz falta: "quinta, 4 de julho de 2024".
+  function diaAnterior(d) {
+    var ano = { timeZone: FUSO, year: "numeric" }, a = d.toLocaleDateString("pt-PT", ano);
+    return a === new Date().toLocaleDateString("pt-PT", ano) ? dia(d) : t("{0} de {1}", dia(d), a);
+  }
+  function periodo(p, aMeio, comDia) {  // aMeio: a meio de uma frase, sem maiúscula
+    var nomeDia = comDia || dia;
     var a = new Date(p.inicio), b = new Date(p.fim), meiaNoite = hora(b) === "00:00" && b - a <= 864e5;
-    var inicio = aMeio ? dia(a) : maiuscula(dia(a)), fim = meiaNoite ? "24:00" : hora(b);
-    return diaDe(a) === diaDe(b) || meiaNoite ? t("{0}, das {1} às {2}", inicio, hora(a), fim) : t("{0}, das {1} às {2} de {3}", inicio, hora(a), fim, dia(b));
+    var inicio = aMeio ? nomeDia(a) : maiuscula(nomeDia(a)), fim = meiaNoite ? "24:00" : hora(b);
+    return diaDe(a) === diaDe(b) || meiaNoite ? t("{0}, das {1} às {2}", inicio, hora(a), fim) : t("{0}, das {1} às {2} de {3}", inicio, hora(a), fim, nomeDia(b));
   }
   function minutos(iso) { return iso ? (Date.now() - new Date(iso)) / 6e4 : Infinity; }
   function duracao(min) {
@@ -666,12 +683,47 @@
       : { titulo: t("Veja se há cortes de água {0}", em), linhas: null, zona: v };
     $("partilhar").hidden = false;
 
-    var passados = historico.filter(function (r) { return r.desapareceu && interessa(r.zonas, sel); }).reverse();
-    seccao("historico", t("Cortes anteriores"), passados.slice(0, 8).map(function (r) {
-      var li = el("li");
-      li.append(el("b", nomeLocal(r)), el("span", maiuscula(dia(new Date(r.visto_primeiro))) + ", " + quantoDurou(r)));
-      return li;
-    }));
+    desenharAnteriores(sel);
+  }
+
+  // ---- Cortes anteriores: avarias (historico.json) e programados (programados.json) ----
+  function linhaAnterior(tipo, nome, linhas, ligacao) {
+    var li = el("li"), topo = el("div", "", "anterior");
+    topo.append(el("b", nome), el("span", tipo, "etiqueta"));
+    li.append(topo);
+    linhas.forEach(function (l) { li.append(el("span", l)); });
+    if (ligacao) li.append(ligacao);
+    return li;
+  }
+  function desenharAnteriores(sel) {
+    var avarias = historico.filter(function (r) { return r.desapareceu && interessa(r.zonas, sel); });
+    var chave = function (r) { return nomeLocal(r) + diaDe(new Date(r.visto_primeiro)); };
+    var itens = avarias.map(function (r) {
+      var linhas = [maiuscula(diaAnterior(new Date(r.visto_primeiro))) + ", " + quantoDurou(r)];
+      // Duas avarias na mesma zona e no mesmo dia distinguem-se pela hora a que deviam acabar.
+      if (avarias.filter(function (o) { return chave(o) === chave(r); }).length > 1) {
+        var fim = r.previsoes[r.previsoes.length - 1];
+        linhas.push(fim ? t("Fim previsto: {0}", diaDe(new Date(fim)) === diaDe(new Date(r.visto_primeiro)) ? hora(new Date(fim)) : quando(fim)) : t("Sem previsão de conclusão"));
+      }
+      return { fim: new Date(r.desapareceu), linha: function () { return linhaAnterior(t("Avaria"), nomeLocal(r), linhas); } };
+    });
+    anunciados.forEach(function (a) {
+      var ultimo = Math.max.apply(null, a.periodos.map(function (p) { return +new Date(p.fim); }));
+      // Um corte dado como concluído já não está nos programados: conta como anterior mesmo antes da hora.
+      if (!(a.concluido || ultimo <= Date.now()) || !interessa(a.zonas, sel)) return;
+      itens.push({ fim: new Date(Math.min(ultimo, Date.now())), linha: function () {
+        var tipo = a.corte && !/rotura/i.test(a.titulo) ? t("Programado") : t("Aviso"), link = null;
+        if (LIGACAO_SIMAR.test(a.link)) {
+          link = el("a", t("Ver o aviso"));
+          link.href = a.link;
+          link.setAttribute("aria-label", t("Ver o aviso") + ": " + a.zonas.join(", ") + ", " + diaAnterior(new Date(a.periodos[0].inicio)));
+        }
+        return linhaAnterior(tipo, a.zonas.length ? a.zonas.join(", ") : t("Localidade por identificar"),
+          a.periodos.map(function (p) { return t("Anunciado: {0}", periodo(p, true, diaAnterior)); }), link);
+      } });
+    });
+    itens.sort(function (a, b) { return b.fim - a.fim; });
+    seccao("historico", t("Cortes anteriores"), itens.slice(0, 8).map(function (i) { return i.linha(); }));
   }
 
   // ---- Procurar a rua nos avisos programados ----
@@ -873,7 +925,9 @@
     ler("dados.json").then(function (d) {
       dados = d;
       desenhar();
-      return ler("historico.json").then(function (h) { historico = h; desenhar(); }, function () {});
+      // Cada histórico é independente: se um faltar, o resto da página funciona na mesma.
+      ler("historico.json").then(function (h) { historico = h; desenhar(); }).catch(function () {});
+      ler("programados.json").then(function (a) { anunciados = a; desenhar(); }).catch(function () {});
     }).catch(function () { falhou = true; desenhar(); });
   }
   carregar();
