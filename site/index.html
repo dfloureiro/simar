@@ -301,6 +301,9 @@
   var EN = {
     "Cortes de água em Loures e Odivelas": "Water outages in Loures and Odivelas",
     "o aviso tem vários horários, veja nele o desta rua": "the notice has several times, check it for this street",
+    "Essa rua só aparece nos avisos de {0}.": "That street only appears in notices for {0}.",
+    "Não há nenhuma rua só com esse nome nos avisos. Se for mais comprido, continue a escrever.": "No street in the notices has exactly that name. If it is longer, keep typing.",
+    "O título e o texto do aviso dão horas diferentes. Confirme no aviso.": "The notice's title and text give different times. Check the notice.",
     "Onde vive?": "Where do you live?",
     "A carregar…": "Loading…",
     "Partilhar": "Share",
@@ -752,7 +755,10 @@
     })));
 
     ruas = [];
-    programados.forEach(function (a) { (a.ruas || []).forEach(function (r) { ruas.push({ nome: r, simples: simples(r), aviso: a }); }); });
+    programados.forEach(function (a) { (a.ruas || []).forEach(function (r) { 
+      var onde = (a.locais || {})[r];  // só quando o aviso o diz
+      ruas.push({ nome: r, simples: simples(r), tipo: tipoDeVia(r), aviso: a, deFora: onde && !interessa(onde, sel) ? onde : null });
+    }); });
     $("rua").hidden = !ruas.length;
     procurarRua();
 
@@ -764,6 +770,7 @@
       if (a.corte === false) li.append(original("span", frase(a.titulo)));
       a.periodos.forEach(function (p) { li.append(el("span", periodo(p))); });
       if (!a.periodos.length) li.append(el("span", a.corte === false ? t("Publicado {0}", quando(a.publicado)) : t("Não consegui ler a data. Veja o aviso.")));
+      if (a.horas_diferentes) li.append(el("span", t("O título e o texto do aviso dão horas diferentes. Confirme no aviso.")));
       if (locais.outras) li.append(el("span", locais.outras));
       li.append(aviso(a, (a.ruas || []).length ? t("Ver ruas afetadas") : t("Ler o aviso")));
       return li;
@@ -837,26 +844,50 @@
 
   // ---- Procurar a rua nos avisos programados ----
   var ruas = [];
+  var VIAS = { rua: "rua", r: "rua", avenida: "avenida", av: "avenida", ava: "avenida", praceta: "praceta", pct: "praceta", praca: "praca",
+    largo: "largo", lg: "largo", travessa: "travessa", tv: "travessa", alameda: "alameda", al: "alameda", estrada: "estrada",
+    escadinhas: "escadinhas", escadinha: "escadinhas", beco: "beco", bc: "beco", calcada: "calcada", azinhaga: "azinhaga" };
+  function palavrasDe(s) {
+    return s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().split(" ");
+  }
+  function tipoDeVia(s) { return VIAS[palavrasDe(s)[0]] || ""; }
+  // O nome sem o tipo de via do início nem "de", "da"… Ex.: "Rua da Paz" → "paz", "Rua A" → "a".
   function simples(s) {
-    return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
-      .replace(/\b(rua|avenida|av|praceta|praca|largo|travessa|alameda|estrada|escadinhas|beco|calcada|de|da|do|das|dos)\b/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
+    var p = palavrasDe(s);
+    if (VIAS[p[0]]) p.shift();
+    return p.filter(function (x) { return !/^(de|da|do|das|dos)$/.test(x); }).join(" ");
   }
   // Com vários horários no aviso, só se mostra o desta rua. Se não se souber qual é, manda-se ler o aviso.
   function quandoNaRua(r) {
     var todos = r.aviso.periodos, desta = (r.aviso.horarios || {})[r.nome];
     if (!todos.length) return t("data por confirmar");
     if (todos.length > 1 && !desta) return t("o aviso tem vários horários, veja nele o desta rua");
-    return (desta ? desta.map(function (i) { return todos[i]; }) : todos).map(function (x) { return periodo(x); }).join("; ");
+    return (desta ? desta.map(function (i) { return todos[i]; }).filter(Boolean) : todos).map(function (x) { return periodo(x); }).join("; ");
   }
   function procurarRua() {
-    var alvo = el("div"), q = simples($("procurar").value);
-    preencherRua(alvo, q);
+    var alvo = el("div"), escrito = $("procurar").value;
+    preencherRua(alvo, simples(escrito), tipoDeVia(escrito));
     trocar($("ruaResultado"), alvo);
   }
-  function preencherRua(alvo, q) {
-    if ($("rua").hidden || q.length < 3) return;
+  function preencherRua(alvo, q, tipo) {
+    // Nomes curtos, como "Rua A" ou "Travessa 1", só com o tipo de via e iguais: "a" sozinho dava quase tudo.
+    var curto = q.length < 3;
+    if ($("rua").hidden || !q || (curto && !tipo)) return;
     var palavras = q.split(" ");
-    var achadas = ruas.filter(function (r) { return palavras.every(function (p) { return (" " + r.simples).indexOf(" " + p) >= 0; }); });
+    var todas = ruas.filter(function (r) {
+      return curto ? r.simples === q && r.tipo === tipo : palavras.every(function (p) { return (" " + r.simples).indexOf(" " + p) >= 0; });
+    });
+    var achadas = todas.filter(function (r) { return !r.deFora; });
+    if (!achadas.length && todas.length) {
+      var onde = [];
+      todas.forEach(function (r) { r.deFora.forEach(function (z) { if (onde.indexOf(z) < 0) onde.push(z); }); });
+      alvo.append(el("p", t("Essa rua só aparece nos avisos de {0}.", onde.join(", "))));
+      return;
+    }
+    if (!achadas.length && curto) {
+      alvo.append(el("p", t("Não há nenhuma rua só com esse nome nos avisos. Se for mais comprido, continue a escrever.")));
+      return;
+    }
     if (!achadas.length) {
       alvo.append(el("p", t("Não encontrei essa rua nos avisos programados. Os cortes por avaria só costumam indicar a zona, não a rua.")));
       return;

@@ -86,6 +86,9 @@ CENARIOS = {
     "rua_sem_horario": ("", dados(avisos=[aviso(1, ["Unhos"], 30, 34, ruas=["Rua Velha"], periodos=[
         {"inicio": "2030-04-29T08:00:00+01:00", "fim": "2030-04-29T13:00:00+01:00"},
         {"inicio": "2030-04-30T14:00:00+01:00", "fim": "2030-04-30T20:00:00+01:00"}])]), [], [], ESCREVER_RUA % "rua velha"),
+    **{f"curta_{n}": ("zona=Unhos", dados(avisos=[aviso(1, ["Unhos", "Bucelas"], 30, 34, ruas=["Rua A", "Rua António Aleixo", "Travessa 1", "Rua 1", "Rua Júlio Borba"],
+        locais={"Rua Júlio Borba": ["Bucelas"], "Rua A": ["Unhos"]}, horas_diferentes=True)]), [], [], ESCREVER_RUA % q)
+       for n, q in enumerate(("rua a", "a", "Tv. 1", "Rua B", "julio borba", "rua"))},
     "rua_nao_encontrada": ("", dados(avisos=[aviso(1, ["Unhos"], 30, 34, ruas=["Rua Nova"])]), [], [], ESCREVER_RUA % "rua velha"),
     "mapa": ("", dados([avaria("Unhos")]), [], [], "document.querySelector('[data-f=\"Bucelas\"]').dispatchEvent(new MouseEvent('click', { bubbles: true }));"),
     "ingles": ("lang=en&zona=Unhos", dados([avaria("Unhos")]), [], [], ""),
@@ -238,6 +241,16 @@ class Estados(unittest.TestCase):
         v = self.ver("rua_sem_horario")["ruaResultado"]
         self.assertIn("vários horários", v)
         self.assertNotIn("08:00", v)
+
+    def test_ruas_de_nome_curto(self):
+        v = [self.ver(f"curta_{n}") for n in range(6)]
+        self.assertTrue(v[0]["ruaResultado"].startswith("Rua A:"), v[0]["ruaResultado"])
+        self.assertNotIn("Aleixo", v[0]["ruaResultado"])
+        self.assertEqual((v[1]["ruaResultado"], v[5]["ruaResultado"]), ("", ""))
+        self.assertTrue(v[2]["ruaResultado"].startswith("Travessa 1:"), v[2]["ruaResultado"])
+        self.assertIn("Não há nenhuma rua só com esse nome", v[3]["ruaResultado"])
+        self.assertIn("só aparece nos avisos de Bucelas", v[4]["ruaResultado"])
+        self.assertIn("horas diferentes", v[0]["programados"])
 
     def test_mapa_escolhe_a_localidade(self):
         self.assertEqual(self.confirmar("mapa", "ok", "em Bucelas")["zona"], "Bucelas")

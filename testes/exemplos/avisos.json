@@ -78,7 +78,9 @@
      0,
      1
     ]
-   }
+   },
+   "locais": {},
+   "horas_diferentes": false
   }
  },
  {
@@ -111,7 +113,9 @@
    "ruas": [
     "RUA DOM AFONSO HENRIQUES"
    ],
-   "horarios": {}
+   "horarios": {},
+   "locais": {},
+   "horas_diferentes": false
   }
  },
  {
@@ -173,7 +177,94 @@
     "Rua Júlio Borba",
     "Rua General Alves Roçadas"
    ],
-   "horarios": {}
+   "horarios": {},
+   "locais": {
+    "Rua José Duarte Lexim": [
+     "Odivelas"
+    ],
+    "Rua Heróis de Chaimite": [
+     "Odivelas"
+    ],
+    "Rua Norberto Oliveira": [
+     "Odivelas"
+    ],
+    "Praceta António José da Silva": [
+     "Odivelas"
+    ],
+    "Praceta Camilo Pessanha": [
+     "Odivelas"
+    ],
+    "Rua Álvaro de Campos": [
+     "Odivelas"
+    ],
+    "Rua Marechal Humberto Delgado": [
+     "Olival Basto"
+    ],
+    "Rua Diu": [
+     "Olival Basto"
+    ],
+    "Rua de Angola": [
+     "Olival Basto"
+    ],
+    "Rua Ilha da Madeira": [
+     "Olival Basto"
+    ],
+    "Rua de Timor": [
+     "Olival Basto"
+    ],
+    "Rua Damão": [
+     "Olival Basto"
+    ],
+    "Rua de Moçambique": [
+     "Olival Basto"
+    ],
+    "Praceta Sidónio Muralha": [
+     "Olival Basto"
+    ],
+    "Rua Pedro Álvares Cabral": [
+     "Olival Basto"
+    ],
+    "Largo José Afonso": [
+     "Olival Basto"
+    ],
+    "Praceta de Goa": [
+     "Olival Basto"
+    ],
+    "Rua Macau": [
+     "Olival Basto"
+    ],
+    "Rua Manuel Ferreira": [
+     "Olival Basto"
+    ],
+    "Avenida das Forças Armadas": [
+     "Olival Basto"
+    ],
+    "Praceta Maria Lamas": [
+     "Olival Basto"
+    ],
+    "Rua de Cabo Verde": [
+     "Olival Basto"
+    ],
+    "Rua dos Açores": [
+     "Olival Basto"
+    ],
+    "Rua de São Tomé e Príncipe": [
+     "Olival Basto"
+    ],
+    "Rua da Guiné": [
+     "Olival Basto"
+    ],
+    "Rua Presidente Samora Machel": [
+     "Olival Basto"
+    ],
+    "Rua Júlio Borba": [
+     "Póvoa de Santo Adrião"
+    ],
+    "Rua General Alves Roçadas": [
+     "Póvoa de Santo Adrião"
+    ]
+   },
+   "horas_diferentes": false
   }
  },
  {
@@ -262,7 +353,175 @@
     "Avenida Amália Rodrigues",
     "Largo Artur Semedo"
    ],
-   "horarios": {}
+   "horarios": {},
+   "locais": {
+    "Rua da Caiada": [
+     "Ramada"
+    ],
+    "Praceta Francisco A. Taborda": [
+     "Ramada"
+    ],
+    "Rua Alves da Cunha": [
+     "Ramada"
+    ],
+    "Rua Mário Viegas": [
+     "Ramada"
+    ],
+    "Praceta Ivone Silva": [
+     "Ramada"
+    ],
+    "Rua Palmira Bastos": [
+     "Ramada"
+    ],
+    "Rua João Villaret": [
+     "Ramada"
+    ],
+    "Praceta João Villaret": [
+     "Ramada"
+    ],
+    "Rua Casalinho do Outeiro": [
+     "Ramada"
+    ],
+    "Rua Alfredo Ruas": [
+     "Ramada"
+    ],
+    "Rua Aura Abranches": [
+     "Ramada"
+    ],
+    "Praceta Augusto Rosa": [
+     "Ramada"
+    ],
+    "Travessa Palmira Bastos": [
+     "Ramada"
+    ],
+    "Rua Torcato Jorge": [
+     "Ramada"
+    ],
+    "Rua Nascimento Fernandes": [
+     "Ramada"
+    ],
+    "Escadinhas José Carlos dos Santos": [
+     "Ramada"
+    ],
+    "Rua Ivone Silva": [
+     "Ramada"
+    ],
+    "Praceta Rogério Paulo": [
+     "Ramada"
+    ],
+    "Rua Maria Matos": [
+     "Ramada"
+    ],
+    "Rua Estevão Amarante": [
+     "Ramada"
+    ],
+    "Rua António Sousa Bastos": [
+     "Ramada"
+    ],
+    "Praceta Terra da Mina": [
+     "Ramada"
+    ],
+    "Rua Comandante Sacadura Cabral": [
+     "Ramada"
+    ],
+    "Rua da Solidariedade": [
+     "Ramada"
+    ],
+    "Praceta da Concórdia": [
+     "Ramada"
+    ],
+    "Praceta Pêro Escobar": [
+     "Odivelas"
+    ],
+    "Praceta Nuno Tristão": [
+     "Odivelas"
+    ],
+    "Praceta Diogo Gomes": [
+     "Odivelas"
+    ],
+    "Rua Cristóvão Colombo": [
+     "Odivelas"
+    ],
+    "Praça da Ordem de Cristo": [
+     "Odivelas"
+    ],
+    "Rua João de Santarém": [
+     "Odivelas"
+    ],
+    "Rua D. Tristão Vaz Teixeira": [
+     "Odivelas"
+    ],
+    "Praceta Diogo de Teive": [
+     "Odivelas"
+    ],
+    "Rua D. João de Castro": [
+     "Odivelas"
+    ],
+    "Rua Bartolomeu Perestrelo": [
+     "Odivelas"
+    ],
+    "Praceta 25 de Agosto": [
+     "Odivelas"
+    ],
+    "Rua Diogo de Silves": [
+     "Odivelas"
+    ],
+    "Rua Dr. Francisco de Almeida": [
+     "Odivelas"
+    ],
+    "Praceta Paulo Gama": [
+     "Odivelas"
+    ],
+    "Praceta Gonçalves Zarco": [
+     "Odivelas"
+    ],
+    "Praceta João Paiva": [
+     "Odivelas"
+    ],
+    "Rua Almada Negreiros": [
+     "Odivelas"
+    ],
+    "Rua Tony de Matos": [
+     "Odivelas"
+    ],
+    "Praceta David Mourão Ferreira": [
+     "Odivelas"
+    ],
+    "Travessa do Pomarinho": [
+     "Odivelas"
+    ],
+    "Rua do Pomarinho": [
+     "Odivelas"
+    ],
+    "Rua Artur Bual": [
+     "Odivelas"
+    ],
+    "Rua Soares dos Reis": [
+     "Odivelas"
+    ],
+    "Rua Alfredo Keil": [
+     "Odivelas"
+    ],
+    "Rua Abel Manta": [
+     "Odivelas"
+    ],
+    "Rua Vieira da Silva": [
+     "Odivelas"
+    ],
+    "Rua Beatriz Costa": [
+     "Odivelas"
+    ],
+    "Rua Laura Alves": [
+     "Odivelas"
+    ],
+    "Avenida Amália Rodrigues": [
+     "Odivelas"
+    ],
+    "Largo Artur Semedo": [
+     "Odivelas"
+    ]
+   },
+   "horas_diferentes": false
   }
  },
  {
@@ -308,7 +567,9 @@
     "Rua de São José",
     "Rua Cidade de Castelo Branco"
    ],
-   "horarios": {}
+   "horarios": {},
+   "locais": {},
+   "horas_diferentes": false
   }
  },
  {
@@ -340,7 +601,9 @@
     ]
    ],
    "ruas": [],
-   "horarios": {}
+   "horarios": {},
+   "locais": {},
+   "horas_diferentes": false
   }
  },
  {
@@ -390,6 +653,9 @@
     "Rua Almirante Gago Coutinho"
    ],
    "horarios": {
+    "Rua do Poder Local": [
+     2
+    ],
     "Largo da Amoreira": [
      0
     ],
@@ -399,13 +665,12 @@
     "Rua 25 de Abril": [
      2
     ],
-    "Rua do Poder Local": [
-     2
-    ],
     "Rua Almirante Gago Coutinho": [
      3
     ]
-   }
+   },
+   "locais": {},
+   "horas_diferentes": false
   }
  },
  {
@@ -433,7 +698,9 @@
    "ruas": [
     "Rua Cidade de Braga"
    ],
-   "horarios": {}
+   "horarios": {},
+   "locais": {},
+   "horas_diferentes": false
   }
  },
  {
@@ -474,7 +741,9 @@
     "Praceta Cidade de Roma",
     "Praceta Cidade de Londres"
    ],
-   "horarios": {}
+   "horarios": {},
+   "locais": {},
+   "horas_diferentes": false
   }
  },
  {
@@ -548,7 +817,130 @@
     "Rua da Boa Vontade",
     "Estrada de Montemor"
    ],
-   "horarios": {}
+   "horarios": {},
+   "locais": {
+    "Rua Santa Catarina": [
+     "Loures"
+    ],
+    "Rua Alto da Carrasqueira": [
+     "Loures"
+    ],
+    "Rua Casal da Mata": [
+     "Loures"
+    ],
+    "Travessa de Santa Catarina": [
+     "Loures"
+    ],
+    "Largo da Laje": [
+     "Loures"
+    ],
+    "Rua das Antas": [
+     "Loures"
+    ],
+    "Rua da Escola Primária": [
+     "Loures"
+    ],
+    "Rua da Caneja": [
+     "Loures"
+    ],
+    "Rua da Carrasqueira": [
+     "Loures"
+    ],
+    "Rua do Casal das Figueiras": [
+     "Loures"
+    ],
+    "Travessa Dário Cannas": [
+     "Loures"
+    ],
+    "Estrada do Ceirão": [
+     "Loures"
+    ],
+    "Rua Progresso": [
+     "Loures"
+    ],
+    "Rua Eng.º Carlos Santos": [
+     "Loures"
+    ],
+    "Rua dos Rouxinóis": [
+     "Loures"
+    ],
+    "Rua do Campo Desportivo": [
+     "Loures"
+    ],
+    "Rua da Ermida": [
+     "Loures"
+    ],
+    "Rua Sociedade Recreativa Beneficência Montemorense": [
+     "Loures"
+    ],
+    "Beco Eng.º Carlos Santos": [
+     "Loures"
+    ],
+    "Rua Major Rosa Bastos": [
+     "Loures"
+    ],
+    "Largo da Boa Vontade": [
+     "Loures"
+    ],
+    "Azinhaga da Caneja": [
+     "Loures"
+    ],
+    "Largo da Saudade": [
+     "Loures"
+    ],
+    "Beco Particular ao Pombal": [
+     "Loures"
+    ],
+    "Rua do Olival": [
+     "Loures"
+    ],
+    "Rua da Belavista": [
+     "Loures"
+    ],
+    "Rua Olivença": [
+     "Loures"
+    ],
+    "Rua Barbosa du Bocage": [
+     "Ramada"
+    ],
+    "Rua Cesário Verde": [
+     "Ramada"
+    ],
+    "Rua Alves Redol": [
+     "Ramada"
+    ],
+    "Rua Alexandre Herculano": [
+     "Ramada"
+    ],
+    "Rua Eça de Queiróz": [
+     "Ramada"
+    ],
+    "Travessa do Duque": [
+     "Ramada"
+    ],
+    "Rua Boavista": [
+     "Ramada"
+    ],
+    "Rua da Boa Esperança": [
+     "Ramada"
+    ],
+    "Rua da Eira": [
+     "Ramada"
+    ],
+    "Escadinha do Borrageiro": [
+     "Ramada"
+    ],
+    "Travessa de Santo António": [
+     "Ramada"
+    ],
+    "Rua da Boa Vontade": [
+     "Ramada"
+    ],
+    "Estrada de Montemor": [
+     "Caneças"
+    ]
+   },
+   "horas_diferentes": false
   }
  },
  {
@@ -591,7 +983,9 @@
     "Avenida Luís de Camões",
     "Rua Vieira da Silva"
    ],
-   "horarios": {}
+   "horarios": {},
+   "locais": {},
+   "horas_diferentes": false
   }
  },
  {
@@ -620,7 +1014,9 @@
    ],
    "periodos": [],
    "ruas": [],
-   "horarios": {}
+   "horarios": {},
+   "locais": {},
+   "horas_diferentes": false
   }
  },
  {
@@ -651,7 +1047,9 @@
     ]
    ],
    "ruas": [],
-   "horarios": {}
+   "horarios": {},
+   "locais": {},
+   "horas_diferentes": false
   }
  },
  {
@@ -731,7 +1129,40 @@
     "Avenida António dos Santos Rodrigues",
     "Rua Veríssimo Sim Sim"
    ],
-   "horarios": {}
+   "horarios": {},
+   "locais": {
+    "Rua Gil Vicente": [
+     "Odivelas"
+    ],
+    "Rua Augusto Gil": [
+     "Odivelas"
+    ],
+    "Rua Lobito": [
+     "Odivelas"
+    ],
+    "Rua S. José": [
+     "Odivelas"
+    ],
+    "Rua Cesário Verde": [
+     "Odivelas"
+    ],
+    "Rua João das Regras": [
+     "Odivelas"
+    ],
+    "Rua Duque da Terceira": [
+     "Odivelas"
+    ],
+    "Rua Filipa Vacondeus": [
+     "Famões"
+    ],
+    "Avenida das Oliveiras": [
+     "Famões"
+    ],
+    "Avenida Dr. António Manuel Silva Marques": [
+     "Famões"
+    ]
+   },
+   "horas_diferentes": false
   }
  },
  {
@@ -809,7 +1240,142 @@
     "Travessa Maria Etelvina Estácio Batista",
     "Rua das Ruivas"
    ],
-   "horarios": {}
+   "horarios": {},
+   "locais": {
+    "Largo dos Autocarros": [
+     "Loures"
+    ],
+    "Rua das Mouriscas": [
+     "Loures"
+    ],
+    "Beco do Luar": [
+     "Loures"
+    ],
+    "Rua da Peça": [
+     "Loures"
+    ],
+    "Rua Nova": [
+     "Loures"
+    ],
+    "Rua S. Sebastião": [
+     "Loures"
+    ],
+    "Rua da Fonte Velha": [
+     "Loures"
+    ],
+    "Rua da Paz": [
+     "Loures"
+    ],
+    "Rua dos Unidos": [
+     "Loures"
+    ],
+    "Rua Fernando Namora": [
+     "Loures"
+    ],
+    "Rua do Poço": [
+     "Loures"
+    ],
+    "Rua da Padaria": [
+     "Loures"
+    ],
+    "Travessa Santo André": [
+     "Loures"
+    ],
+    "Rua Portela das Maunças": [
+     "Loures"
+    ],
+    "Rua do Sol": [
+     "Loures"
+    ],
+    "Calçada da Azenha": [
+     "Loures"
+    ],
+    "Rua das Hortas": [
+     "Loures"
+    ],
+    "Rua da Bola": [
+     "Loures"
+    ],
+    "Rua Salvador Hermenegildo": [
+     "Loures"
+    ],
+    "Beco dos Unidos": [
+     "Loures"
+    ],
+    "Rua dos Moinhos": [
+     "Loures"
+    ],
+    "Rua dos Depósitos": [
+     "Loures"
+    ],
+    "Rua Maria da Conceição Silva": [
+     "Loures"
+    ],
+    "Rua Casal dos Pomares": [
+     "Loures"
+    ],
+    "Beco do Poço": [
+     "Lousa"
+    ],
+    "Rua Maria Etelvina Estácio Batista": [
+     "Lousa"
+    ],
+    "Rua das Flores": [
+     "Lousa"
+    ],
+    "Rua da Estrada Velha": [
+     "Lousa"
+    ],
+    "Rua Principal": [
+     "Lousa"
+    ],
+    "Largo Marechal Carmona": [
+     "Lousa"
+    ],
+    "Estrada de Santa Eulália": [
+     "Lousa"
+    ],
+    "Rua Angola": [
+     "Lousa"
+    ],
+    "Rua das Fontelas": [
+     "Lousa"
+    ],
+    "Rua Joaquim Caetano Dias": [
+     "Lousa"
+    ],
+    "Rua António da Silva Capela": [
+     "Lousa"
+    ],
+    "Rua das Lavadeiras": [
+     "Lousa"
+    ],
+    "Rua do Parque": [
+     "Lousa"
+    ],
+    "Rua do Rossio": [
+     "Lousa"
+    ],
+    "Rua das Irinhas": [
+     "Lousa"
+    ],
+    "Travessa do Parque": [
+     "Lousa"
+    ],
+    "Azinhaga da Torre": [
+     "Lousa"
+    ],
+    "Rua do Silval": [
+     "Lousa"
+    ],
+    "Travessa Maria Etelvina Estácio Batista": [
+     "Lousa"
+    ],
+    "Rua das Ruivas": [
+     "Lousa"
+    ]
+   },
+   "horas_diferentes": false
   }
  },
  {
@@ -885,7 +1451,9 @@
     "Rua de Santa Luzia da Boavista",
     "Rua do Sol"
    ],
-   "horarios": {}
+   "horarios": {},
+   "locais": {},
+   "horas_diferentes": false
   }
  },
  {
@@ -926,6 +1494,827 @@
    "assunto": "lixo",
    "motivo": "greve",
    "ultimo_dia": "2026-11-21"
+  }
+ },
+ {
+  "aviso": {
+   "id": 41403,
+   "date": "2026-04-06T20:33:44",
+   "modified": "2026-04-13T11:47:49",
+   "link": "https://www.simar-louresodivelas.pt/index.php/arquivo/41403",
+   "title": {
+    "rendered": "INTERRUPÇÃO NO ABASTECIMENTO DE ÁGUA ENTRE AS 9H E AS 14H NO DIA 9 DE ABRIL &#8211; CAMARATE E OLIVAL BASTO"
+   },
+   "content": {
+    "rendered": "\t\t<div data-elementor-type=\"wp-post\" data-elementor-id=\"41403\" class=\"elementor elementor-41403\">\n\t\t\t\t\t\t<section class=\"elementor-section elementor-top-section elementor-element elementor-element-0f3a6b3 elementor-section-boxed elementor-section-height-default elementor-section-height-default\" data-id=\"0f3a6b3\" data-element_type=\"section\">\n\t\t\t\t\t\t<div class=\"elementor-container elementor-column-gap-default\">\n\t\t\t\t\t<div class=\"aux-parallax-section elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-e796502\" data-id=\"e796502\" data-element_type=\"column\">\n\t\t\t<div class=\"elementor-widget-wrap elementor-element-populated\">\n\t\t\t\t\t\t<div class=\"elementor-element elementor-element-93bb39b elementor-widget__width-initial elementor-widget elementor-widget-text-editor\" data-id=\"93bb39b\" data-element_type=\"widget\" data-widget_type=\"text-editor.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<p><strong>ATUALIZAÇÃO &#8211; CAMARATE</strong></p><p>Informamos que o abastecimento de água encontra-se, neste momento, normalizado.</p><p>No entanto, nas zonas mais altas podem ainda verificar-se alguns constrangimentos na pressão da água, que devem ficar totalmente resolvidos nas próximas horas.</p><p>Agradecemos a compreensão de todos.</p><p> </p><p>&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8211;</p><p> </p><p>Na sequência de realização de trabalhos na rede de abastecimento de água pela EPAL, informamos que:</p><p><strong>O ABASTECIMENTO DE ÁGUA SERÁ INTERROMPIDO, PREVISIVELMENTE, ENTRE AS 9H E AS 14H, NO DIA 09 DE ABRIL, NOS SEGUINTES LOCAIS:</strong></p><p><span style=\"color: #000080;\"><strong><u>CAMARATE</u></strong></span></p><p><strong>BAIRRO DA BOAVISTA</strong></p><ul><li>Rua 28 de Maio, Rua de São José, Rua do Moinho, Rua do Mirante, Rua do Galvão, Rua 9 de Abril, Rua do Olival, Rua da Boavista, Azinhaga dos Cucos, Rua de Santo António, Rua Miguel Pereira da Silva, Rua do Norte, Rua de São Vicente, Rua 25 de Março, Rua Doutor Francisco Salgado Zenha, Azinhaga das Mós, Rua de São Cristóvão e Travessa do Olival.</li></ul><p><strong>BAIRRO DAS FONTAÍNHAS</strong></p><ul><li>Vila Ferramenta e Praceta São José</li></ul><p><strong>BAIRRO ANGOLA</strong></p><ul><li>Rua da Várzea, Rua Adriano Correia de Oliveira, Rua Cidade de Cabinda, Rua Projetada à Rua Adriano Correia de Oliveira, Rua Heróis de Mucaba, Rua Cidade de Lisboa, Rua Cidade Lisboa Quinta Serrado, Rua Cidade de São Salvador, Rua D. Dinis, Rua Heróis dos Dembos, Rua Ramiro Correia, Rua Cidade de Benguela, Rua Dr. Manuel Rodrigues Júnior, Rua Cidade de Luanda, Rua Cidade Sá de Bandeira, Rua Cidade de Moçamedes, Rua Cidade de Nova Lisboa, Rua Santo António do Zaire, Travessa Bento Gonçalves, Rua Cidade do Lobito e Rua Associação Moradores os Progressistas</li></ul><p><strong>BAIRRO DE SÃO FRANCISCO</strong></p><ul><li>Rua Gago Coutinho, Largo de São Francisco, Rua César Torres, Rua Almada Negreiros, Rua Pêro Escobar, Rua Sacadura Cabral, Rua Vasco Santana, Rua Eça de Queiróz, Rua Luísa de Gusmão, Rua Manuel da Maia e Travessa Barbosa du Bocage.</li></ul><p><strong>BAIRRO DO GRILO</strong></p><ul><li>Rua da Indústria.</li></ul><p><strong>CAMARATE</strong></p><ul><li>Rua dos Bombeiros Voluntários.</li></ul><p><strong>FETAIS</strong></p><ul><li>Rua da Vinha, Rua de Vila Lorena, Rua Isabel Pereira Simões, Rua Henrique Tomás, Rua Maria Lamas, Rua das Arpalas, Rua dos Fetais (VV. Pereira, VV. Vivas, VV. S. Jorge, CFS Fábrica de Madeira, Beira Minho,nº3, nº4, nº5), Rua dos Lusíadas, Rua dom Nuno Álvares Pereira, Rua da Chocolateira, Rua Vasco da Gama, Rua Luís de Camões, Rua Ary dos Santos, Rua de Santo António, Rua da Indústria, Rua Bom Pastor, Rua da Amoreira ,Travessa Bom Pastor, Rua Viriato, Rua Gil Eanes, Rua Diogo Cão e Rua do Grafanil.</li></ul><p><strong>FONTE DA PIPA</strong></p><ul><li>Rua Aristides de Sousa Mendes, Azinhaga dos Cucos, Rua José Capítulo, Rua das Fontaínhas e Estrada Militar.</li></ul><p><strong>PALMARES</strong></p><p>Rua Palmares e Rua do Ferro.</p><p><strong>QUINTA DE SANTA ROSA</strong></p><ul><li>Rua Alves Redol, Rua B, Rua das Oliveiras, Rua Doutor José Tomás de Sousa Martins, Rua Capitão Henrique Galvão e Rua Particular.</li></ul><p><strong>QUINTA DAS LOUREIRAS</strong></p><ul><li>Rua dos Bombeiros Voluntários e Bairro das Loureiras.</li></ul><p><strong>QUINTA DE SÃO PEDRO</strong></p><ul><li>Travessa de Fetais e Rua da Beira.</li></ul><p><strong>QUINTA DO GALEÃO</strong></p><ul><li>Praceta da Liberdade, Praceta António Sérgio, Rua da Concórdia, Rua 16 de Junho, Rua Francisco Maria da Silva e Rua dos Fundadores.</li></ul><p><span style=\"color: #000080;\"><strong><u>OLIVAL BASTO</u></strong></span></p><p><strong>OLIVAL BASTO</strong></p><ul><li>Rua Marechal Humberto Delgado e Rua dos Martírios.</li></ul><p><strong>BAIRRO DA CASSAPIA</strong></p><ul><li>Rua Principal e Bairro Cassapia.</li></ul><p><strong>CASAL DOS CUCOS</strong></p><ul><li>Rua 31 de Outubro, Rua Casal do Cucos, Rua Principal e Rua dos Sacrifícios.</li></ul><p><strong>QUINTA DA SERRA</strong></p><ul><li>Rua do Poço, Rua 20 de Abril, Rua da Praceta, Rua do Pinhal, Rua da Escola, Rua Principal e Rua das Fábricas.</li></ul><p><strong>QUINTA DA VÁRZEA</strong></p><ul><li>Rua dos Pinheiros (Nº65, Nº68, Nº68A, Nº69, Nº70, Nº71 e Nº140A), Rua da Constituição (Nº95, Nº95B, Nº98, Nº108 B, Nº118, Nº110, Nº111, Nº109, Nº118A, Nº119, FT ao Nº 119), Rua das Lágrimas, Rua da Liberdade, Rua 25 de Outubro e Rua do Forte.</li></ul><p>Estamos a trabalhar, todos os dias, para melhorar as condições de abastecimento de água nos concelhos de Loures e Odivelas.</p><p>Apelamos à compreensão de todos e lamentamos os transtornos causados.</p>\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t</div>\n\t\t\t\t\t</div>\n\t\t</section>\n\t\t\t\t</div>\n\t\t",
+    "protected": false
+   }
+  },
+  "esperado": {
+   "assunto": "agua",
+   "corte": true,
+   "ruas": [
+    "Rua 28 de Maio",
+    "Rua de São José",
+    "Rua do Moinho",
+    "Rua do Mirante",
+    "Rua do Galvão",
+    "Rua 9 de Abril",
+    "Rua do Olival",
+    "Rua da Boavista",
+    "Azinhaga dos Cucos",
+    "Rua de Santo António",
+    "Rua Miguel Pereira da Silva",
+    "Rua do Norte",
+    "Rua de São Vicente",
+    "Rua 25 de Março",
+    "Rua Doutor Francisco Salgado Zenha",
+    "Azinhaga das Mós",
+    "Rua de São Cristóvão",
+    "Travessa do Olival",
+    "Praceta São José",
+    "Rua da Várzea",
+    "Rua Adriano Correia de Oliveira",
+    "Rua Cidade de Cabinda",
+    "Rua Projetada à Rua Adriano Correia de Oliveira",
+    "Rua Heróis de Mucaba",
+    "Rua Cidade de Lisboa",
+    "Rua Cidade Lisboa Quinta Serrado",
+    "Rua Cidade de São Salvador",
+    "Rua D. Dinis",
+    "Rua Heróis dos Dembos",
+    "Rua Ramiro Correia",
+    "Rua Cidade de Benguela",
+    "Rua Dr. Manuel Rodrigues Júnior",
+    "Rua Cidade de Luanda",
+    "Rua Cidade Sá de Bandeira",
+    "Rua Cidade de Moçamedes",
+    "Rua Cidade de Nova Lisboa",
+    "Rua Santo António do Zaire",
+    "Travessa Bento Gonçalves",
+    "Rua Cidade do Lobito",
+    "Rua Associação Moradores os Progressistas",
+    "Rua Gago Coutinho",
+    "Largo de São Francisco",
+    "Rua César Torres",
+    "Rua Almada Negreiros",
+    "Rua Pêro Escobar",
+    "Rua Sacadura Cabral",
+    "Rua Vasco Santana",
+    "Rua Eça de Queiróz",
+    "Rua Luísa de Gusmão",
+    "Rua Manuel da Maia",
+    "Travessa Barbosa du Bocage",
+    "Rua da Indústria",
+    "Rua dos Bombeiros Voluntários",
+    "Rua da Vinha",
+    "Rua de Vila Lorena",
+    "Rua Isabel Pereira Simões",
+    "Rua Henrique Tomás",
+    "Rua Maria Lamas",
+    "Rua das Arpalas",
+    "Rua dos Fetais",
+    "Rua dos Lusíadas",
+    "Rua dom Nuno Álvares Pereira",
+    "Rua da Chocolateira",
+    "Rua Vasco da Gama",
+    "Rua Luís de Camões",
+    "Rua Ary dos Santos",
+    "Rua Bom Pastor",
+    "Rua da Amoreira",
+    "Travessa Bom Pastor",
+    "Rua Viriato",
+    "Rua Gil Eanes",
+    "Rua Diogo Cão",
+    "Rua do Grafanil",
+    "Rua Aristides de Sousa Mendes",
+    "Rua José Capítulo",
+    "Rua das Fontaínhas",
+    "Estrada Militar",
+    "Rua Palmares",
+    "Rua do Ferro",
+    "Rua Alves Redol",
+    "Rua B",
+    "Rua das Oliveiras",
+    "Rua Doutor José Tomás de Sousa Martins",
+    "Rua Capitão Henrique Galvão",
+    "Rua Particular",
+    "Travessa de Fetais",
+    "Rua da Beira",
+    "Praceta da Liberdade",
+    "Praceta António Sérgio",
+    "Rua da Concórdia",
+    "Rua 16 de Junho",
+    "Rua Francisco Maria da Silva",
+    "Rua dos Fundadores",
+    "Rua Marechal Humberto Delgado",
+    "Rua dos Martírios",
+    "Rua Principal",
+    "Rua 31 de Outubro",
+    "Rua Casal do Cucos",
+    "Rua dos Sacrifícios",
+    "Rua do Poço",
+    "Rua 20 de Abril",
+    "Rua da Praceta",
+    "Rua do Pinhal",
+    "Rua da Escola",
+    "Rua das Fábricas",
+    "Rua dos Pinheiros",
+    "Rua da Constituição",
+    "Rua das Lágrimas",
+    "Rua da Liberdade",
+    "Rua 25 de Outubro",
+    "Rua do Forte"
+   ],
+   "zonas": [
+    "Camarate",
+    "Olival Basto"
+   ],
+   "horarios": {},
+   "concluido": false,
+   "periodos": [
+    [
+     "2026-04-09T09:00:00+01:00",
+     "2026-04-09T14:00:00+01:00"
+    ]
+   ],
+   "locais": {
+    "Rua 28 de Maio": [
+     "Camarate"
+    ],
+    "Rua de São José": [
+     "Camarate"
+    ],
+    "Rua do Moinho": [
+     "Camarate"
+    ],
+    "Rua do Mirante": [
+     "Camarate"
+    ],
+    "Rua do Galvão": [
+     "Camarate"
+    ],
+    "Rua 9 de Abril": [
+     "Camarate"
+    ],
+    "Rua do Olival": [
+     "Camarate"
+    ],
+    "Rua da Boavista": [
+     "Camarate"
+    ],
+    "Azinhaga dos Cucos": [
+     "Camarate"
+    ],
+    "Rua de Santo António": [
+     "Camarate"
+    ],
+    "Rua Miguel Pereira da Silva": [
+     "Camarate"
+    ],
+    "Rua do Norte": [
+     "Camarate"
+    ],
+    "Rua de São Vicente": [
+     "Camarate"
+    ],
+    "Rua 25 de Março": [
+     "Camarate"
+    ],
+    "Rua Doutor Francisco Salgado Zenha": [
+     "Camarate"
+    ],
+    "Azinhaga das Mós": [
+     "Camarate"
+    ],
+    "Rua de São Cristóvão": [
+     "Camarate"
+    ],
+    "Travessa do Olival": [
+     "Camarate"
+    ],
+    "Praceta São José": [
+     "Camarate"
+    ],
+    "Rua da Várzea": [
+     "Camarate"
+    ],
+    "Rua Adriano Correia de Oliveira": [
+     "Camarate"
+    ],
+    "Rua Cidade de Cabinda": [
+     "Camarate"
+    ],
+    "Rua Projetada à Rua Adriano Correia de Oliveira": [
+     "Camarate"
+    ],
+    "Rua Heróis de Mucaba": [
+     "Camarate"
+    ],
+    "Rua Cidade de Lisboa": [
+     "Camarate"
+    ],
+    "Rua Cidade Lisboa Quinta Serrado": [
+     "Camarate"
+    ],
+    "Rua Cidade de São Salvador": [
+     "Camarate"
+    ],
+    "Rua D. Dinis": [
+     "Camarate"
+    ],
+    "Rua Heróis dos Dembos": [
+     "Camarate"
+    ],
+    "Rua Ramiro Correia": [
+     "Camarate"
+    ],
+    "Rua Cidade de Benguela": [
+     "Camarate"
+    ],
+    "Rua Dr. Manuel Rodrigues Júnior": [
+     "Camarate"
+    ],
+    "Rua Cidade de Luanda": [
+     "Camarate"
+    ],
+    "Rua Cidade Sá de Bandeira": [
+     "Camarate"
+    ],
+    "Rua Cidade de Moçamedes": [
+     "Camarate"
+    ],
+    "Rua Cidade de Nova Lisboa": [
+     "Camarate"
+    ],
+    "Rua Santo António do Zaire": [
+     "Camarate"
+    ],
+    "Travessa Bento Gonçalves": [
+     "Camarate"
+    ],
+    "Rua Cidade do Lobito": [
+     "Camarate"
+    ],
+    "Rua Associação Moradores os Progressistas": [
+     "Camarate"
+    ],
+    "Rua Gago Coutinho": [
+     "Camarate"
+    ],
+    "Largo de São Francisco": [
+     "Camarate"
+    ],
+    "Rua César Torres": [
+     "Camarate"
+    ],
+    "Rua Almada Negreiros": [
+     "Camarate"
+    ],
+    "Rua Pêro Escobar": [
+     "Camarate"
+    ],
+    "Rua Sacadura Cabral": [
+     "Camarate"
+    ],
+    "Rua Vasco Santana": [
+     "Camarate"
+    ],
+    "Rua Eça de Queiróz": [
+     "Camarate"
+    ],
+    "Rua Luísa de Gusmão": [
+     "Camarate"
+    ],
+    "Rua Manuel da Maia": [
+     "Camarate"
+    ],
+    "Travessa Barbosa du Bocage": [
+     "Camarate"
+    ],
+    "Rua da Indústria": [
+     "Camarate"
+    ],
+    "Rua dos Bombeiros Voluntários": [
+     "Camarate"
+    ],
+    "Rua da Vinha": [
+     "Camarate"
+    ],
+    "Rua de Vila Lorena": [
+     "Camarate"
+    ],
+    "Rua Isabel Pereira Simões": [
+     "Camarate"
+    ],
+    "Rua Henrique Tomás": [
+     "Camarate"
+    ],
+    "Rua Maria Lamas": [
+     "Camarate"
+    ],
+    "Rua das Arpalas": [
+     "Camarate"
+    ],
+    "Rua dos Fetais": [
+     "Camarate"
+    ],
+    "Rua dos Lusíadas": [
+     "Camarate"
+    ],
+    "Rua dom Nuno Álvares Pereira": [
+     "Camarate"
+    ],
+    "Rua da Chocolateira": [
+     "Camarate"
+    ],
+    "Rua Vasco da Gama": [
+     "Camarate"
+    ],
+    "Rua Luís de Camões": [
+     "Camarate"
+    ],
+    "Rua Ary dos Santos": [
+     "Camarate"
+    ],
+    "Rua Bom Pastor": [
+     "Camarate"
+    ],
+    "Rua da Amoreira": [
+     "Camarate"
+    ],
+    "Travessa Bom Pastor": [
+     "Camarate"
+    ],
+    "Rua Viriato": [
+     "Camarate"
+    ],
+    "Rua Gil Eanes": [
+     "Camarate"
+    ],
+    "Rua Diogo Cão": [
+     "Camarate"
+    ],
+    "Rua do Grafanil": [
+     "Camarate"
+    ],
+    "Rua Aristides de Sousa Mendes": [
+     "Camarate"
+    ],
+    "Rua José Capítulo": [
+     "Camarate"
+    ],
+    "Rua das Fontaínhas": [
+     "Camarate"
+    ],
+    "Estrada Militar": [
+     "Camarate"
+    ],
+    "Rua Palmares": [
+     "Camarate"
+    ],
+    "Rua do Ferro": [
+     "Camarate"
+    ],
+    "Rua Alves Redol": [
+     "Camarate"
+    ],
+    "Rua B": [
+     "Camarate"
+    ],
+    "Rua das Oliveiras": [
+     "Camarate"
+    ],
+    "Rua Doutor José Tomás de Sousa Martins": [
+     "Camarate"
+    ],
+    "Rua Capitão Henrique Galvão": [
+     "Camarate"
+    ],
+    "Rua Particular": [
+     "Camarate"
+    ],
+    "Travessa de Fetais": [
+     "Camarate"
+    ],
+    "Rua da Beira": [
+     "Camarate"
+    ],
+    "Praceta da Liberdade": [
+     "Camarate"
+    ],
+    "Praceta António Sérgio": [
+     "Camarate"
+    ],
+    "Rua da Concórdia": [
+     "Camarate"
+    ],
+    "Rua 16 de Junho": [
+     "Camarate"
+    ],
+    "Rua Francisco Maria da Silva": [
+     "Camarate"
+    ],
+    "Rua dos Fundadores": [
+     "Camarate"
+    ],
+    "Rua Marechal Humberto Delgado": [
+     "Olival Basto"
+    ],
+    "Rua dos Martírios": [
+     "Olival Basto"
+    ],
+    "Rua Principal": [
+     "Olival Basto"
+    ],
+    "Rua 31 de Outubro": [
+     "Olival Basto"
+    ],
+    "Rua Casal do Cucos": [
+     "Olival Basto"
+    ],
+    "Rua dos Sacrifícios": [
+     "Olival Basto"
+    ],
+    "Rua do Poço": [
+     "Olival Basto"
+    ],
+    "Rua 20 de Abril": [
+     "Olival Basto"
+    ],
+    "Rua da Praceta": [
+     "Olival Basto"
+    ],
+    "Rua do Pinhal": [
+     "Olival Basto"
+    ],
+    "Rua da Escola": [
+     "Olival Basto"
+    ],
+    "Rua das Fábricas": [
+     "Olival Basto"
+    ],
+    "Rua dos Pinheiros": [
+     "Olival Basto"
+    ],
+    "Rua da Constituição": [
+     "Olival Basto"
+    ],
+    "Rua das Lágrimas": [
+     "Olival Basto"
+    ],
+    "Rua da Liberdade": [
+     "Olival Basto"
+    ],
+    "Rua 25 de Outubro": [
+     "Olival Basto"
+    ],
+    "Rua do Forte": [
+     "Olival Basto"
+    ]
+   },
+   "horas_diferentes": false
+  }
+ },
+ {
+  "aviso": {
+   "id": 28912,
+   "date": "2025-04-09T11:22:47",
+   "modified": "2025-04-15T09:18:23",
+   "link": "https://www.simar-louresodivelas.pt/index.php/arquivo/28912",
+   "title": {
+    "rendered": "ATUALIZAÇÃO &#8211; Interrupção no Abastecimento de Água &#8211; Entre as 9h e as 24h de dia 14 de abril (segunda-feira)  &#8211; Odivelas, Pontinha e Famões"
+   },
+   "content": {
+    "rendered": "\t\t<div data-elementor-type=\"wp-post\" data-elementor-id=\"28912\" class=\"elementor elementor-28912\">\n\t\t\t\t\t\t<section class=\"elementor-section elementor-top-section elementor-element elementor-element-df9391e elementor-section-boxed elementor-section-height-default elementor-section-height-default\" data-id=\"df9391e\" data-element_type=\"section\">\n\t\t\t\t\t\t<div class=\"elementor-container elementor-column-gap-default\">\n\t\t\t\t\t<div class=\"aux-parallax-section elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-a1a147e\" data-id=\"a1a147e\" data-element_type=\"column\">\n\t\t\t<div class=\"elementor-widget-wrap elementor-element-populated\">\n\t\t\t\t\t\t<div class=\"elementor-element elementor-element-330863d elementor-widget elementor-widget-text-editor\" data-id=\"330863d\" data-element_type=\"widget\" data-widget_type=\"text-editor.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<p>ATUALIZAÇÃO</p><p>Informamos que a intervenção na rede de abastecimento de água está concluída e o abastecimento de água normalizado.<br /><br />Agradecemos a compreensão.</p><p>                                    ***</p><p>A intervenção que teve início, no dia 10 de março de 2025, com o objetivo de requalificação total do Reservatório do Alvito, infraestrutura essencial para o fornecimento de água a cerca de 15.000 pessoas, será concluída no dia 14 de abril de 2025.</p><p>Neste sentido, informamos:</p><p><strong>O ABASTECIMENTO DE ÁGUA SERÁ INTERROMPIDO, PREVISIVELMENTE, ENTRE AS 8H E AS 24H, NO DIA 14 DE ABRIL DE 2025.</strong></p><p><strong><span style=\"color: #0000ff;\">LOCAIS ABRANGIDOS EM ODIVELAS:</span></strong></p><p><strong>BAIRRO QUINTA DA FONTE:</strong> Rua António de Freitas.</p><p><strong>ODIVELAS:</strong> Travessa Bulhão Pato, Rua Augusto Gil, Rua Dr. Sidónio Pais, Rua Dr. António Prior do Crato, Rua António Nobre, Rua Stig Husted-Andersen, Rua Gil Vicente, Rua Lobito, Rua S. José, Rua Cesário Verde, Rua João das Regras e Rua Duque da Terceira.</p><p><strong>PATAMEIRAS:</strong> Rua António Feijó, Praceta Alexandre O’Neill, Rua da Paiã, Rua Antero de Quental, Rua Actor José Camacho Costa e Rua Sebastião da Gama.</p><p><strong>URBANIZAÇÃO COLINAS DO CRUZEIRO:</strong> Rua Pulido Valente, Avenida Miguel Torga, Rua Francisco Sanches, Rua Alfredo da Costa, Rua Gama Pinto, Praceta Álvaro António Pinheiro Rodrigues, Praça Cidade de Odivelas, Praceta Afonso Dinis de Portugal, Avenida Magalhães Coutinho, Rua Fernando Namora, Rua Mário Moreira, Travessa Gregório Rodrigues Fernandes, Rua João Maria Porto, Avenida Reinaldo dos Santos, Praceta Fernando de Almeida, Praceta Manuel Álvares, Praceta Ladislau Patrício, Praceta Aleixo Abreu, Praceta Tiago Augusto de Almeida, Rua Silva Carvalho, Rua Cristóvão da Costa, Rua Maria José Cardo, Praceta de Portugal, Rua Augusto da Cunha Lamas, Rua Antero de Quental, Rua Diogo Guilherme Silva Alves Furtado, Avenida das Acácias, Praceta José Maria Bomtempo, Rua Eusébio Leão, Praceta Manuel Nazaré Cordeiro Ferreira, Praceta Francisco Cambournac, Rua Rodrigo Paganino, Travessa Augusto da Cunha Lamas e Alameda do Porto Pinheiro.</p><p><strong>URBANIZAÇÃO DOS POMBAIS:</strong> Praceta Sacadura Cabral, Rua Gago Coutinho e Rua S. Pedro.</p><p><strong><span style=\"color: #0000ff;\">LOCAIS ABRANGIDOS EM PONTINHA:</span></strong></p><p><strong>BAIRRO SANTO ANTÓNIO DA URMEIRA:</strong> Rua de Santo António.</p><p><strong>PORTO PAIÃ:</strong> Estrada da Paiã, Rua Projetada à Estrada de Paiã, Rua Quinta da Cabaça e Avenida José Francisco Guerreiro.</p><p><strong>SERRA DA LUZ:</strong> Rua Padre Américo Monteiro de Aguiar.</p><p><strong>URMEIRA:</strong> Bairro São José, Bairro Santa Maria, Quinta do Enforcado, Bairro da Urmeira e Rua da Urmeira.</p><p><strong>ZONA INDUSTRIAL DA PAIÃ:</strong> Estrada da Paiã, Rua Casal dos Moinhos, Rua Particular à Quinta das Urmeiras, Rua Ribeira do Troca, Rua Serra das Umbelinas, Impasse à Avenida José Francisco Guerreiro, Rua Quinta da Moita e Rua Quinta das Lamas.</p><p><strong><span style=\"color: #0000ff;\">LOCAIS ABRANGIDOS EM FAMÕES:</span></strong></p><p><strong>FAMÕES:</strong> Rua Filipa Vacondeus, Avenida das Oliveira e Avenida Dr. António Manuel Silva Marques.</p><p><strong>QUINTA DA RAPOSEIRA:</strong> Avenida António dos Santos Rodrigues e Rua Veríssimo Sim Sim.</p><p><strong>URBANIZAÇÃO MOINHOS DO CRUZEIRO:</strong> Rua Embaixador Aristides de Sousa Mendes, Praceta dos Girassóis e Avenida Dr. Salgado Zenha.</p><p>Estamos a trabalhar, todos os dias, para melhorar as condições de abastecimento de água nos concelhos de Loures e Odivelas.</p><p>Apelamos à compreensão de todos e lamentamos os transtornos causados.</p>\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t</div>\n\t\t\t\t\t</div>\n\t\t</section>\n\t\t\t\t</div>\n\t\t",
+    "protected": false
+   }
+  },
+  "esperado": {
+   "assunto": "agua",
+   "corte": true,
+   "ruas": [
+    "Rua António de Freitas",
+    "Travessa Bulhão Pato",
+    "Rua Augusto Gil",
+    "Rua Dr. Sidónio Pais",
+    "Rua Dr. António Prior do Crato",
+    "Rua António Nobre",
+    "Rua Stig Husted-Andersen",
+    "Rua Gil Vicente",
+    "Rua Lobito",
+    "Rua S. José",
+    "Rua Cesário Verde",
+    "Rua João das Regras",
+    "Rua Duque da Terceira",
+    "Rua António Feijó",
+    "Praceta Alexandre O’Neill",
+    "Rua da Paiã",
+    "Rua Antero de Quental",
+    "Rua Actor José Camacho Costa",
+    "Rua Sebastião da Gama",
+    "Rua Pulido Valente",
+    "Avenida Miguel Torga",
+    "Rua Francisco Sanches",
+    "Rua Alfredo da Costa",
+    "Rua Gama Pinto",
+    "Praceta Álvaro António Pinheiro Rodrigues",
+    "Praça Cidade de Odivelas",
+    "Praceta Afonso Dinis de Portugal",
+    "Avenida Magalhães Coutinho",
+    "Rua Fernando Namora",
+    "Rua Mário Moreira",
+    "Travessa Gregório Rodrigues Fernandes",
+    "Rua João Maria Porto",
+    "Avenida Reinaldo dos Santos",
+    "Praceta Fernando de Almeida",
+    "Praceta Manuel Álvares",
+    "Praceta Ladislau Patrício",
+    "Praceta Aleixo Abreu",
+    "Praceta Tiago Augusto de Almeida",
+    "Rua Silva Carvalho",
+    "Rua Cristóvão da Costa",
+    "Rua Maria José Cardo",
+    "Praceta de Portugal",
+    "Rua Augusto da Cunha Lamas",
+    "Rua Diogo Guilherme Silva Alves Furtado",
+    "Avenida das Acácias",
+    "Praceta José Maria Bomtempo",
+    "Rua Eusébio Leão",
+    "Praceta Manuel Nazaré Cordeiro Ferreira",
+    "Praceta Francisco Cambournac",
+    "Rua Rodrigo Paganino",
+    "Travessa Augusto da Cunha Lamas",
+    "Alameda do Porto Pinheiro",
+    "Praceta Sacadura Cabral",
+    "Rua Gago Coutinho",
+    "Rua S. Pedro",
+    "Rua de Santo António",
+    "Estrada da Paiã",
+    "Rua Projetada à Estrada de Paiã",
+    "Rua Quinta da Cabaça",
+    "Avenida José Francisco Guerreiro",
+    "Rua Padre Américo Monteiro de Aguiar",
+    "Rua da Urmeira",
+    "Rua Casal dos Moinhos",
+    "Rua Particular à Quinta das Urmeiras",
+    "Rua Ribeira do Troca",
+    "Rua Serra das Umbelinas",
+    "Rua Quinta da Moita",
+    "Rua Quinta das Lamas",
+    "Rua Filipa Vacondeus",
+    "Avenida das Oliveira",
+    "Avenida Dr. António Manuel Silva Marques",
+    "Avenida António dos Santos Rodrigues",
+    "Rua Veríssimo Sim Sim",
+    "Rua Embaixador Aristides de Sousa Mendes",
+    "Praceta dos Girassóis",
+    "Avenida Dr. Salgado Zenha"
+   ],
+   "zonas": [
+    "Famões",
+    "Odivelas",
+    "Pontinha"
+   ],
+   "horarios": {},
+   "concluido": true,
+   "periodos": [
+    [
+     "2025-04-14T08:00:00+01:00",
+     "2025-04-15T00:00:00+01:00"
+    ]
+   ],
+   "locais": {
+    "Rua António de Freitas": [
+     "Odivelas"
+    ],
+    "Travessa Bulhão Pato": [
+     "Odivelas"
+    ],
+    "Rua Augusto Gil": [
+     "Odivelas"
+    ],
+    "Rua Dr. Sidónio Pais": [
+     "Odivelas"
+    ],
+    "Rua Dr. António Prior do Crato": [
+     "Odivelas"
+    ],
+    "Rua António Nobre": [
+     "Odivelas"
+    ],
+    "Rua Stig Husted-Andersen": [
+     "Odivelas"
+    ],
+    "Rua Gil Vicente": [
+     "Odivelas"
+    ],
+    "Rua Lobito": [
+     "Odivelas"
+    ],
+    "Rua S. José": [
+     "Odivelas"
+    ],
+    "Rua Cesário Verde": [
+     "Odivelas"
+    ],
+    "Rua João das Regras": [
+     "Odivelas"
+    ],
+    "Rua Duque da Terceira": [
+     "Odivelas"
+    ],
+    "Rua António Feijó": [
+     "Odivelas"
+    ],
+    "Praceta Alexandre O’Neill": [
+     "Odivelas"
+    ],
+    "Rua da Paiã": [
+     "Odivelas"
+    ],
+    "Rua Antero de Quental": [
+     "Odivelas"
+    ],
+    "Rua Actor José Camacho Costa": [
+     "Odivelas"
+    ],
+    "Rua Sebastião da Gama": [
+     "Odivelas"
+    ],
+    "Rua Pulido Valente": [
+     "Odivelas"
+    ],
+    "Avenida Miguel Torga": [
+     "Odivelas"
+    ],
+    "Rua Francisco Sanches": [
+     "Odivelas"
+    ],
+    "Rua Alfredo da Costa": [
+     "Odivelas"
+    ],
+    "Rua Gama Pinto": [
+     "Odivelas"
+    ],
+    "Praceta Álvaro António Pinheiro Rodrigues": [
+     "Odivelas"
+    ],
+    "Praça Cidade de Odivelas": [
+     "Odivelas"
+    ],
+    "Praceta Afonso Dinis de Portugal": [
+     "Odivelas"
+    ],
+    "Avenida Magalhães Coutinho": [
+     "Odivelas"
+    ],
+    "Rua Fernando Namora": [
+     "Odivelas"
+    ],
+    "Rua Mário Moreira": [
+     "Odivelas"
+    ],
+    "Travessa Gregório Rodrigues Fernandes": [
+     "Odivelas"
+    ],
+    "Rua João Maria Porto": [
+     "Odivelas"
+    ],
+    "Avenida Reinaldo dos Santos": [
+     "Odivelas"
+    ],
+    "Praceta Fernando de Almeida": [
+     "Odivelas"
+    ],
+    "Praceta Manuel Álvares": [
+     "Odivelas"
+    ],
+    "Praceta Ladislau Patrício": [
+     "Odivelas"
+    ],
+    "Praceta Aleixo Abreu": [
+     "Odivelas"
+    ],
+    "Praceta Tiago Augusto de Almeida": [
+     "Odivelas"
+    ],
+    "Rua Silva Carvalho": [
+     "Odivelas"
+    ],
+    "Rua Cristóvão da Costa": [
+     "Odivelas"
+    ],
+    "Rua Maria José Cardo": [
+     "Odivelas"
+    ],
+    "Praceta de Portugal": [
+     "Odivelas"
+    ],
+    "Rua Augusto da Cunha Lamas": [
+     "Odivelas"
+    ],
+    "Rua Diogo Guilherme Silva Alves Furtado": [
+     "Odivelas"
+    ],
+    "Avenida das Acácias": [
+     "Odivelas"
+    ],
+    "Praceta José Maria Bomtempo": [
+     "Odivelas"
+    ],
+    "Rua Eusébio Leão": [
+     "Odivelas"
+    ],
+    "Praceta Manuel Nazaré Cordeiro Ferreira": [
+     "Odivelas"
+    ],
+    "Praceta Francisco Cambournac": [
+     "Odivelas"
+    ],
+    "Rua Rodrigo Paganino": [
+     "Odivelas"
+    ],
+    "Travessa Augusto da Cunha Lamas": [
+     "Odivelas"
+    ],
+    "Alameda do Porto Pinheiro": [
+     "Odivelas"
+    ],
+    "Praceta Sacadura Cabral": [
+     "Odivelas"
+    ],
+    "Rua Gago Coutinho": [
+     "Odivelas"
+    ],
+    "Rua S. Pedro": [
+     "Odivelas"
+    ],
+    "Rua de Santo António": [
+     "Pontinha"
+    ],
+    "Estrada da Paiã": [
+     "Pontinha"
+    ],
+    "Rua Projetada à Estrada de Paiã": [
+     "Pontinha"
+    ],
+    "Rua Quinta da Cabaça": [
+     "Pontinha"
+    ],
+    "Avenida José Francisco Guerreiro": [
+     "Pontinha"
+    ],
+    "Rua Padre Américo Monteiro de Aguiar": [
+     "Pontinha"
+    ],
+    "Rua da Urmeira": [
+     "Pontinha"
+    ],
+    "Rua Casal dos Moinhos": [
+     "Pontinha"
+    ],
+    "Rua Particular à Quinta das Urmeiras": [
+     "Pontinha"
+    ],
+    "Rua Ribeira do Troca": [
+     "Pontinha"
+    ],
+    "Rua Serra das Umbelinas": [
+     "Pontinha"
+    ],
+    "Rua Quinta da Moita": [
+     "Pontinha"
+    ],
+    "Rua Quinta das Lamas": [
+     "Pontinha"
+    ],
+    "Rua Filipa Vacondeus": [
+     "Famões"
+    ],
+    "Avenida das Oliveira": [
+     "Famões"
+    ],
+    "Avenida Dr. António Manuel Silva Marques": [
+     "Famões"
+    ],
+    "Avenida António dos Santos Rodrigues": [
+     "Famões"
+    ],
+    "Rua Veríssimo Sim Sim": [
+     "Famões"
+    ],
+    "Rua Embaixador Aristides de Sousa Mendes": [
+     "Famões"
+    ],
+    "Praceta dos Girassóis": [
+     "Famões"
+    ],
+    "Avenida Dr. Salgado Zenha": [
+     "Famões"
+    ]
+   },
+   "horas_diferentes": true
   }
  }
 ]

@@ -181,7 +181,8 @@ NUMEROS_DE_PORTA = (r"\s+(?:(?:d[aeo]s?|com|e|entre|os?)\s+)*"
 
 
 def juntar_linhas(texto):
-    """Une os nomes partidos entre duas linhas, como "Rua de" + "São Mateus"."""
+    """Une os nomes partidos entre duas linhas, como "Rua de" + "São Mateus" ou "Praceta" + "Etelvino Fernandes"."""
+    texto = re.sub(rf"(\b{TIPO_VIA})[ \t]*\n[ \t]*(?=\w)", r"\1 ", texto, flags=re.I)
     return re.sub(rf"(\b{TIPO_VIA}(?:\s+[^\s,;:]+)*?\s+d[aeo]s?)[ \t]*\n[ \t]*(?=[A-ZÀ-Ý])", r"\1 ", texto, flags=re.I)
 
 
@@ -212,6 +213,66 @@ def zonas_do_aviso(titulo, texto):
     return zonas_em(titulo + "\n" + texto)
 
 
+def esta_concluido(texto):
+    """Diz se o aviso informa que a água já voltou. Uma previsão ("será normalizado", "espera-se que") não conta,
+    nem um "normalizado, no entanto…": na dúvida, o corte continua a aparecer até à hora anunciada."""
+    frases = re.split(r"[.\n]+\s*", limpar(texto))
+    for frase, seguinte in zip(frases, frases[1:] + [""]):
+        if (re.search(r"\btrabalhos estao concluidos|\babastecimento(?: de agua)?\b.{0,40}\b(?:normalizado|restabelecido|reposto)\b", frase)
+                and not re.search(r"\b(?:prev\w+|sera|seja|esteja|esper\w+|apos|quando|ate|podera|nao|parcialmente|ainda|mas)\b", frase)
+                and not re.match(r"(?:no entanto|contudo|porem|todavia)\b", seguinte)):
+            return True
+    return False
+
+
+def periodos_do_aviso(titulo, texto, publicado):
+    """Os períodos do aviso, e se o título e o texto dão horas diferentes para o mesmo corte.
+
+    Nesse caso fica um só período, do início mais cedo ao fim mais tarde, e a página pede para confirmar. Se o
+    título resumir vários períodos do texto, valem os do texto.
+    """
+    data = datetime.fromisoformat
+    lidos, diferentes = periodos(texto, publicado), False
+    for p in periodos(titulo, publicado):
+        if p in lidos:
+            continue
+        mesmos = [q for q in lidos if data(p["inicio"]) < data(q["fim"]) and data(q["inicio"]) < data(p["fim"])]
+        if len(mesmos) > 1:
+            continue
+        diferentes = diferentes or bool(lidos)
+        for q in mesmos:
+            lidos.remove(q)
+            p = {"inicio": min(p["inicio"], q["inicio"], key=data), "fim": max(p["fim"], q["fim"], key=data)}
+        lidos.append(p)
+    return sorted(lidos, key=lambda p: (p["inicio"], p["fim"])), diferentes
+
+
+def locais_das_ruas(texto, zonas):
+    """Num aviso com várias localidades, diz em quais fica cada rua: {rua: [localidades]}.
+
+    Um cabeçalho sozinho na linha ("FREGUESIA DE BUCELAS:") vale até ao seguinte, incluindo os bairros. Um com
+    ruas à frente ("SACAVÉM: Rua A") só vale para essas ruas. As ruas sem localidade certa ficam de fora.
+    """
+    if len(zonas) < 2:
+        return {}
+    locais, incertas, geral, atual = {}, set(), [], []
+    for linha in juntar_linhas(texto).split("\n"):
+        ruas = ruas_em(linha)
+        antes = re.split(rf"\b{TIPO_VIA}\s", linha, maxsplit=1, flags=re.I)[0].strip() if ruas else linha.strip()
+        cabecalho = antes.endswith((":", "–", "-")) if ruas else bool(antes) and len(antes) < 90 and not antes.endswith((".", ",", ";"))
+        if cabecalho:
+            suas = [z for z in zonas_em(antes) if z in zonas]
+            if not ruas and suas and not re.match(r"(?:locais|local|freguesias?) ?:|motivo|data|na sequencia", limpar(antes)):
+                geral = suas
+            atual = suas or geral
+        for rua in ruas:
+            if atual:
+                locais[rua] = sorted(set(locais.get(rua, []) + atual))
+            else:
+                incertas.add(rua)
+    return {rua: onde for rua, onde in locais.items() if rua not in incertas and len(onde) < len(zonas)}
+
+
 def horarios_das_ruas(texto, publicado, lidos):
     """Quando um aviso tem vários períodos, diz quais são os de cada rua: {rua: [posições em `lidos`]}.
 
@@ -221,9 +282,12 @@ def horarios_das_ruas(texto, publicado, lidos):
     """
     if len(lidos) < 2:
         return {}
+    def dentro(p):  # quando o período foi alargado, por o título dizer outras horas
+        data = datetime.fromisoformat
+        return [i for i, q in enumerate(lidos) if data(q["inicio"]) <= data(p["inicio"]) and data(p["fim"]) <= data(q["fim"])]
     horarios, atuais, com_ruas = {}, [], True
     for linha in juntar_linhas(texto).split("\n"):
-        novos = [lidos.index(p) for p in periodos(linha, publicado) if p in lidos]
+        novos = [i for p in periodos(linha, publicado) for i in ([lidos.index(p)] if p in lidos else dentro(p))]
         if novos:
             if not com_ruas:
                 return {}
@@ -277,6 +341,10 @@ def ler_gerais(avisos, agora, qual):
     return escolhidos
 
 
+def so_destas(ruas, valores):
+    return {rua: valores[rua] for rua in ruas if rua in valores}
+
+
 def ler_aviso_agua(aviso):
     """Lê um aviso de água, já acabado ou não. Devolve None se o aviso for de outro assunto."""
     titulo = texto_de(aviso["title"]["rendered"])
@@ -285,13 +353,14 @@ def ler_aviso_agua(aviso):
     texto = texto_de(aviso["content"]["rendered"])
     texto = re.split(r"\nEstamos a trabalhar, todos os dias", texto)[0]
     publicado = datetime.fromisoformat(aviso["date"]).replace(tzinfo=LISBOA)
-    lidos, ruas = periodos(titulo + "\n" + texto, publicado), ruas_em(texto)
+    (lidos, diferentes), ruas, zonas = periodos_do_aviso(titulo, texto, publicado), ruas_em(texto), zonas_do_aviso(titulo, texto)
     return {
         "id": aviso["id"], "corte": "interrupcao no abastecimento" in limpar(titulo), "titulo": titulo,
         "link": aviso["link"], "publicado": publicado.isoformat(), "modificado": aviso.get("modified"),
-        "zonas": zonas_do_aviso(titulo, texto), "periodos": lidos,
-        "ruas": ruas, "horarios": horarios_das_ruas(texto, publicado, lidos), "texto": texto,
-        "concluido": bool(re.search(r"totalmente restabelecido|trabalhos estao concluidos", limpar(texto))),
+        "zonas": zonas, "periodos": lidos, "horas_diferentes": diferentes,
+        "ruas": ruas, "horarios": so_destas(ruas, horarios_das_ruas(texto, publicado, lidos)),
+        "locais": so_destas(ruas, locais_das_ruas(texto, zonas)), "texto": texto,
+        "concluido": esta_concluido(texto),
     }
 
 
@@ -413,6 +482,14 @@ def com_campos(**campos):
     return lambda v: isinstance(v, dict) and all(nome in v and teste(v[nome]) for nome, teste in campos.items())
 
 
+def aviso_coerente(a):
+    """As ruas de "horarios" e "locais" existem, e os horários apontam para períodos do aviso."""
+    horarios, locais = a.get("horarios", {}), a.get("locais", {})
+    return (isinstance(horarios, dict) and isinstance(locais, dict) and {*horarios, *locais} <= set(a["ruas"])
+            and all(v and lista_de(lambda i: e_numero(i) and 0 <= i < len(a["periodos"]))(v) for v in horarios.values())
+            and all(v and lista_de(e_texto)(v) for v in locais.values()))
+
+
 def e_logico(v):
     return isinstance(v, bool)
 
@@ -432,11 +509,11 @@ dados_validos = com_campos(
     ativos=com_campos(verificado=ou_nada(e_data), erro=ou_nada(e_texto), por_ler=lista_de(e_texto),
                       cortes=lista_de(com_campos(**CORTE, texto=e_texto, fim_previsto=ou_nada(e_data)))),
     programados=com_campos(verificado=ou_nada(e_data), erro=ou_nada(e_texto),
-                           avisos=lista_de(com_campos(**PROGRAMADO, texto=e_texto))),
+                           avisos=lista_de(lambda v: com_campos(**PROGRAMADO, texto=e_texto)(v) and aviso_coerente(v))),
     lixo=lista_de(com_campos(**GERAL)), outros=lista_de(com_campos(**GERAL)))
 historico_valido = lista_de(com_campos(**CORTE, desapareceu=ou_nada(e_data),
                                        previsoes=lambda v: bool(v) and lista_de(ou_nada(e_data))(v)))
-programados_validos = lista_de(lambda v: com_campos(**PROGRAMADO)(v) and bool(v["periodos"]))
+programados_validos = lista_de(lambda v: com_campos(**PROGRAMADO)(v) and bool(v["periodos"]) and aviso_coerente(v))
 
 
 def problemas(site=SITE):
@@ -526,10 +603,12 @@ def nome_ficheiro(zona):
 
 TEXTOS = {
     "pt": {"tudo": "Cortes de água: Loures e Odivelas", "concelho": "Cortes de água: concelho de {}", "zona": "Cortes de água: {}",
-           "corte": "Corte de água: ", "falta": "Possível falta de água: ", "sem_zona": "ver aviso", "original": ""},
+           "corte": "Corte de água: ", "falta": "Possível falta de água: ", "sem_zona": "ver aviso", "original": "",
+           "horas": "O título e o texto do aviso dão horas diferentes. Confirme no site dos SIMAR.\n\n"},
     "en": {"tudo": "Water outages: Loures and Odivelas", "concelho": "Water outages: municipality of {}", "zona": "Water outages: {}",
            "corte": "Planned water outage: ", "falta": "Possible water disruption: ", "sem_zona": "see notice",
-           "original": "Original notice, in Portuguese:\n\n"},
+           "original": "Original notice, in Portuguese:\n\n",
+           "horas": "The notice's title and text give different times. Check the SIMAR website.\n\n"},
 }
 
 
@@ -560,7 +639,7 @@ def calendario(nome, avisos, lingua="pt"):
             linhas += ["BEGIN:VEVENT", f"UID:simar-{a['id']}-{n}{sufixo}@simar-avisos", "DTSTAMP:" + utc(a["publicado"]),
                        "DTSTART:" + utc(p["inicio"]), "DTEND:" + utc(p["fim"]),
                        "SUMMARY:" + escapar(textos["corte" if a["corte"] else "falta"] + (", ".join(a["zonas"]) or textos["sem_zona"])),
-                       "DESCRIPTION:" + escapar(textos["original"] + a["texto"] + "\n\n" + a["link"]), "URL:" + a["link"], "END:VEVENT"]
+                       "DESCRIPTION:" + escapar((textos["horas"] if a.get("horas_diferentes") else "") + textos["original"] + a["texto"] + "\n\n" + a["link"]), "URL:" + a["link"], "END:VEVENT"]
     return "\r\n".join(map(dobrar, linhas + ["END:VCALENDAR"])) + "\r\n"
 
 

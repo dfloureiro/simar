@@ -378,6 +378,7 @@ class Recolha(unittest.TestCase):
                 ("Rua da República nºs pares de 28 a 98 e nºs ímpares de 55 a 93", ["Rua da República"]),
                 ("Al. do Porto Pinheiro, Bc. do Leal, Tv. da Prezinha", ["Alameda do Porto Pinheiro", "Beco do Leal", "Travessa da Prezinha"]),
                 ("Rua de\nSão Mateus , Rua Nova", ["Rua de São Mateus", "Rua Nova"]),
+                ("Praceta\nEtelvino Fernandes", ["Praceta Etelvino Fernandes"]),
                 ("Beco do Cuco Rua Catarina Eufémia", ["Beco do Cuco", "Rua Catarina Eufémia"]),
                 ("Rua Olivença e Bairro do Contador", ["Rua Olivença"]),
                 ("Rua Particular à Rua das Giestas", ["Rua Particular à Rua das Giestas"]),
@@ -386,6 +387,52 @@ class Recolha(unittest.TestCase):
                 ("Rua Portas do Sol, Estrada Nacional 115, Rua 25 de Abril LT3", ["Rua Portas do Sol", "Estrada Nacional 115", "Rua 25 de Abril"]),
                 ("Rua de São Tomé e Príncipe", ["Rua de São Tomé e Príncipe"])):
             self.assertEqual(r.ruas_em(texto), ruas, texto)
+
+    def test_conclusao(self):
+        for texto, concluido in (
+                ("Informamos que a intervenção na rede de abastecimento de água está concluída e o abastecimento de água normalizado.", True),
+                ("Os trabalhos estão concluídos e o abastecimento de água totalmente restabelecido.", True),
+                ("O abastecimento de água encontra-se, neste momento, normalizado.\nAgradecemos a compreensão.", True),
+                ("O abastecimento de água encontra-se, neste momento, normalizado.\nNo entanto, nas zonas altas pode haver falhas.", False),
+                ("Prevê-se que o abastecimento de água esteja normalizado pelas 17h.", False),
+                ("O abastecimento de água será restabelecido às 18h.", False),
+                ("O abastecimento de água ainda não está normalizado.", False),
+                ("Quando os trabalhos estão concluídos, a água pode vir turva.", False),
+                ("A intervenção será concluída no dia 14 de abril.", False)):
+            self.assertEqual(r.esta_concluido(texto), concluido, texto)
+
+    def test_titulo_e_texto_com_horas_diferentes(self):
+        publicado = datetime(2026, 4, 10, tzinfo=r.LISBOA)
+
+        def ler(titulo, texto):
+            lidos, diferentes = r.periodos_do_aviso(titulo, texto, publicado)
+            return [(p["inicio"][8:13], p["fim"][8:13]) for p in lidos], diferentes
+        self.assertEqual(ler("Entre as 9h e as 24h de dia 14 de abril", "ENTRE AS 8H E AS 24H, NO DIA 14 DE ABRIL"), ([("14T08", "15T00")], True))
+        self.assertEqual(ler("Entre as 8h e as 24h de dia 14 de abril", "ENTRE AS 8H E AS 24H, NO DIA 14 DE ABRIL"), ([("14T08", "15T00")], False))
+        self.assertEqual(ler("Entre as 9h e as 17h de dia 14 de abril", "Vai faltar a água."), ([("14T09", "14T17")], False))
+        # O título resume os dois períodos do texto: valem os do texto.
+        self.assertEqual(ler("Entre as 8h e as 18h de dia 14 de abril", "14 DE ABRIL, ENTRE AS 8H E AS 13H: Rua A\n14 DE ABRIL, ENTRE AS 13H E AS 18H: Rua B"),
+                         ([("14T08", "14T13"), ("14T13", "14T18")], False))
+
+    def test_locais_das_ruas(self):
+        zonas = ["Odivelas", "Olival Basto", "Póvoa de Santo Adrião"]
+        texto = ("Obras na Rua Z.\nFREGUESIAS: ODIVELAS; PÓVOA DE SANTO ADRIÃO E OLIVAL BASTO\nZONAS ABRANGIDAS NA FREGUESIA DE ODIVELAS:\n"
+                 "Odivelas: Rua A, Rua B.\nUrbanização da Codivel: Rua C.\nZONAS ABRANGIDAS NA FREGUESIA DE PÓVOA DE SANTO ADRIÃO E OLIVAL BASTO:\n"
+                 "Olival Basto: Rua D, Rua B.\nPóvoa de Santo Adrião: Rua Júlio Borba, Rua Z.\nBAIRRO NOVO: Rua E")
+        self.assertEqual(r.locais_das_ruas(texto, zonas), {
+            "Rua A": ["Odivelas"], "Rua B": ["Odivelas", "Olival Basto"], "Rua C": ["Odivelas"], "Rua D": ["Olival Basto"],
+            "Rua Júlio Borba": ["Póvoa de Santo Adrião"], "Rua E": ["Olival Basto", "Póvoa de Santo Adrião"]})
+        # Sem cabeçalho próprio na linha, um bairro a seguir não é necessariamente da localidade anterior.
+        self.assertEqual(r.locais_das_ruas("SACAVÉM: Rua A\nBAIRRO NOVO: Rua B", ["Sacavém", "Unhos"]), {"Rua A": ["Sacavém"]})
+        self.assertEqual(r.locais_das_ruas(texto, ["Odivelas"]), {})
+
+    def test_validar_horarios_e_locais(self):
+        base = {"ruas": ["Rua A"], "periodos": [{}, {}]}
+        for extra, bom in (({}, True), ({"horarios": {"Rua A": [0, 1]}, "locais": {"Rua A": ["Unhos"]}}, True),
+                           ({"horarios": {"Rua A": [2]}}, False), ({"horarios": {"Rua A": [-1]}}, False), ({"horarios": {"Rua A": ["0"]}}, False),
+                           ({"horarios": {"Rua A": []}}, False), ({"horarios": {"Rua B": [0]}}, False), ({"horarios": []}, False),
+                           ({"locais": {"Rua A": "Unhos"}}, False)):
+            self.assertEqual(r.aviso_coerente(dict(base, **extra)), bom, extra)
 
     def test_horarios_das_ruas(self):
         publicado = datetime(2026, 4, 20, tzinfo=r.LISBOA)

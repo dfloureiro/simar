@@ -1637,7 +1637,7 @@
     "fim": "2025-03-26T22:00:00+00:00"
    }
   ],
-  "concluido": false
+  "concluido": true
  },
  {
   "id": 28912,
@@ -1729,247 +1729,14 @@
    "Praceta dos Girassóis",
    "Avenida Dr. Salgado Zenha"
   ],
-  "horarios": {
-   "Rua António de Freitas": [
-    0
-   ],
-   "Travessa Bulhão Pato": [
-    0
-   ],
-   "Rua Augusto Gil": [
-    0
-   ],
-   "Rua Dr. Sidónio Pais": [
-    0
-   ],
-   "Rua Dr. António Prior do Crato": [
-    0
-   ],
-   "Rua António Nobre": [
-    0
-   ],
-   "Rua Stig Husted-Andersen": [
-    0
-   ],
-   "Rua Gil Vicente": [
-    0
-   ],
-   "Rua Lobito": [
-    0
-   ],
-   "Rua S. José": [
-    0
-   ],
-   "Rua Cesário Verde": [
-    0
-   ],
-   "Rua João das Regras": [
-    0
-   ],
-   "Rua Duque da Terceira": [
-    0
-   ],
-   "Rua António Feijó": [
-    0
-   ],
-   "Praceta Alexandre O’Neill": [
-    0
-   ],
-   "Rua da Paiã": [
-    0
-   ],
-   "Rua Antero de Quental": [
-    0
-   ],
-   "Rua Actor José Camacho Costa": [
-    0
-   ],
-   "Rua Sebastião da Gama": [
-    0
-   ],
-   "Rua Pulido Valente": [
-    0
-   ],
-   "Avenida Miguel Torga": [
-    0
-   ],
-   "Rua Francisco Sanches": [
-    0
-   ],
-   "Rua Alfredo da Costa": [
-    0
-   ],
-   "Rua Gama Pinto": [
-    0
-   ],
-   "Praceta Álvaro António Pinheiro Rodrigues": [
-    0
-   ],
-   "Praça Cidade de Odivelas": [
-    0
-   ],
-   "Praceta Afonso Dinis de Portugal": [
-    0
-   ],
-   "Avenida Magalhães Coutinho": [
-    0
-   ],
-   "Rua Fernando Namora": [
-    0
-   ],
-   "Rua Mário Moreira": [
-    0
-   ],
-   "Travessa Gregório Rodrigues Fernandes": [
-    0
-   ],
-   "Rua João Maria Porto": [
-    0
-   ],
-   "Avenida Reinaldo dos Santos": [
-    0
-   ],
-   "Praceta Fernando de Almeida": [
-    0
-   ],
-   "Praceta Manuel Álvares": [
-    0
-   ],
-   "Praceta Ladislau Patrício": [
-    0
-   ],
-   "Praceta Aleixo Abreu": [
-    0
-   ],
-   "Praceta Tiago Augusto de Almeida": [
-    0
-   ],
-   "Rua Silva Carvalho": [
-    0
-   ],
-   "Rua Cristóvão da Costa": [
-    0
-   ],
-   "Rua Maria José Cardo": [
-    0
-   ],
-   "Praceta de Portugal": [
-    0
-   ],
-   "Rua Augusto da Cunha Lamas": [
-    0
-   ],
-   "Rua Diogo Guilherme Silva Alves Furtado": [
-    0
-   ],
-   "Avenida das Acácias": [
-    0
-   ],
-   "Praceta José Maria Bomtempo": [
-    0
-   ],
-   "Rua Eusébio Leão": [
-    0
-   ],
-   "Praceta Manuel Nazaré Cordeiro Ferreira": [
-    0
-   ],
-   "Praceta Francisco Cambournac": [
-    0
-   ],
-   "Rua Rodrigo Paganino": [
-    0
-   ],
-   "Travessa Augusto da Cunha Lamas": [
-    0
-   ],
-   "Alameda do Porto Pinheiro": [
-    0
-   ],
-   "Praceta Sacadura Cabral": [
-    0
-   ],
-   "Rua Gago Coutinho": [
-    0
-   ],
-   "Rua S. Pedro": [
-    0
-   ],
-   "Rua de Santo António": [
-    0
-   ],
-   "Estrada da Paiã": [
-    0
-   ],
-   "Rua Projetada à Estrada de Paiã": [
-    0
-   ],
-   "Rua Quinta da Cabaça": [
-    0
-   ],
-   "Avenida José Francisco Guerreiro": [
-    0
-   ],
-   "Rua Padre Américo Monteiro de Aguiar": [
-    0
-   ],
-   "Rua da Urmeira": [
-    0
-   ],
-   "Rua Casal dos Moinhos": [
-    0
-   ],
-   "Rua Particular à Quinta das Urmeiras": [
-    0
-   ],
-   "Rua Ribeira do Troca": [
-    0
-   ],
-   "Rua Serra das Umbelinas": [
-    0
-   ],
-   "Rua Quinta da Moita": [
-    0
-   ],
-   "Rua Quinta das Lamas": [
-    0
-   ],
-   "Rua Filipa Vacondeus": [
-    0
-   ],
-   "Avenida das Oliveira": [
-    0
-   ],
-   "Avenida Dr. António Manuel Silva Marques": [
-    0
-   ],
-   "Avenida António dos Santos Rodrigues": [
-    0
-   ],
-   "Rua Veríssimo Sim Sim": [
-    0
-   ],
-   "Rua Embaixador Aristides de Sousa Mendes": [
-    0
-   ],
-   "Praceta dos Girassóis": [
-    0
-   ],
-   "Avenida Dr. Salgado Zenha": [
-    0
-   ]
-  },
+  "horarios": {},
   "periodos": [
    {
     "inicio": "2025-04-14T08:00:00+01:00",
     "fim": "2025-04-15T00:00:00+01:00"
-   },
-   {
-    "inicio": "2025-04-14T09:00:00+01:00",
-    "fim": "2025-04-15T00:00:00+01:00"
    }
   ],
-  "concluido": false
+  "concluido": true
  },
  {
   "id": 30287,
@@ -2899,6 +2666,9 @@
    "Rua Almirante Gago Coutinho"
   ],
   "horarios": {
+   "Rua do Poder Local": [
+    2
+   ],
    "Largo da Amoreira": [
     0
    ],
@@ -2906,9 +2676,6 @@
     1
    ],
    "Rua 25 de Abril": [
-    2
-   ],
-   "Rua do Poder Local": [
     2
    ],
    "Rua Almirante Gago Coutinho": [
@@ -3228,7 +2995,7 @@
    "Rua do Alecrim",
    "Rua Adriano Correia de Oliveira",
    "Rua Bernardo Santareno",
-   "Rua\ndas Palmeiras",
+   "Rua das Palmeiras",
    "Rua Alves Redol",
    "Travessa Joaquim Namorado",
    "Rua Sousa Brandão",
@@ -4569,7 +4336,7 @@
    "Beco do Belo",
    "Rua dos Bombeiros Voluntários",
    "Travessa do Castelo",
-   "Praceta\nEtelvino Fernandes",
+   "Praceta Etelvino Fernandes",
    "Travessa do Trancão",
    "Travessa do Alto Piçarreiro",
    "Rua Bento",
