@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_PT">
 <meta property="og:url" content="https://dfloureiro.github.io/simar/">
-<meta property="og:title" content="SIMAR · cortes de água em Loures e Odivelas">
+<meta property="og:title" content="Cortes de água hoje em Loures e Odivelas (avisos dos SIMAR)">
 <meta property="og:description" content="Veja se há cortes de água na sua zona, os programados e as falhas na recolha de lixo. Página não oficial.">
 <meta property="og:image" content="https://dfloureiro.github.io/simar/partilha.png">
 <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icone-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<title>SIMAR · cortes de água em Loures e Odivelas</title>
+<title>Cortes de água hoje em Loures e Odivelas (avisos dos SIMAR)</title>
 <style>
   :root {
     --fundo: #eef3fb; --carta: #fff; --tinta: #0f1e47; --suave: #51608a; --linha: #d3ddf0;
@@ -43,14 +43,14 @@
   .pagina { max-width: 1040px; margin: 0 auto; padding: 16px 16px 40px; display: grid; gap: 16px; }
 
   header img { width: 46px; height: 46px; flex: none; }
-  h1 { font-size: 27px; line-height: 1; font-weight: 700; letter-spacing: 0; }
-  header p { font-size: 14px; line-height: 1.35; color: var(--suave); margin-top: 3px; }
+  .nome { font-size: 27px; line-height: 1; font-weight: 700; letter-spacing: 0; }
+  h1 { font-size: 14px; font-weight: 400; letter-spacing: 0; line-height: 1.35; color: var(--suave); margin-top: 3px; }
 
   /* O texto fica por baixo do nome e do seletor, para nenhum dos dois ficar espremido. */
   header { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; column-gap: 12px; align-items: center; }
   header img { grid-row: 1 / 3; }
   header > div:not(.lingua) { display: contents; }
-  header p { grid-column: 2 / 4; }
+  h1 { grid-column: 2 / 4; }
   .lingua { grid-column: 3; grid-row: 1; display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--linha); border-radius: 9px; overflow: hidden; background: var(--carta); }
   .lingua button { -webkit-appearance: none; appearance: none; margin: 0; min-width: 40px; height: 30px; padding: 0 9px; font: inherit; font-size: 13px; line-height: 1; font-weight: 600; text-align: center;
                    color: var(--suave); background: none; border: 0; border-radius: 0; cursor: pointer; }
@@ -174,8 +174,8 @@
   <header>
     <img src="icone.svg" alt="">
     <div>
-      <h1>SIMAR</h1>
-      <p>Cortes de água em Loures e Odivelas</p>
+      <p class="nome">SIMAR</p>
+      <h1>Cortes de água em Loures e Odivelas</h1>
     </div>
     <div class="lingua" id="lingua" role="group" aria-label="Língua / Language">
       <button type="button" data-lingua="pt" lang="pt" aria-label="Português" title="Português">PT</button>
@@ -281,7 +281,7 @@
   </aside>
 
   <footer>
-    <p>Esta página não é oficial e não pertence aos SIMAR. Lê os avisos deles automaticamente, por isso pode falhar ou atrasar-se, e um corte pode começar antes de ser anunciado. Os conselhos são gerais, não são dos SIMAR. Confirme sempre no <a href="https://www.simar-louresodivelas.pt/index.php/roturas-com-texto">site dos SIMAR</a>.</p>
+    <p>Aqui vê os cortes de água de hoje, os programados, as avarias e as falhas na recolha de lixo em Loures e Odivelas. Esta página não é oficial e não pertence aos SIMAR. Lê os avisos deles automaticamente, por isso pode falhar ou atrasar-se, e um corte pode começar antes de ser anunciado. Os conselhos são gerais, não são dos SIMAR. Confirme sempre no <a href="https://www.simar-louresodivelas.pt/index.php/roturas-com-texto">site dos SIMAR</a>.</p>
     <p>Encontrou um erro ou tem uma ideia? <a href="https://github.com/dfloureiro/simar/issues">Escreva no GitHub</a>. Para falta de água, contacte os SIMAR.</p>
     <p>Limites das freguesias: © colaboradores do <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.</p>
     <p><a href="https://liberapay.com/dfloureiro/donate" target="_blank" rel="noopener noreferrer">♥ Apoiar no Liberapay</a></p>
@@ -360,14 +360,14 @@
     "Mensagem por WhatsApp": "WhatsApp message",
     "Recolha de monos": "Bulky waste collection",
     "Chamada gratuita": "Free call",
-    "Esta página não é oficial e não pertence aos SIMAR. Lê os avisos deles automaticamente, por isso pode falhar ou atrasar-se, e um corte pode começar antes de ser anunciado. Os conselhos são gerais, não são dos SIMAR. Confirme sempre no": "This page is not official and does not belong to SIMAR, the local water and waste service. It reads their notices automatically, so it can fail or run late, and an outage can start before it is announced. The advice is general and does not come from SIMAR. Always check the",
+    "Aqui vê os cortes de água de hoje, os programados, as avarias e as falhas na recolha de lixo em Loures e Odivelas. Esta página não é oficial e não pertence aos SIMAR. Lê os avisos deles automaticamente, por isso pode falhar ou atrasar-se, e um corte pode começar antes de ser anunciado. Os conselhos são gerais, não são dos SIMAR. Confirme sempre no": "Here you can see today's water outages, planned ones, faults and waste collection disruptions in Loures and Odivelas. This page is not official and does not belong to SIMAR, the local water and waste service. It reads their notices automatically, so it can fail or run late, and an outage can start before it is announced. The advice is general and does not come from SIMAR. Always check the",
     "site dos SIMAR": "SIMAR website",
     "Encontrou um erro ou tem uma ideia?": "Found a mistake or have an idea?",
     "Escreva no GitHub": "Write on GitHub",
     ". Para falta de água, contacte os SIMAR.": ". If you have no water, contact SIMAR.",
     "Limites das freguesias: © colaboradores do": "Parish boundaries: ©",
     "♥ Apoiar no Liberapay": "♥ Support on Liberapay",
-    "SIMAR · cortes de água em Loures e Odivelas": "SIMAR · water outages in Loures and Odivelas",
+    "Cortes de água hoje em Loures e Odivelas (avisos dos SIMAR)": "Water outages today in Loures and Odivelas (SIMAR notices)",
     "hoje": "today",
     "ontem": "yesterday",
     "amanhã": "tomorrow",
@@ -496,7 +496,7 @@
   })();
   function traduzirFixos() {
     document.documentElement.lang = LINGUA;
-    document.title = t("SIMAR · cortes de água em Loures e Odivelas");
+    document.title = t("Cortes de água hoje em Loures e Odivelas (avisos dos SIMAR)");
     fixos.forEach(function (f) {
       if (f.atributo) f.no.setAttribute(f.atributo, t(f.texto));
       else f.no.nodeValue = f.antes.replace(f.texto, function () { return t(f.texto); });
