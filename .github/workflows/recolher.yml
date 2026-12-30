@@ -29,6 +29,9 @@ jobs:
         with:
           python-version: "3.13"
       - run: python -m unittest discover testes
+      # Só quando o código muda: um problema do browser não deve atrasar os avisos.
+      - if: github.event_name == 'push'
+        run: python -m unittest discover testes_browser
       - uses: actions/configure-pages@v5
         id: pages
       - name: Recuperar os últimos dados publicados

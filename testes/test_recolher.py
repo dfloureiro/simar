@@ -288,6 +288,23 @@ class Recolha(unittest.TestCase):
         self.recolher_avisos(aviso(self.TITULO + "UNHOS", "Entre as 9h e as 12h de dia 4 de janeiro"))
         self.assertEqual(self.historico(), [])
 
+    def test_mudancas_de_previsao(self):
+        for hora, minuto in ((13, 0), (13, 15), (15, 30), (16, 45)):
+            d = self.correr(pagina(corte("A", f"29-12-2026 às {hora}h")), minuto)
+        registo = self.historico()[0]
+        self.assertEqual([p[11:16] for p in registo["previsoes"]], ["13:00", "15:00", "16:00"])
+        self.assertEqual([p[11:16] for p in registo["previsoes_em"]], ["12:00", "12:30", "12:45"])
+        self.assertEqual(d["ativos"]["cortes"][0]["previsoes"], registo["previsoes"])
+
+    def test_mudanca_num_registo_antigo(self):
+        self.correr(pagina(corte("A", "29-12-2026 às 13h")), 0)
+        antigo = self.historico()
+        antigo[0]["previsoes"].append("2026-12-29T14:00:00+00:00")
+        del antigo[0]["previsoes_em"]
+        (self.site / "historico.json").write_text(json.dumps(antigo))
+        self.correr(pagina(corte("A", "29-12-2026 às 15h")), 30)
+        self.assertEqual([p and p[11:16] for p in self.historico()[0]["previsoes_em"]], ["12:00", None, "12:30"])
+
     def test_leitura_incompleta_nao_fecha_avarias(self):
         self.correr(pagina(corte("A", "29-12-2026 às 13h") + corte("B", "29-12-2026 às 13h")), 0)
         # O aviso da zona B muda de formato: não se sabe se acabou.

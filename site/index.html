@@ -401,6 +401,8 @@
     "Programado": "Planned",
     "Aviso": "Notice",
     "Anunciado: {0}": "Announced: {0}",
+    "Previsão alterada: {0}": "Expected end changed: {0}",
+    "sem hora": "no time",
     "Fim previsto: {0}": "Expected end: {0}",
     "{0} de {1}": "{0} {1}",
     "{0} e {1}": "{0} and {1}",
@@ -578,6 +580,16 @@
     s.replaceChildren.apply(s, Array.prototype.slice.call(novo.childNodes));
     s.querySelectorAll("details").forEach(function (d) { if (abertos.indexOf(d.dataset.aviso) >= 0) d.open = true; });
   }
+  // "Previsão alterada: 13:00 → 15:00 → 16:00". Devolve null se nunca mudou.
+  function mudancas(r) {
+    if (!r.previsoes || r.previsoes.length < 2) return null;
+    var primeiro = diaDe(new Date(r.visto_primeiro));
+    return t("Previsão alterada: {0}", r.previsoes.map(function (p) {
+      if (!p) return t("sem hora");
+      var d = new Date(p);
+      return (diaDe(d) === primeiro ? "" : d.toLocaleDateString(local(), { timeZone: FUSO, day: "numeric", month: "numeric" }) + " ") + hora(d);
+    }).join(" → "));
+  }
   function seccao(id, titulo, itens, vazio) {
     var novo = el("div");
     if (titulo && (itens.length || vazio)) novo.append(el("h2", titulo));
@@ -669,6 +681,7 @@
       texto.append(el("b", nomeLocal(c)), el("span", t("Detetado {0}", quando(c.visto_primeiro))));
       if (!fim) texto.append(el("span", t("Sem previsão de conclusão")));
       else if (fim < Date.now()) texto.append(el("span", t("Já devia ter terminado")));
+      if (mudancas(c)) texto.append(el("span", mudancas(c)));
       item.append(texto);
       if (fim) {
         var h = el("div", "", "hora");
@@ -741,7 +754,8 @@
     var itens = avarias.map(function (r) {
       var linhas = [maiuscula(diaAnterior(new Date(r.visto_primeiro))) + ", " + quantoDurou(r)];
       // Duas avarias na mesma zona e no mesmo dia distinguem-se pela hora a que deviam acabar.
-      if (avarias.filter(function (o) { return chave(o) === chave(r); }).length > 1) {
+      if (mudancas(r)) linhas.push(mudancas(r));
+      else if (avarias.filter(function (o) { return chave(o) === chave(r); }).length > 1) {
         var fim = r.previsoes[r.previsoes.length - 1];
         linhas.push(fim ? t("Fim previsto: {0}", diaDe(new Date(fim)) === diaDe(new Date(r.visto_primeiro)) ? hora(new Date(fim)) : quando(fim)) : t("Sem previsão de conclusão"));
       }

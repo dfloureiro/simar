@@ -1,0 +1,220 @@
+"""Abre a página num Chrome a sério, com dados inventados, e confirma o que ela mostra.
+
+    python3 -m unittest discover testes_browser
+
+Precisa do Google Chrome (ou do Chromium). Todos os cenários correm numa só abertura do browser.
+"""
+import functools
+import html
+import json
+import os
+import re
+import shutil
+import subprocess
+import tempfile
+import threading
+import unittest
+from datetime import datetime, timedelta, timezone
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+SITE = Path(__file__).resolve().parent.parent / "site"
+LINK = "https://www.simar-louresodivelas.pt/index.php/arquivo/1"
+CHROME = next(filter(None, map(shutil.which, ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser"))),
+              "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
+
+
+def daqui_a(horas):
+    return (datetime.now(timezone.utc) + timedelta(hours=horas)).isoformat(timespec="seconds")
+
+
+def avaria(zona, fim=3, **outros):
+    return {"freguesia": zona, "zona": zona, "zonas": [zona], "texto": "x", "visto_primeiro": daqui_a(-1),
+            "fim_previsto": fim and daqui_a(fim), **outros}
+
+
+def aviso(numero, zonas, inicio, fim, corte=True, **outros):
+    return {"id": numero, "corte": corte, "titulo": "INTERRUPÇÃO" if corte else "CONSTRANGIMENTOS", "link": LINK, "zonas": zonas,
+            "publicado": daqui_a(-30), "periodos": [{"inicio": daqui_a(inicio), "fim": daqui_a(fim)}],
+            "ruas": [], "texto": f"Texto do aviso {numero}", "concluido": False, **outros}
+
+
+def dados(cortes=(), avisos=(), por_ler=(), idade=0, **outros):
+    lido = daqui_a(-idade)
+    return {"ativos": {"verificado": lido, "erro": None, "cortes": list(cortes), "por_ler": list(por_ler)},
+            "programados": {"verificado": lido, "erro": None, "avisos": list(avisos)},
+            "lixo": [], "outros": [], "calendarios": {"": "todos.ics", "Unhos": "unhos.ics", "c:Loures": "concelho-loures.ics"}, **outros}
+
+
+ESCREVER_RUA = "const p = $('procurar'); p.value = '%s'; p.dispatchEvent(new Event('input'));"
+# nome: (parâmetros, dados, historico, programados, o que fazer depois de abrir)
+CENARIOS = {
+    "sem_cortes": ("", dados(), [], [], ""),
+    "avaria": ("zona=Unhos", dados([avaria("Unhos")]), [], [], ""),
+    "avaria_noutra_zona": ("zona=Bucelas", dados([avaria("Unhos")]), [], [], ""),
+    "avaria_atrasada": ("", dados([avaria("Unhos", -1)]), [], [], ""),
+    "avaria_adiada": ("", dados([avaria("Unhos", 3, previsoes=["2026-01-05T13:00:00+00:00", None, "2026-01-05T16:00:00+00:00"],
+                                        visto_primeiro="2026-01-05T10:00:00+00:00")]), [], [], ""),
+    "sem_localidade": ("zona=Bucelas", dados([dict(avaria("Zona Nova"), zonas=[])]), [], [], ""),
+    "desatualizado": ("", dados(idade=3), [], [], ""),
+    "desatualizado_com_corte": ("", dados([avaria("Unhos")], idade=3), [], [], ""),
+    "por_interpretar": ("", dados(por_ler=["Texto <b>estranho</b>"]), [], [], ""),
+    "programado_a_decorrer": ("", dados(avisos=[aviso(1, ["Unhos"], -1, 2)]), [], [], ""),
+    "programado_futuro": ("", dados(avisos=[aviso(1, ["Unhos"], 30, 34)]), [], [], ""),
+    "possivel_falta": ("", dados(avisos=[aviso(1, ["Unhos"], -1, 2, corte=False)]), [], [], ""),
+    "sem_historicos": ("", dados([avaria("Unhos")]), None, None, ""),
+    "sem_dados": ("", None, None, None, ""),
+    "anteriores": ("zona=Unhos", dados(), [dict(avaria("Unhos"), visto_primeiro=daqui_a(-9), visto_ultimo=daqui_a(-5.2),
+                                                desapareceu=daqui_a(-5), previsoes=[daqui_a(-6)])],
+                   [aviso(1, ["Unhos", "Bucelas"], -40, -35), aviso(2, ["Unhos"], -3, 5, concluido=True),
+                    aviso(3, ["Lousa"], -40, -35), aviso(4, ["Unhos"], 40, 45)], ""),
+    "rua_encontrada": ("", dados(avisos=[aviso(1, ["Unhos"], 30, 34, ruas=["Rua António Aleixo", "Rua Nova"])]), [], [],
+                       ESCREVER_RUA % "antonio alei"),
+    "rua_nao_encontrada": ("", dados(avisos=[aviso(1, ["Unhos"], 30, 34, ruas=["Rua Nova"])]), [], [], ESCREVER_RUA % "rua velha"),
+    "mapa": ("", dados([avaria("Unhos")]), [], [], "document.querySelector('[data-f=\"Bucelas\"]').dispatchEvent(new MouseEvent('click', { bubbles: true }));"),
+    "ingles": ("lang=en&zona=Unhos", dados([avaria("Unhos")]), [], [], ""),
+    "trocar_lingua": ("zona=Unhos", dados([avaria("Unhos")]), [], [], "document.querySelector('[data-lingua=en]').click();"),
+    "aviso_aberto": ("", dados(avisos=[aviso(1, ["Unhos"], 30, 34)]), [], [], """
+        document.querySelector('#programados details').open = true;
+        const novo = await (await janela.fetch('dados.json')).json();
+        novo.programados.avisos.unshift(Object.assign({}, novo.programados.avisos[0], { id: 2, texto: 'Outro' }));
+        const antes = janela.fetch;
+        janela.fetch = u => u === 'dados.json' ? Promise.resolve(new janela.Response(JSON.stringify(novo))) : antes(u);
+        document.dispatchEvent(new janela.Event('visibilitychange')); await esperar(300);"""),
+}
+ARNES = """<!doctype html><meta charset="utf-8"><pre id="resultado"></pre><script>
+const esperar = ms => new Promise(r => setTimeout(r, ms));
+(async () => {
+  const r = {};
+  for (const [nome, parametros, acao] of CENARIOS) {
+    localStorage.clear();
+    const f = window.document.createElement('iframe'); f.width = 390; f.height = 800;
+    f.src = nome + '/index.html?' + (parametros.includes('lang=') ? '' : 'lang=pt&') + parametros;
+    window.document.body.append(f); await new Promise(ok => f.onload = ok); await esperar(300);
+    const janela = f.contentWindow, document = f.contentDocument, $ = id => document.getElementById(id);
+    try {
+      await new Function('janela', 'document', '$', 'esperar', 'return (async () => {' + acao + '})()')(janela, document, $, esperar);
+      const texto = id => $(id).innerText.replace(/\\s+/g, ' ').trim();
+      r[nome] = { tipo: $('estado').dataset.tipo, lingua: document.documentElement.lang, zona: $('zona').value,
+        mapa: Object.fromEntries([...document.querySelectorAll('#mapa [data-f]')].map(c => [c.dataset.f, c.getAttribute('class') || ''])),
+        abertos: [...document.querySelectorAll('details[open]')].map(d => d.dataset.aviso),
+        anteriores: [...document.querySelectorAll('#historico li')].map(l => l.innerText.replace(/\\s+/g, ' ').trim()),
+        largura: document.documentElement.scrollWidth };
+      for (const id of ['resumo', 'ativos', 'programados', 'historico', 'ruaResultado', 'avisos']) r[nome][id] = texto(id);
+    } catch (e) { r[nome] = { erro: String(e) }; }
+    f.remove();
+  }
+  window.document.getElementById('resultado').textContent = 'PRONTO' + JSON.stringify(r);
+})();
+</script>"""
+
+
+class Servidor(SimpleHTTPRequestHandler):
+    def log_message(self, *_):
+        pass
+
+
+class Estados(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        if not os.path.exists(CHROME):
+            if os.environ.get("CI"):
+                raise RuntimeError("não há Chrome no GitHub: estes testes não podem ser saltados lá")
+            raise unittest.SkipTest("Google Chrome não encontrado")
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as pasta:
+            raiz = Path(pasta) / "site"
+            for nome, (_, *ficheiros, _) in CENARIOS.items():
+                (raiz / nome).mkdir(parents=True)
+                shutil.copy(SITE / "index.html", raiz / nome)
+                for ficheiro, conteudo in zip(("dados", "historico", "programados"), ficheiros):
+                    if conteudo is not None:
+                        (raiz / nome / f"{ficheiro}.json").write_text(json.dumps(conteudo), "utf-8")
+            lista = json.dumps([[nome, c[0], c[-1]] for nome, c in CENARIOS.items()])
+            (raiz / "index.html").write_text(ARNES.replace("CENARIOS", lista), "utf-8")
+            servidor = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Servidor, directory=raiz))
+            threading.Thread(target=servidor.serve_forever, daemon=True).start()
+            try:
+                saida = subprocess.run(
+                    [CHROME, "--headless=new", "--no-sandbox", "--disable-gpu", f"--user-data-dir={pasta}/perfil",
+                     "--virtual-time-budget=60000", "--dump-dom", f"http://127.0.0.1:{servidor.server_port}/"],
+                    capture_output=True, timeout=120).stdout.decode("utf-8", "replace")
+            finally:
+                servidor.shutdown()
+                servidor.server_close()
+        resultado = re.search(r'<pre id="resultado">PRONTO(.*?)</pre>', saida, re.S)
+        if not resultado:
+            raise RuntimeError("a página de testes não chegou ao fim: " + saida[:500])
+        cls.r = json.loads(html.unescape(resultado[1]))
+
+    def ver(self, nome):
+        self.assertNotIn("erro", self.r[nome], nome)
+        return self.r[nome]
+
+    def confirmar(self, nome, tipo, *textos):
+        v = self.ver(nome)
+        self.assertEqual(v["tipo"], tipo, nome)
+        for texto in textos:
+            self.assertIn(texto, v["resumo"], nome)
+        return v
+
+    def test_estado_dos_cortes(self):
+        self.confirmar("sem_cortes", "ok", "Sem cortes anunciados em Loures e Odivelas")
+        v = self.confirmar("avaria", "corte", "Corte de água em Unhos", "Deve terminar")
+        self.assertEqual({f for f, c in v["mapa"].items() if c}, {"Camarate, Unhos e Apelação"})
+        self.confirmar("avaria_noutra_zona", "ok", "Sem cortes anunciados em Bucelas")
+        self.confirmar("avaria_atrasada", "corte", "Devia ter terminado")
+        self.confirmar("sem_localidade", "duvida", "sem localidade identificada")
+
+    def test_nunca_diz_que_nao_ha_cortes_sem_saber(self):
+        for nome in ("desatualizado", "por_interpretar", "sem_dados"):
+            self.assertNotIn("Sem cortes", self.confirmar(nome, "duvida")["resumo"], nome)
+        self.confirmar("desatualizado_com_corte", "corte", "pode estar desatualizada")
+        self.assertIn("Texto <b>estranho</b>", self.ver("por_interpretar")["ativos"])
+
+    def test_programados_e_possiveis(self):
+        self.confirmar("programado_a_decorrer", "corte", "Corte de água")
+        v = self.confirmar("programado_futuro", "ok", "Próximo corte programado")
+        self.assertEqual(v["mapa"]["Camarate, Unhos e Apelação"], "programado")
+        v = self.confirmar("possivel_falta", "duvida", "Possível falta de água")
+        self.assertEqual(v["mapa"]["Camarate, Unhos e Apelação"], "programado")
+
+    def test_previsao_alterada(self):
+        self.assertIn("Previsão alterada: 13:00 → sem hora → 16:00", self.ver("avaria_adiada")["ativos"])
+        self.assertNotIn("Previsão alterada", self.ver("avaria")["ativos"])
+
+    def test_sem_historicos_o_resto_funciona(self):
+        self.assertEqual(self.confirmar("sem_historicos", "corte")["historico"], "")
+
+    def test_cortes_anteriores(self):
+        linhas = self.ver("anteriores")["anteriores"]
+        self.assertEqual(len(linhas), 3)  # sem o de Lousa nem o que ainda não começou
+        self.assertIn("Unhos Programado", linhas[0])  # concluído antes da hora
+        self.assertIn("Unhos Avaria", linhas[1])
+        self.assertIn("cerca de 4 h", linhas[1])
+        self.assertIn("Também abrange Bucelas", linhas[2])
+
+    def test_procurar_rua(self):
+        v = self.ver("rua_encontrada")["ruaResultado"]
+        self.assertIn("Rua António Aleixo", v)
+        self.assertNotIn("Rua Nova", v)
+        self.assertIn("Não encontrei essa rua", self.ver("rua_nao_encontrada")["ruaResultado"])
+
+    def test_mapa_escolhe_a_localidade(self):
+        self.assertEqual(self.confirmar("mapa", "ok", "em Bucelas")["zona"], "Bucelas")
+
+    def test_ingles(self):
+        for nome in ("ingles", "trocar_lingua"):
+            self.assertEqual(self.confirmar(nome, "corte", "Water outage in Unhos")["lingua"], "en")
+
+    def test_aviso_aberto_continua_aberto(self):
+        v = self.ver("aviso_aberto")
+        self.assertEqual(v["programados"].count("Unhos"), 2)  # o aviso novo chegou mesmo à página
+        self.assertEqual(v["abertos"], ["1"])
+
+    def test_cabe_no_telemovel(self):
+        for nome, v in self.r.items():
+            self.assertLessEqual(v.get("largura", 0), 390, nome)
+
+
+if __name__ == "__main__":
+    unittest.main()

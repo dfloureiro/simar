@@ -70,6 +70,7 @@ Depois abra <http://localhost:8000>. Para correr os testes automáticos:
 
 ```bash
 python3 -m unittest discover testes
+python3 -m unittest discover testes_browser  # precisa do Google Chrome
 ```
 
 ## Ajudar

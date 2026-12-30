@@ -286,7 +286,11 @@ def atualizar_historico(historico, cortes, agora, anterior=None, incompleta=Fals
                 break
     for registo, corte in casados:
         if registo["previsoes"][-1] != corte["fim_previsto"]:
+            # previsoes_em diz quando se viu cada previsão; nos registos antigos só se sabe a primeira.
+            registo.setdefault("previsoes_em", [registo["visto_primeiro"]] + [None] * (len(registo["previsoes"]) - 1))
             registo["previsoes"].append(corte["fim_previsto"])
+            registo["previsoes_em"].append(agora_iso)
+        corte["previsoes"] = list(registo["previsoes"])
         corte["visto_primeiro"] = registo["visto_primeiro"]
         registo.pop("visto_ultimo", None)  # tinha deixado de se conseguir ler, mas voltou
     for registo in abertos:
@@ -295,9 +299,10 @@ def atualizar_historico(historico, cortes, agora, anterior=None, incompleta=Fals
             registo["desapareceu"] = agora_iso
     for corte in por_casar:
         corte["visto_primeiro"] = agora_iso
+        corte["previsoes"] = [corte["fim_previsto"]]
         historico.append({"freguesia": corte["freguesia"], "zona": corte["zona"], "zonas": corte["zonas"],
                           "visto_primeiro": agora_iso, "desapareceu": None,
-                          "previsoes": [corte["fim_previsto"]]})
+                          "previsoes": [corte["fim_previsto"]], "previsoes_em": [agora_iso]})
     return historico
 
 
