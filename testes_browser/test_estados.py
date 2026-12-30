@@ -89,8 +89,10 @@ CENARIOS = {
     **{f"curta_{n}": ("zona=Unhos", dados(avisos=[aviso(1, ["Unhos", "Bucelas"], 30, 34, ruas=["Rua A", "Rua António Aleixo", "Travessa 1", "Rua 1", "Rua Júlio Borba"],
         locais={"Rua Júlio Borba": ["Bucelas"], "Rua A": ["Unhos"]}, horas_diferentes=True)]), [], [], ESCREVER_RUA % q)
        for n, q in enumerate(("rua a", "a", "Tv. 1", "Rua B", "julio borba", "rua"))},
-    "prolongado": ("", dados(avisos=[aviso(1, ["Unhos"], -20, -2, ruas=["Rua Nova"], prolongado=True, aberto_ate=daqui_a(10), atualizacao="ATUALIZAÇÃO\nA obra continua.")]),
+    "prolongado": ("", dados(avisos=[aviso(1, ["Unhos"], -20, -2, ruas=["Rua Nova"], prolongado=True, aberto_ate=daqui_a(10), atualizacao="ATUALIZAÇÃO\nA obra continua. " + "Há autotanques em vários locais. " * 20 + "\nEsta água não pode ser utilizada para consumo humano.")]),
                    [], [aviso(1, ["Unhos"], -20, -2, prolongado=True, aberto_ate=daqui_a(10))], ESCREVER_RUA % "nova"),
+    "prolongado_antes_da_hora": ("", dados(avisos=[aviso(1, ["Unhos"], -20, 2, prolongado=True, aberto_ate=daqui_a(10))]), [], [], ""),
+    "prolongado_e_avaria": ("", dados([avaria("Bucelas")], [aviso(1, ["Unhos"], -20, -2, prolongado=True, aberto_ate=daqui_a(10))]), [], [], ""),
     "prolongado_ja_passou": ("", dados(avisos=[aviso(1, ["Unhos"], -40, -30, prolongado=True, aberto_ate=daqui_a(-1))]), [],
                              [aviso(1, ["Unhos"], -40, -30, prolongado=True, aberto_ate=daqui_a(-1))], ""),
     "possivel_falta_prolongada": ("", dados(avisos=[aviso(1, ["Unhos"], -20, -2, corte=False, prolongado=True, aberto_ate=daqui_a(10))]), [], [], ""),
@@ -252,14 +254,18 @@ class Estados(unittest.TestCase):
         self.assertNotIn("08:00", v)
 
     def test_prolongado(self):
-        v = self.confirmar("prolongado", "corte", "Corte de água", "Intervenção prolongada, sem previsão confirmada")
-        self.assertNotIn("Sem previsão de conclusão", v["resumo"])
+        v = self.confirmar("prolongado", "duvida", "Intervenção prolongada", "ainda não confirmaram que a água voltou")
+        self.assertNotIn("Corte de água", v["resumo"])
+        self.assertIn("não pode ser utilizada para consumo humano", v["programados"])  # nunca se corta uma atualização
         self.assertIn("A obra continua.", v["programados"])
         self.assertIn("prolongado, sem previsão confirmada", v["ruaResultado"])
         self.assertNotIn("Unhos", v["historico"])  # não aparece nos dois sítios
-        self.assertEqual(v["mapa"]["Camarate, Unhos e Apelação"], "corte")
+        self.assertEqual(v["mapa"]["Camarate, Unhos e Apelação"], "programado")
+        v = self.confirmar("prolongado_antes_da_hora", "corte", "Corte de água", "Intervenção prolongada, sem previsão confirmada")
+        self.assertNotIn("Sem previsão de conclusão", v["resumo"])
+        self.confirmar("prolongado_e_avaria", "corte", "Corte de água", "Há também uma intervenção prolongada")
         self.assertIn("A intervenção foi prolongada", self.confirmar("prolongado_ja_passou", "ok")["historico"])
-        self.confirmar("possivel_falta_prolongada", "duvida", "o abastecimento pode falhar.", "sem previsão confirmada")
+        self.confirmar("possivel_falta_prolongada", "duvida", "Intervenção prolongada", "ainda não confirmaram")
 
     def test_horas_por_confirmar(self):
         v = self.confirmar("horas_incertas", "corte", "Horas por confirmar")
