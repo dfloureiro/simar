@@ -92,6 +92,7 @@ CENARIOS = {
     "prolongado": ("", dados(avisos=[aviso(1, ["Unhos"], -20, -2, ruas=["Rua Nova"], prolongado=True, aberto_ate=daqui_a(10), atualizacao="ATUALIZAÇÃO\nA obra continua. " + "Há autotanques em vários locais. " * 20 + "\nEsta água não pode ser utilizada para consumo humano.")]),
                    [], [aviso(1, ["Unhos"], -20, -2, prolongado=True, aberto_ate=daqui_a(10))], ESCREVER_RUA % "nova"),
     "consumo": ("", dados(avisos=[aviso(1, ["Unhos"], -5, 2, concluido=True, ruas=["Rua Nova"], consumo="A água permanece imprópria.", restricao_ate=daqui_a(90))]), [], [], ESCREVER_RUA % "nova"),
+    "consumo_antigo": ("", dados(avisos=[aviso(1, ["Unhos"], -400, -396, concluido=True, consumo="A água permanece imprópria.", restricao_ate=daqui_a(-200))]), [], [], ""),
     "consumo_e_avaria": ("", dados([avaria("Bucelas")], [aviso(1, ["Unhos"], -9, -5, concluido=True, consumo="A água permanece imprópria.", restricao_ate=daqui_a(90))]), [], [], ""),
     "consumo_noutra_zona": ("zona=Bucelas", dados(avisos=[aviso(1, ["Unhos"], -9, -5, concluido=True, consumo="A água permanece imprópria.", restricao_ate=daqui_a(90))]), [], [], ""),
     "consumo_autotanque": ("", dados(avisos=[aviso(1, ["Unhos"], 30, 34, consumo="Esta água não é potável.")]), [], [], ""),
@@ -278,6 +279,8 @@ class Estados(unittest.TestCase):
         self.assertIn("o abastecimento já voltou", v["programados"])
         self.assertIn("já terminou, mas leia o aviso", v["ruaResultado"])
         self.assertEqual(v["mapa"]["Camarate, Unhos e Apelação"], "programado")
+        v = self.confirmar("consumo_antigo", "duvida", "Restrição ao consumo da água por confirmar", "sem confirmação de que acabou")
+        self.assertIn("Pode estar desatualizado", v["programados"])
         self.confirmar("consumo_e_avaria", "corte", "Corte de água", "pode não ser própria para beber")
         self.assertNotIn("beber", self.confirmar("consumo_noutra_zona", "ok")["resumo"])
         v = self.confirmar("consumo_autotanque", "ok", "Próximo corte programado")

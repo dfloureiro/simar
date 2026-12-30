@@ -265,26 +265,42 @@ def separar_atualizacao(titulo, texto, publicado):
     return None, texto, texto if anunciada else None
 
 
-def ler_consumo(nova, texto):
+BEBER = r"\bconsumo\b|\bconsum(?:ir|am?|id[ao]s?)\b|\bbeb(?:er|am?|id[ao])\b|potavel|\bferv"
+
+SEM_PROBLEMA = r"\bja nao (?:e|sera) (?:necessari|precis)\w+|\bja nao ha\b|\bnao (?:ha|existem?) (?:qualquer |quaisquer )?(?:restric|risco|problema)\w*"
+
+def levanta_restricao(frase):
+    """Se a frase diz claramente que já se pode beber a água. Com qualquer ressalva ("ainda não foi levantada",
+    "será levantada", "exceto em Unhos"), não conta."""
+    t = limpar(frase)
+    return bool((re.search(SEM_PROBLEMA, t) or re.search(r"\bja (?:pode|e (?:segur|propri|potavel))|volt\w+ a (?:ser|poder|estar)|levantad", t))
+                and re.search(BEBER, t)
+                and not re.search(r"\b(?:nao|ainda|quando|ate|apos|enquanto|so|sera|podera|prev\w+|esper\w+|exceto|salvo|mas|mantem|permanece|continua|parcial\w*)\b",
+                                  re.sub(SEM_PROBLEMA, "", t)))
+
+
+def ler_consumo(nova, texto, so_agua=False):
     """Procura advertências sobre beber a água. Devolve (frases ou None, se é a água da rede).
 
     Os SIMAR avisam muitas vezes que a água dos autotanques não é potável. Isso mostra-se, mas não quer dizer que
-    a da torneira também não o seja.
+    a da torneira também não o seja. Uma restrição só acaba se a atualização o disser, sem nenhuma advertência
+    pelo meio: na dúvida, mantém-se. Com `so_agua`, só contam as frases que falam de água.
     """
-    frases = [f.strip() for f in re.split(r"(?<=[.!?])\s+|\n", texto) if f.strip()]
-    beber = r"\bconsumo\b|\bconsum(?:ir|am?|id[ao]s?)\b|\bbeb(?:er|am?|id[ao])\b|potavel|\bferv"
-    achadas, rede, autotanque = [], False, False
-    for frase in frases:
-        t = limpar(frase)
-        autotanque = autotanque or bool(re.search(r"autotanque|cisterna", t))
-        if re.search(r"impropri", t) or (re.search(beber, t) and re.search(r"\bnao\b|\bevit|interdi|proib|\bferv", t)):
-            if re.search(r"\bja (?:pode|nao|e)\b|volt\w+ a (?:ser|poder|estar)|levantad|nao (?:ha|existe)", t):
+    def procurar(texto):
+        achadas, rede, autotanque = [], False, False
+        for frase in filter(None, map(str.strip, re.split(r"(?<=[.!?])\s+|\n", texto))):
+            # "Não existe qualquer problema" não é uma advertência, nem a "água não tratada" dos poços é a da rede.
+            t = re.sub(SEM_PROBLEMA, "", limpar(frase)).replace("nao tratada", "")
+            autotanque = autotanque or bool(re.search(r"autotanque|cisterna", t))
+            if (so_agua and not re.search(r"\bagua", t)) or levanta_restricao(frase):
                 continue
-            achadas += [frase] if frase not in achadas else []
-            rede = rede or not autotanque or bool(re.search(r"torneira|\brede\b|permanece|continua|mantem|ainda", t))
-    levantada = re.search(rf"(?:\bja (?:pode|nao|e)\b|volt\w+ a (?:ser|poder|estar))[^.\n]*(?:{beber})|levantad[^.\n]*(?:{beber})|(?:{beber})[^.\n]*levantad",
-                          limpar(nova or texto))
-    if rede and levantada:
+            if re.search(r"\bimpropri", t) or (re.search(BEBER, t) and re.search(r"\bnao\b|\bevit|interdi|proib|\bferv", t)):
+                achadas += [frase] if frase not in achadas else []
+                rede = rede or not autotanque or bool(re.search(r"torneira|\brede\b|permanece|continua|mantem|ainda", t))
+        return achadas, rede
+
+    achadas, rede = procurar(texto)
+    if rede and nova and any(map(levanta_restricao, re.split(r"(?<=[.!?])\s+|\n", nova))) and not procurar(nova)[1]:
         return None, False
     return " ".join(achadas) or None, rede
 
@@ -386,7 +402,7 @@ def ler_gerais(avisos, agora, qual):
     escolhidos = []
     for aviso in avisos:
         titulo = texto_de(aviso["title"]["rendered"])
-        if assunto(titulo) != qual:
+        if assunto(titulo) != qual or ler_aviso_agua(aviso):  # com uma restrição ao consumo, vai para os avisos de água
             continue
         texto = texto_de(aviso["content"]["rendered"])
         publicado = datetime.fromisoformat(aviso["date"]).replace(tzinfo=LISBOA)
@@ -420,9 +436,12 @@ def so_destas(ruas, valores):
 def ler_aviso_agua(aviso):
     """Lê um aviso de água, já acabado ou não. Devolve None se o aviso for de outro assunto."""
     titulo = texto_de(aviso["title"]["rendered"])
-    if assunto(titulo) != "agua":
-        return None
     texto = texto_de(aviso["content"]["rendered"])
+    e_agua = assunto(titulo) == "agua"
+    # Um "Aviso à população" pode trazer no texto uma restrição ao consumo.
+    if not e_agua and not ler_consumo(separar_atualizacao(titulo, texto, datetime.fromisoformat(aviso["date"]).replace(tzinfo=LISBOA))[0],
+                                      titulo + "\n" + texto, so_agua=True)[1]:
+        return None
     texto = re.split(r"\nEstamos a trabalhar, todos os dias", texto)[0]
     publicado = datetime.fromisoformat(aviso["date"]).replace(tzinfo=LISBOA)
     modificado = datetime.fromisoformat(aviso.get("modified") or aviso["date"]).replace(tzinfo=LISBOA)
@@ -435,12 +454,12 @@ def ler_aviso_agua(aviso):
         prolongado = prolongado or any(data(p["fim"]) > data(q["fim"]) for q in velhos)
         lidos, diferentes = sorted([q for q in lidos if q not in velhos] + [p], key=lambda q: data(q["inicio"])), False
     ruas, zonas, concluido = ruas_em(texto), zonas_do_aviso(titulo, texto), esta_concluido(mostrar or texto)
-    consumo, da_rede = ler_consumo(nova, titulo + "\n" + texto)
+    consumo, da_rede = ler_consumo(nova, titulo + "\n" + texto, so_agua=not e_agua)
     horarios = horarios_das_ruas(original, publicado, lidos)
     if nova and not concluido and not prolongado:
         prolongado, aberto_ate = aplicar_atualizacao(nova, lidos, modificado)
-    # A água pode voltar e continuar a não se poder beber. A restrição vale até ser levantada, no máximo uma semana
-    # depois da última alteração ou do fim do corte.
+    # A água pode voltar e continuar a não se poder beber. Uma semana depois da última
+    # alteração ou do fim do corte, a página passa a dizer que a restrição é antiga e está por confirmar.
     restricao_ate = (max([modificado] + [data(p["fim"]) for p in lidos]) + timedelta(days=7)).isoformat() if da_rede else None
     return {
         "id": aviso["id"], "corte": "interrupcao no abastecimento" in limpar(titulo), "titulo": titulo,
@@ -456,8 +475,8 @@ def ler_programados(avisos, agora):
     """Escolhe os avisos programados que ainda não acabaram."""
     programados = []
     for lido in filter(None, map(ler_aviso_agua, avisos)):
-        if lido["restricao_ate"] and datetime.fromisoformat(lido["restricao_ate"]) > agora:
-            pass  # mesmo com o corte acabado
+        if lido["restricao_ate"]:
+            pass  # fica enquanto não for levantada, mesmo com o corte acabado
         elif lido["periodos"]:
             if max(datetime.fromisoformat(f) for f in [p["fim"] for p in lido["periodos"]] + [lido["aberto_ate"]] if f) < agora:
                 continue

@@ -25,6 +25,7 @@ class AvisosReais(unittest.TestCase):
                     lido = r.ler_aviso_agua(aviso)
                     lido.update(assunto="agua", periodos=[[p["inicio"], p["fim"]] for p in lido["periodos"]])
                 else:
+                    self.assertIsNone(r.ler_aviso_agua(aviso))
                     publicado = datetime.fromisoformat(aviso["date"]).replace(tzinfo=r.LISBOA)
                     lido = dict(r.ler_gerais([aviso], publicado, esperado["assunto"])[0], assunto=esperado["assunto"])
                 self.assertEqual({campo: lido[campo] for campo in esperado}, esperado)

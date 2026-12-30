@@ -2532,7 +2532,9 @@
    },
    "horas_diferentes": false,
    "prolongado": true,
-   "aberto_ate": "2025-03-12T14:59:52+00:00"
+   "aberto_ate": "2025-03-12T14:59:52+00:00",
+   "consumo": "Alertamos que esta água não pode ser utilizada para consumo humano.",
+   "restricao_ate": null
   }
  },
  {
@@ -2568,6 +2570,25 @@
    "horas_diferentes": false,
    "prolongado": true,
    "aberto_ate": null
+  }
+ },
+ {
+  "aviso": {
+   "id": 39400,
+   "date": "2026-01-30T14:35:39",
+   "modified": "2026-03-10T16:08:38",
+   "link": "https://www.simar-louresodivelas.pt/index.php/arquivo/39400",
+   "title": {
+    "rendered": "NOTA DE ESCLARECIMENTO À POPULAÇÃO – QUALIDADE DA ÁGUA NOS CONCELHOS DE LOURES E ODIVELAS"
+   },
+   "content": {
+    "rendered": "\t\t<div data-elementor-type=\"wp-post\" data-elementor-id=\"39400\" class=\"elementor elementor-39400\">\n\t\t\t\t\t\t<section class=\"elementor-section elementor-top-section elementor-element elementor-element-0f3a6b3 elementor-section-boxed elementor-section-height-default elementor-section-height-default\" data-id=\"0f3a6b3\" data-element_type=\"section\">\n\t\t\t\t\t\t<div class=\"elementor-container elementor-column-gap-default\">\n\t\t\t\t\t<div class=\"aux-parallax-section elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-e796502\" data-id=\"e796502\" data-element_type=\"column\">\n\t\t\t<div class=\"elementor-widget-wrap elementor-element-populated\">\n\t\t\t\t\t\t<div class=\"elementor-element elementor-element-93bb39b elementor-widget elementor-widget-text-editor\" data-id=\"93bb39b\" data-element_type=\"widget\" data-widget_type=\"text-editor.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<p class=\"xmsonormal\">Na sequência do comunicado emitido pela Direção Geral de Saúde esta manhã, relativo a eventuais riscos associados ao consumo de água da torneira após a passagem da depressão Kristin, esclarecemos que, nos concelhos de Loures e Odivelas, não existe qualquer problema com a qualidade da água da rede pública.</p><p class=\"xmsonormal\">A água que chega às torneiras é segura, devidamente tratada e cumpre todos os parâmetros legais de qualidade, sendo monitorizada de forma contínua.</p><p class=\"xmsonormal\">As recomendações da Direção Geral de Saúde aplicam-se, nos concelhos de Loures e Odivelas, exclusivamente a situações de consumo de água não tratada, como água de poços, furos ou nascentes, tal como é habitual.</p><p class=\"xmsonormal\">Os SIMAR acompanham permanentemente o funcionamento das suas infraestruturas e garantem a segurança do abastecimento público de água, tranquilizando assim todos os consumidores.</p><p class=\"xmsonormal\"> </p>\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t</div>\n\t\t\t\t\t</div>\n\t\t</section>\n\t\t\t\t</div>\n\t\t",
+    "protected": false
+   }
+  },
+  "esperado": {
+   "assunto": "outro",
+   "titulo": "NOTA DE ESCLARECIMENTO À POPULAÇÃO – QUALIDADE DA ÁGUA NOS CONCELHOS DE LOURES E ODIVELAS"
   }
  }
 ]

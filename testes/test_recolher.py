@@ -449,6 +449,16 @@ class Recolha(unittest.TestCase):
                 (None, "Pedimos que não consumam a água.", "Pedimos que não consumam a água.", True),
                 (None, "Os consumidores não precisam de fazer nada.", None, False),
                 ("A água já pode ser consumida.", "A água já pode ser consumida.\n***\nA água é imprópria para consumo.", None, False),
+                *((nova, nova + "\n***\nA água é imprópria para consumo.", nova + " A água é imprópria para consumo.", True) for nova in (
+                    "A restrição ao consumo de água ainda não foi levantada.",)),
+                *((nova, nova + "\n***\nA água é imprópria para consumo.", "A água é imprópria para consumo.", True) for nova in (
+                    "A restrição ao consumo será levantada amanhã.",
+                    "A restrição ao consumo foi levantada, exceto em Unhos.",
+                    "A água volta a ser distribuída às 18h.")),
+                ("A restrição ao consumo foi levantada. Em Unhos, a água continua imprópria.",
+                 "A restrição ao consumo foi levantada. Em Unhos, a água continua imprópria.\n***\nObras", "Em Unhos, a água continua imprópria.", True),
+                (None, "A água já não é própria para consumo.", "A água já não é própria para consumo.", True),
+                ("Já não é necessário ferver a água.", "Já não é necessário ferver a água.\n***\nDeve ferver a água.", None, False),
                 ("A restrição ao consumo foi levantada.", "A restrição ao consumo foi levantada.\n***\nA água é imprópria para consumo.", None, False),
                 (None, "Não há restrições ao consumo de água.", None, False),
                 (None, "Haverá água para consumo humano no Largo.", None, False)):
@@ -463,9 +473,23 @@ class Recolha(unittest.TestCase):
         def lidos(frase, dia):
             return r.ler_programados(avisos(frase), datetime(2026, 3, dia, 16, tzinfo=r.LISBOA))
         restricao = "A água permanece imprópria para consumo humano."
-        self.assertEqual([len(lidos(restricao, dia)) for dia in (10, 16, 18)], [1, 1, 0])
+        self.assertEqual([len(lidos(restricao, dia)) for dia in (10, 16, 28)], [1, 1, 1])  # não desaparece sozinha
+        self.assertEqual(lidos(restricao, 28)[0]["restricao_ate"][:10], "2026-03-17")
         self.assertTrue(lidos(restricao, 11)[0]["concluido"])
         self.assertEqual(lidos("Agradecemos a compreensão.", 11), [])
+
+    def test_restricao_com_titulo_generico(self):
+        def ler(titulo, texto):
+            aviso = {"id": 1, "date": "2026-03-09T10:00:00", "modified": "2026-03-09T10:00:00", "link": "x",
+                     "title": {"rendered": titulo}, "content": {"rendered": texto}}
+            agora = datetime(2026, 3, 9, 12, tzinfo=r.LISBOA)
+            return len(r.ler_programados([aviso], agora)), len(r.ler_gerais([aviso], agora, "outro"))
+        restricao = "Em Unhos, a água da torneira não deve ser utilizada para consumo humano."
+        self.assertEqual(ler("AVISO À POPULAÇÃO", restricao), (1, 0))
+        self.assertEqual(ler("Comunicado", restricao), (1, 0))
+        self.assertEqual(ler("AVISO À POPULAÇÃO", "O balcão fecha às 12h."), (0, 1))
+        self.assertEqual(ler("AVISO À POPULAÇÃO", "O risco é só no consumo de água não tratada, como a dos poços."), (0, 1))
+        self.assertEqual(ler("Natal sustentável", "Devemos evitar consumir em excesso."), (0, 0))
 
     def test_aviso_prolongado_continua_na_lista(self):
         aviso = {"id": 1, "date": "2026-03-06T10:00:00", "modified": "2026-03-11T09:00:00", "link": "x",

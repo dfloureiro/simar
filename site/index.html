@@ -321,6 +321,9 @@
     "Consumo da água:": "Drinking the water (in Portuguese):",
     "Água dos autotanques:": "Water from tankers (in Portuguese):",
     "já terminou, mas leia o aviso antes de beber a água": "finished, but read the notice before drinking the water",
+    "Há uma restrição antiga ao consumo da água, sem confirmação de que acabou. Confirme com os SIMAR pelo {0}.": "There is an old drinking water warning, with no confirmation that it has ended. Check with SIMAR on {0}.",
+    "Restrição ao consumo da água por confirmar {0}": "Unconfirmed drinking water warning {0}",
+    "Os SIMAR não alteram este aviso há mais de uma semana. Pode estar desatualizado.": "SIMAR have not changed this notice for over a week. It may be out of date.",
     "Onde vive?": "Where do you live?",
     "A carregar…": "Loading…",
     "Partilhar": "Share",
@@ -596,7 +599,9 @@
     return !!a.aberto_ate && new Date(a.aberto_ate) > Date.now() && a.periodos.some(function (p) { return new Date(p.inicio) <= Date.now(); });
   }
   // Os SIMAR disseram que a água da rede não se deve beber. Vale mesmo com o corte acabado.
-  function comRestricao(a) { return !!a.restricao_ate && new Date(a.restricao_ate) > Date.now(); }
+  function comRestricao(a) { return !!a.restricao_ate; }
+  // Sem novidades há mais de uma semana: não se esconde, diz-se que está por confirmar.
+  function restricaoAntiga(a) { return comRestricao(a) && new Date(a.restricao_ate) <= Date.now(); }
   function aDecorrer(a) {
     return !a.concluido && a.periodos.some(function (p) { return new Date(p.inicio) <= Date.now() && new Date(p.fim) > Date.now(); });
   }
@@ -730,8 +735,9 @@
       else if (avisos.some(function (a) { return a.prolongado; })) linhas.push(t("A intervenção foi prolongada."));
       if (avisos.some(function (a) { return a.horas_diferentes; })) linhas.push(t("Horas por confirmar: o título e o texto do aviso não dizem o mesmo."));
     }
-    var consumo = programados.some(comRestricao);
-    if (consumo) linhas.push(t("A água da rede pode não ser própria para beber. Leia o aviso."));
+    var restritos = programados.filter(comRestricao), consumo = restritos.length > 0, antiga = consumo && restritos.every(restricaoAntiga);
+    if (consumo) linhas.push(antiga ? t("Há uma restrição antiga ao consumo da água, sem confirmação de que acabou. Confirme com os SIMAR pelo {0}.", TELEFONE)
+      : t("A água da rede pode não ser própria para beber. Leia o aviso."));
     if (n) {
       var fins = cortes.map(function (c) { return c.fim_previsto; }).concat(agora.map(fimAtual));
       var ultimo = fins.every(Boolean) ? fins.sort(function (a, b) { return new Date(a) - new Date(b); }).pop() : null;
@@ -769,7 +775,7 @@
       if (semData.length) {
         linhas.unshift(t("Há um aviso, mas não consegui ler a data. Leia-o na lista."));
         mostrarEstado("duvida", t("Possível falta de água {0}", em), linhas);
-      } else if (consumo) mostrarEstado("duvida", t("Atenção ao consumo da água {0}", em), linhas);
+      } else if (consumo) mostrarEstado("duvida", antiga ? t("Restrição ao consumo da água por confirmar {0}", em) : t("Atenção ao consumo da água {0}", em), linhas);
       else mostrarEstado("ok", proximo ? t("Sem cortes a decorrer {0}", em) : t("Sem cortes anunciados {0}", em), linhas);
     }
     var visto = dados.ativos.verificado;
@@ -822,6 +828,7 @@
         beber.append(original("q", a.consumo));
         li.append(beber);
       }
+      if (restricaoAntiga(a)) li.append(el("span", t("Os SIMAR não alteram este aviso há mais de uma semana. Pode estar desatualizado.")));
       if (a.aberto_ate) li.append(el("span", t("Intervenção prolongada, sem previsão confirmada.")));
       else if (a.prolongado) li.append(el("span", t("A intervenção foi prolongada.")));
       if (a.atualizacao) {
