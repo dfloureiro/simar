@@ -458,6 +458,9 @@ class Recolha(unittest.TestCase):
                 ("A restrição ao consumo foi levantada. Em Unhos, a água continua imprópria.",
                  "A restrição ao consumo foi levantada. Em Unhos, a água continua imprópria.\n***\nObras", "Em Unhos, a água continua imprópria.", True),
                 (None, "A água já não é própria para consumo.", "A água já não é própria para consumo.", True),
+                *((nova, nova + "\n***\nObras na rede.", nova, True) for nova in (
+                    "A água voltou a estar imprópria para consumo.", "Voltou a ser proibido o consumo da água.")),
+                ("A água voltou a ser própria para consumo.", "A água voltou a ser própria para consumo.\n***\nA água é imprópria para consumo.", None, False),
                 ("Já não é necessário ferver a água.", "Já não é necessário ferver a água.\n***\nDeve ferver a água.", None, False),
                 ("A restrição ao consumo foi levantada.", "A restrição ao consumo foi levantada.\n***\nA água é imprópria para consumo.", None, False),
                 (None, "Não há restrições ao consumo de água.", None, False),

@@ -275,7 +275,7 @@ def levanta_restricao(frase):
     t = limpar(frase)
     return bool((re.search(SEM_PROBLEMA, t) or re.search(r"\bja (?:pode|e (?:segur|propri|potavel))|volt\w+ a (?:ser|poder|estar)|levantad", t))
                 and re.search(BEBER, t)
-                and not re.search(r"\b(?:nao|ainda|quando|ate|apos|enquanto|so|sera|podera|prev\w+|esper\w+|exceto|salvo|mas|mantem|permanece|continua|parcial\w*)\b",
+                and not re.search(r"\b(?:nao|ainda|quando|ate|apos|enquanto|so|sera|podera|prev\w+|esper\w+|exceto|salvo|mas|mantem|permanece|continua|parcial\w*|impropri\w+|proibid[ao]s?|interdit[ao]s?)\b",
                                   re.sub(SEM_PROBLEMA, "", t)))
 
 
