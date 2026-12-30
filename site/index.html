@@ -398,6 +398,11 @@
     "Anunciado: {0}": "Announced: {0}",
     "Fim previsto: {0}": "Expected end: {0}",
     "{0} de {1}": "{0} {1}",
+    "{0} e {1}": "{0} and {1}",
+    "Também abrange {0}": "Also covers {0}",
+    "na freguesia de {0}": "in the parish of {0}",
+    "a freguesia de {0}": "the parish of {0}",
+    "{0} (freguesia)": "{0} (parish)",
     "Concelho de {0}": "Municipality of {0}",
     "Todo o concelho de {0}": "All of {0} municipality",
     "Uniões de freguesias": "Parish unions"
@@ -540,11 +545,22 @@
   function onde(v) {
     if (!v) return t("em Loures e Odivelas");
     if (v.slice(0, 2) === "c:") return t("no concelho de {0}", v.slice(2));
+    if (CONCELHOS[v]) return t("na freguesia de {0}", v);  // Loures e Odivelas também são nomes de concelhos
     var nome = freguesia(v.replace(/^f:/, ""));
     if (LINGUA === "en") return "in " + nome;
     return (/^(Apelação|Bobadela|Portela|Pontinha|Póvoa|Ramada)/.test(nome) ? "na " : /^(Olival|Prior)/.test(nome) ? "no " : "em ") + nome;
   }
   function freguesia(nome) { return LINGUA === "en" ? nome.replace(" e ", " and ") : nome; }
+  // "Bucelas, Unhos e Loures": com vírgulas apenas, parecia que umas ficavam dentro das outras.
+  function juntar(nomes) {
+    return nomes.length < 2 ? nomes.join("") : t("{0} e {1}", nomes.slice(0, -1).join(", "), nomes[nomes.length - 1]);
+  }
+  // Um aviso pode abranger várias localidades. Com uma escolhida, essa é o título e as outras vêm à parte.
+  function locaisDe(a, sel) {
+    if (!a.zonas.length) return { nome: t("Localidade por identificar"), outras: null };
+    if (!sel || sel.length > 1 || a.zonas.length < 2 || a.zonas.indexOf(sel[0]) < 0) return { nome: juntar(a.zonas), outras: null };
+    return { nome: sel[0], outras: t("Também abrange {0}", juntar(a.zonas.filter(function (z) { return z !== sel[0]; }))) };
+  }
   function nomeLocal(c) { return c.zona === c.freguesia ? c.zona : c.zona + ", " + c.freguesia; }
 
   function seccao(id, titulo, itens, vazio) {
@@ -653,10 +669,12 @@
     seccao("programados", "", programados.map(function (a) {
       var li = el("li");
       li.id = "aviso-" + a.id;
-      li.append(el("b", a.zonas.length ? a.zonas.join(", ") : t("Localidade por identificar")));
+      var locais = locaisDe(a, sel);
+      li.append(el("b", locais.nome));
       if (a.corte === false) li.append(original("span", frase(a.titulo)));
       a.periodos.forEach(function (p) { li.append(el("span", periodo(p))); });
       if (!a.periodos.length) li.append(el("span", a.corte === false ? t("Publicado {0}", quando(a.publicado)) : t("Não consegui ler a data. Veja o aviso.")));
+      if (locais.outras) li.append(el("span", locais.outras));
       li.append(aviso(a, (a.ruas || []).length ? t("Ver ruas afetadas") : t("Ler o aviso")));
       return li;
     }), t("Nenhum corte programado {0}.", em));
@@ -712,14 +730,14 @@
       // Um corte dado como concluído já não está nos programados: conta como anterior mesmo antes da hora.
       if (!(a.concluido || ultimo <= Date.now()) || !interessa(a.zonas, sel)) return;
       itens.push({ fim: new Date(Math.min(ultimo, Date.now())), linha: function () {
-        var tipo = a.corte && !/rotura/i.test(a.titulo) ? t("Programado") : t("Aviso"), link = null;
+        var tipo = a.corte && !/rotura/i.test(a.titulo) ? t("Programado") : t("Aviso"), link = null, locais = locaisDe(a, sel);
         if (LIGACAO_SIMAR.test(a.link)) {
           link = el("a", t("Ver o aviso"));
           link.href = a.link;
-          link.setAttribute("aria-label", t("Ver o aviso") + ": " + a.zonas.join(", ") + ", " + diaAnterior(new Date(a.periodos[0].inicio)));
+          link.setAttribute("aria-label", t("Ver o aviso") + ": " + locais.nome + ", " + diaAnterior(new Date(a.periodos[0].inicio)));
         }
-        return linhaAnterior(tipo, a.zonas.length ? a.zonas.join(", ") : t("Localidade por identificar"),
-          a.periodos.map(function (p) { return t("Anunciado: {0}", periodo(p, true, diaAnterior)); }), link);
+        return linhaAnterior(tipo, locais.nome, a.periodos.map(function (p) { return t("Anunciado: {0}", periodo(p, true, diaAnterior)); })
+          .concat(locais.outras || []), link);
       } });
     });
     itens.sort(function (a, b) { return b.fim - a.fim; });
@@ -759,7 +777,7 @@
     if (!cal) return;
     var painel = el("div", "", "painel"), botoes = el("div", "", "botoes");
     if (v.slice(0, 2) === "f:") chave = DE_ODIVELAS.indexOf(v.slice(2)) >= 0 ? "c:Odivelas" : "c:Loures";
-    var nome = !chave ? t("Loures e Odivelas") : chave.slice(0, 2) === "c:" ? t("o concelho de {0}", chave.slice(2)) : chave;
+    var nome = !chave ? t("Loures e Odivelas") : chave.slice(0, 2) === "c:" ? t("o concelho de {0}", chave.slice(2)) : CONCELHOS[chave] ? t("a freguesia de {0}", chave) : chave;
     painel.append(el("p", t("Junte ao seu calendário os cortes programados para {0}. As avarias não entram, porque o calendário pode demorar até um dia a atualizar.", nome)));
     function botao(texto, url) { var a = el("a", texto, "botao"); a.href = url; botoes.append(a); }
     if (cal[chave]) {
@@ -874,7 +892,7 @@
     s.append(new Option(t("Loures e Odivelas"), ""));
     Object.keys(CONCELHOS).forEach(function (c) {
       grupo(t("Concelho de {0}", c), [new Option(t("Todo o concelho de {0}", c), "c:" + c)].concat(
-        localidades(c).map(function (z) { return new Option(z, z); })));
+        localidades(c).map(function (z) { return new Option(CONCELHOS[z] ? t("{0} (freguesia)", z) : z, z); })));
     });
     grupo(t("Uniões de freguesias"), Object.keys(FREGUESIAS).filter(function (f) { return FREGUESIAS[f].length > 1; })
       .map(function (f) { return new Option(freguesia(f), "f:" + f); }));
