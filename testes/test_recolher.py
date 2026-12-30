@@ -432,6 +432,41 @@ class Recolha(unittest.TestCase):
         self.assertEqual(ler("O abastecimento de água está normalizado."), ("11T00:00", False, "", True))
         self.assertEqual(ler(noite, modified="2026-03-07T09:00:00"), ("11T00:00", False, "", False))  # o corte ainda não começou
 
+    def test_atualizacao_sem_separador_mostra_se_inteira(self):
+        texto = "ATUALIZAÇÃO\nPrevê-se a normalização pelas 17h.\nA água não deve ser bebida.\nEntre as 9h e as 14h do dia 10 de março"
+        a = r.ler_aviso_agua({"id": 1, "date": "2026-03-09T10:00:00", "modified": "2026-03-10T12:00:00", "link": "x",
+                              "title": {"rendered": "Interrupção no Abastecimento de Água – Odivelas"}, "content": {"rendered": texto.replace("\n", "<br>")}})
+        self.assertEqual(a["atualizacao"], texto)
+        self.assertEqual((a["periodos"][0]["fim"][11:16], a["prolongado"]), ("17:00", True))
+
+    def test_consumo(self):
+        for nova, texto, frases, rede in (
+                (None, "O abastecimento de água foi restabelecido. A água permanece imprópria para consumo humano.", "A água permanece imprópria para consumo humano.", True),
+                (None, "Não beba água da torneira. Deve ferver a água antes de beber.", "Não beba água da torneira. Deve ferver a água antes de beber.", True),
+                (None, "Há dois autotanques no Largo. Alertamos que esta água não pode ser utilizada para consumo humano.",
+                 "Alertamos que esta água não pode ser utilizada para consumo humano.", False),
+                (None, "Há dois autotanques no Largo. A água da torneira não deve ser utilizada para consumo.", "A água da torneira não deve ser utilizada para consumo.", True),
+                (None, "Pedimos que não consumam a água.", "Pedimos que não consumam a água.", True),
+                (None, "Os consumidores não precisam de fazer nada.", None, False),
+                ("A água já pode ser consumida.", "A água já pode ser consumida.\n***\nA água é imprópria para consumo.", None, False),
+                ("A restrição ao consumo foi levantada.", "A restrição ao consumo foi levantada.\n***\nA água é imprópria para consumo.", None, False),
+                (None, "Não há restrições ao consumo de água.", None, False),
+                (None, "Haverá água para consumo humano no Largo.", None, False)):
+            self.assertEqual(r.ler_consumo(nova, texto), (frases, rede), texto)
+        self.assertEqual(r.assunto("ÁGUA IMPRÓPRIA PARA CONSUMO – UNHOS"), "agua")
+
+    def test_restricao_ao_consumo_sobrevive_ao_corte(self):
+        def avisos(frase):
+            return [{"id": 1, "date": "2026-03-09T10:00:00", "modified": "2026-03-10T15:00:00", "link": "x",
+                     "title": {"rendered": "Interrupção no Abastecimento de Água – Odivelas – entre as 9h e as 14h do dia 10 de março"},
+                     "content": {"rendered": "O abastecimento de água foi restabelecido. " + frase}}]
+        def lidos(frase, dia):
+            return r.ler_programados(avisos(frase), datetime(2026, 3, dia, 16, tzinfo=r.LISBOA))
+        restricao = "A água permanece imprópria para consumo humano."
+        self.assertEqual([len(lidos(restricao, dia)) for dia in (10, 16, 18)], [1, 1, 0])
+        self.assertTrue(lidos(restricao, 11)[0]["concluido"])
+        self.assertEqual(lidos("Agradecemos a compreensão.", 11), [])
+
     def test_aviso_prolongado_continua_na_lista(self):
         aviso = {"id": 1, "date": "2026-03-06T10:00:00", "modified": "2026-03-11T09:00:00", "link": "x",
                  "title": {"rendered": "ATUALIZAÇÃO – Interrupção no Abastecimento de Água – Odivelas"},

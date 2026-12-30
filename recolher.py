@@ -168,7 +168,8 @@ def periodos(texto, publicado):
 
 # Títulos dos avisos de água. Nem todos dizem "interrupção": há "constrangimentos", "rotura"…
 AVISO_AGUA = (r"interrupcao no abastecimento|^rotura|^intervencao na rede de abastecimento|reparacao d[aeo]s? roturas?|manutencao no reservatorio|"
-              r"\b(?:constrangimentos?|perturbac\w+|condicionamentos?|falta|suspensao|cortes?)\b.*\b(?:agua|abastecimento|rede)\b")
+              r"\b(?:constrangimentos?|perturbac\w+|condicionamentos?|falta|suspensao|cortes?)\b.*\b(?:agua|abastecimento|rede)\b|"
+              r"\bagua\b.*\bimpropria|\bnao (?:beber|consumir)\b.*\bagua|restric\w+ .*\bconsumo\b.*\bagua")
 OUTRO_AVISO = r"encerramento|^encerrad|alerta\b.*\b(?:populacao|falsos?|falsas)\b|balc(?:ao|oes)|tolerancia de ponto|tempo severo|esclarecimento|aviso a populacao"
 # Tipos de via e as abreviaturas que os SIMAR usam: "Avª. Luís de Camões" passa a "Avenida Luís de Camões".
 ABREVIATURAS = {"Avenida": r"Av[ªa]?\.?", "Travessa": r"(?:Tv|Trav)\.?", "Largo": r"Lg\.?", "Praceta": r"Pct[ªa]?\.?",
@@ -250,17 +251,42 @@ def periodos_do_aviso(titulo, texto, publicado):
 def separar_atualizacao(titulo, texto, publicado):
     """Separa a atualização do aviso original: os SIMAR escrevem-na no topo, antes de uma linha como "***".
 
-    Devolve (atualização ou None, texto original).
+    Devolve (atualização ou None, texto original, o que se mostra). Sem separador não se sabe onde acaba: só o
+    primeiro parágrafo conta para as horas, mas mostra-se o texto todo, para não esconder nenhuma advertência.
     """
     linhas = texto.split("\n")
     anunciada = "atualizacao" in limpar(titulo + "\n" + linhas[0])
     for i, linha in enumerate(linhas):
         if i and re.fullmatch(r"\W*[*_–—-]{3,}\W*", linha.strip()):
             nova, original = "\n".join(linhas[:i]).strip(), "\n".join(linhas[i + 1:])
-            return (nova, original) if anunciada or periodos(original, publicado) else (None, texto)
+            return (nova, original, nova) if anunciada or periodos(original, publicado) else (None, texto, None)
     if limpar(linhas[0]).startswith("atualizacao") and len(linhas) > 2:
-        return "\n".join(linhas[:2]), "\n".join(linhas[2:])
-    return None, texto
+        return "\n".join(linhas[:2]), "\n".join(linhas[2:]), texto
+    return None, texto, texto if anunciada else None
+
+
+def ler_consumo(nova, texto):
+    """Procura advertências sobre beber a água. Devolve (frases ou None, se é a água da rede).
+
+    Os SIMAR avisam muitas vezes que a água dos autotanques não é potável. Isso mostra-se, mas não quer dizer que
+    a da torneira também não o seja.
+    """
+    frases = [f.strip() for f in re.split(r"(?<=[.!?])\s+|\n", texto) if f.strip()]
+    beber = r"\bconsumo\b|\bconsum(?:ir|am?|id[ao]s?)\b|\bbeb(?:er|am?|id[ao])\b|potavel|\bferv"
+    achadas, rede, autotanque = [], False, False
+    for frase in frases:
+        t = limpar(frase)
+        autotanque = autotanque or bool(re.search(r"autotanque|cisterna", t))
+        if re.search(r"impropri", t) or (re.search(beber, t) and re.search(r"\bnao\b|\bevit|interdi|proib|\bferv", t)):
+            if re.search(r"\bja (?:pode|nao|e)\b|volt\w+ a (?:ser|poder|estar)|levantad|nao (?:ha|existe)", t):
+                continue
+            achadas += [frase] if frase not in achadas else []
+            rede = rede or not autotanque or bool(re.search(r"torneira|\brede\b|permanece|continua|mantem|ainda", t))
+    levantada = re.search(rf"(?:\bja (?:pode|nao|e)\b|volt\w+ a (?:ser|poder|estar))[^.\n]*(?:{beber})|levantad[^.\n]*(?:{beber})|(?:{beber})[^.\n]*levantad",
+                          limpar(nova or texto))
+    if rede and levantada:
+        return None, False
+    return " ".join(achadas) or None, rede
 
 
 def aplicar_atualizacao(nova, lidos, modificado):
@@ -400,7 +426,7 @@ def ler_aviso_agua(aviso):
     texto = re.split(r"\nEstamos a trabalhar, todos os dias", texto)[0]
     publicado = datetime.fromisoformat(aviso["date"]).replace(tzinfo=LISBOA)
     modificado = datetime.fromisoformat(aviso.get("modified") or aviso["date"]).replace(tzinfo=LISBOA)
-    nova, original = separar_atualizacao(titulo, texto, publicado)
+    nova, original, mostrar = separar_atualizacao(titulo, texto, publicado)
     lidos, diferentes = periodos_do_aviso(titulo, original, publicado)
     prolongado, aberto_ate = False, None
     data = datetime.fromisoformat
@@ -408,17 +434,21 @@ def ler_aviso_agua(aviso):
         velhos = [q for q in lidos if data(p["inicio"]) < data(q["fim"]) and data(q["inicio"]) < data(p["fim"])]
         prolongado = prolongado or any(data(p["fim"]) > data(q["fim"]) for q in velhos)
         lidos, diferentes = sorted([q for q in lidos if q not in velhos] + [p], key=lambda q: data(q["inicio"])), False
-    ruas, zonas, concluido = ruas_em(texto), zonas_do_aviso(titulo, texto), esta_concluido(nova or texto)
+    ruas, zonas, concluido = ruas_em(texto), zonas_do_aviso(titulo, texto), esta_concluido(mostrar or texto)
+    consumo, da_rede = ler_consumo(nova, titulo + "\n" + texto)
     horarios = horarios_das_ruas(original, publicado, lidos)
     if nova and not concluido and not prolongado:
         prolongado, aberto_ate = aplicar_atualizacao(nova, lidos, modificado)
+    # A água pode voltar e continuar a não se poder beber. A restrição vale até ser levantada, no máximo uma semana
+    # depois da última alteração ou do fim do corte.
+    restricao_ate = (max([modificado] + [data(p["fim"]) for p in lidos]) + timedelta(days=7)).isoformat() if da_rede else None
     return {
         "id": aviso["id"], "corte": "interrupcao no abastecimento" in limpar(titulo), "titulo": titulo,
         "link": aviso["link"], "publicado": publicado.isoformat(), "modificado": aviso.get("modified"),
         "zonas": zonas, "periodos": lidos, "horas_diferentes": diferentes,
         "ruas": ruas, "horarios": so_destas(ruas, horarios),
         "locais": so_destas(ruas, locais_das_ruas(texto, zonas)), "texto": texto,
-        "concluido": concluido, "atualizacao": nova, "prolongado": prolongado, "aberto_ate": aberto_ate,
+        "concluido": concluido, "atualizacao": mostrar, "consumo": consumo, "restricao_ate": restricao_ate, "prolongado": prolongado, "aberto_ate": aberto_ate,
     }
 
 
@@ -426,7 +456,9 @@ def ler_programados(avisos, agora):
     """Escolhe os avisos programados que ainda não acabaram."""
     programados = []
     for lido in filter(None, map(ler_aviso_agua, avisos)):
-        if lido["periodos"]:
+        if lido["restricao_ate"] and datetime.fromisoformat(lido["restricao_ate"]) > agora:
+            pass  # mesmo com o corte acabado
+        elif lido["periodos"]:
             if max(datetime.fromisoformat(f) for f in [p["fim"] for p in lido["periodos"]] + [lido["aberto_ate"]] if f) < agora:
                 continue
         elif agora - datetime.fromisoformat(lido["publicado"]) > timedelta(days=7 if lido["corte"] else 3):
@@ -543,7 +575,8 @@ def com_campos(**campos):
 def aviso_coerente(a):
     """As ruas de "horarios" e "locais" existem, e os horários apontam para períodos do aviso."""
     horarios, locais = a.get("horarios", {}), a.get("locais", {})
-    return (ou_nada(e_data)(a.get("aberto_ate")) and ou_nada(e_texto)(a.get("atualizacao"))
+    return (ou_nada(e_data)(a.get("aberto_ate")) and ou_nada(e_data)(a.get("restricao_ate")) and ou_nada(e_texto)(a.get("consumo"))
+            and ou_nada(e_texto)(a.get("atualizacao"))
             and isinstance(horarios, dict) and isinstance(locais, dict) and {*horarios, *locais} <= set(a["ruas"])
             and all(v and lista_de(lambda i: e_numero(i) and 0 <= i < len(a["periodos"]))(v) for v in horarios.values())
             and all(v and lista_de(e_texto)(v) for v in locais.values()))

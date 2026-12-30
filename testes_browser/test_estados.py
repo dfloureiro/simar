@@ -91,6 +91,10 @@ CENARIOS = {
        for n, q in enumerate(("rua a", "a", "Tv. 1", "Rua B", "julio borba", "rua"))},
     "prolongado": ("", dados(avisos=[aviso(1, ["Unhos"], -20, -2, ruas=["Rua Nova"], prolongado=True, aberto_ate=daqui_a(10), atualizacao="ATUALIZAÇÃO\nA obra continua. " + "Há autotanques em vários locais. " * 20 + "\nEsta água não pode ser utilizada para consumo humano.")]),
                    [], [aviso(1, ["Unhos"], -20, -2, prolongado=True, aberto_ate=daqui_a(10))], ESCREVER_RUA % "nova"),
+    "consumo": ("", dados(avisos=[aviso(1, ["Unhos"], -5, 2, concluido=True, ruas=["Rua Nova"], consumo="A água permanece imprópria.", restricao_ate=daqui_a(90))]), [], [], ESCREVER_RUA % "nova"),
+    "consumo_e_avaria": ("", dados([avaria("Bucelas")], [aviso(1, ["Unhos"], -9, -5, concluido=True, consumo="A água permanece imprópria.", restricao_ate=daqui_a(90))]), [], [], ""),
+    "consumo_noutra_zona": ("zona=Bucelas", dados(avisos=[aviso(1, ["Unhos"], -9, -5, concluido=True, consumo="A água permanece imprópria.", restricao_ate=daqui_a(90))]), [], [], ""),
+    "consumo_autotanque": ("", dados(avisos=[aviso(1, ["Unhos"], 30, 34, consumo="Esta água não é potável.")]), [], [], ""),
     "prolongado_antes_da_hora": ("", dados(avisos=[aviso(1, ["Unhos"], -20, 2, prolongado=True, aberto_ate=daqui_a(10))]), [], [], ""),
     "prolongado_e_avaria": ("", dados([avaria("Bucelas")], [aviso(1, ["Unhos"], -20, -2, prolongado=True, aberto_ate=daqui_a(10))]), [], [], ""),
     "prolongado_ja_passou": ("", dados(avisos=[aviso(1, ["Unhos"], -40, -30, prolongado=True, aberto_ate=daqui_a(-1))]), [],
@@ -266,6 +270,19 @@ class Estados(unittest.TestCase):
         self.confirmar("prolongado_e_avaria", "corte", "Corte de água", "Há também uma intervenção prolongada")
         self.assertIn("A intervenção foi prolongada", self.confirmar("prolongado_ja_passou", "ok")["historico"])
         self.confirmar("possivel_falta_prolongada", "duvida", "Intervenção prolongada", "ainda não confirmaram")
+
+    def test_consumo(self):
+        v = self.confirmar("consumo", "duvida", "Atenção ao consumo da água", "pode não ser própria para beber")
+        self.assertNotIn("Corte de água", v["resumo"])
+        self.assertIn("A água permanece imprópria.", v["programados"])
+        self.assertIn("o abastecimento já voltou", v["programados"])
+        self.assertIn("já terminou, mas leia o aviso", v["ruaResultado"])
+        self.assertEqual(v["mapa"]["Camarate, Unhos e Apelação"], "programado")
+        self.confirmar("consumo_e_avaria", "corte", "Corte de água", "pode não ser própria para beber")
+        self.assertNotIn("beber", self.confirmar("consumo_noutra_zona", "ok")["resumo"])
+        v = self.confirmar("consumo_autotanque", "ok", "Próximo corte programado")
+        self.assertNotIn("beber", v["resumo"])
+        self.assertIn("Água dos autotanques:", v["programados"])
 
     def test_horas_por_confirmar(self):
         v = self.confirmar("horas_incertas", "corte", "Horas por confirmar")

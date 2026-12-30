@@ -315,6 +315,12 @@
     "Há também uma intervenção prolongada, por confirmar.": "There is also extended work, not yet confirmed as finished.",
     "Já passou a hora anunciada.": "The announced end time has passed.",
     "Intervenção prolongada {0}": "Work extended {0}",
+    "A água da rede pode não ser própria para beber. Leia o aviso.": "Tap water may not be safe to drink. Read the notice.",
+    "Atenção ao consumo da água {0}": "Drinking water warning {0}",
+    "Os SIMAR informam que o abastecimento já voltou.": "SIMAR report that the supply is back.",
+    "Consumo da água:": "Drinking the water (in Portuguese):",
+    "Água dos autotanques:": "Water from tankers (in Portuguese):",
+    "já terminou, mas leia o aviso antes de beber a água": "finished, but read the notice before drinking the water",
     "Onde vive?": "Where do you live?",
     "A carregar…": "Loading…",
     "Partilhar": "Share",
@@ -589,15 +595,17 @@
   function emAberto(a) {
     return !!a.aberto_ate && new Date(a.aberto_ate) > Date.now() && a.periodos.some(function (p) { return new Date(p.inicio) <= Date.now(); });
   }
+  // Os SIMAR disseram que a água da rede não se deve beber. Vale mesmo com o corte acabado.
+  function comRestricao(a) { return !!a.restricao_ate && new Date(a.restricao_ate) > Date.now(); }
   function aDecorrer(a) {
-    return a.periodos.some(function (p) { return new Date(p.inicio) <= Date.now() && new Date(p.fim) > Date.now(); });
+    return !a.concluido && a.periodos.some(function (p) { return new Date(p.inicio) <= Date.now() && new Date(p.fim) > Date.now(); });
   }
   // A hora anunciada já passou e os SIMAR não disseram que a água voltou: não é um corte confirmado, nem "sem cortes".
   function porConfirmar(a) { return emAberto(a) && !aDecorrer(a); }
   // "Constrangimentos" e "perturbações" não são cortes confirmados.
   function eCorte(a) { return a.corte !== false; }
   function porAcabar(a) {
-    return !a.concluido && (!a.periodos.length || emAberto(a) || a.periodos.some(function (p) { return new Date(p.fim) > Date.now(); }));
+    return comRestricao(a) || !a.concluido && (!a.periodos.length || emAberto(a) || a.periodos.some(function (p) { return new Date(p.fim) > Date.now(); }));
   }
   // "em Loures", "na Pontinha", "no concelho de Odivelas"
   function onde(v) {
@@ -681,7 +689,7 @@
       var sel = v === "f:" + nome || zonas.indexOf(v) >= 0;
       c.setAttribute("class", estado);
       c.setAttribute("aria-pressed", sel);
-      c.setAttribute("aria-label", freguesia(nome) + (estado === "corte" ? ": " + t("Corte a decorrer") : estado ? ": " + (programados.filter(toca).some(function (a) { return eCorte(a) && !porConfirmar(a); }) ? t("Corte programado") : t("Possível falta de água")) : ""));
+      c.setAttribute("aria-label", freguesia(nome) + (estado === "corte" ? ": " + t("Corte a decorrer") : estado ? ": " + (programados.filter(toca).some(function (a) { return eCorte(a) && !porConfirmar(a) && proximoPeriodo(a); }) ? t("Corte programado") : t("Possível falta de água")) : ""));
       if (sel) contorno = c.getAttribute("d");
     });
     if (v.slice(0, 2) === "c:") contorno = document.querySelector('#mapa [data-c="' + v.slice(2) + '"]').getAttribute("d");
@@ -690,6 +698,7 @@
 
   // O primeiro período que ainda não acabou. Um aviso pode ter vários dias, e alguns já terem passado.
   function proximoPeriodo(a) {
+    if (a.concluido) return undefined;
     return a.periodos.filter(function (p) { return new Date(p.fim) > Date.now(); })
       .sort(function (x, y) { return new Date(x.inicio) - new Date(y.inicio); })[0];
   }
@@ -711,7 +720,7 @@
     var todosProg = dados.programados.avisos.filter(porAcabar).sort(porProximo);
     var cortes = dados.ativos.cortes.filter(function (c) { return interessa(c.zonas, sel); });
     var programados = todosProg.filter(function (a) { return interessa(a.zonas, sel); });
-    var emCurso = programados.filter(aDecorrer), agora = emCurso.filter(eCorte), talvez = emCurso.filter(function (a) { return !eCorte(a); }), porVoltar = programados.filter(porConfirmar), semData = programados.filter(function (a) { return !a.periodos.length; }), porLer = dados.ativos.por_ler;
+    var emCurso = programados.filter(aDecorrer), agora = emCurso.filter(eCorte), talvez = emCurso.filter(function (a) { return !eCorte(a); }), porVoltar = programados.filter(porConfirmar), semData = programados.filter(function (a) { return !a.periodos.length && !a.concluido && !comRestricao(a); }), porLer = dados.ativos.por_ler;
     var velho = minutos(dados.ativos.verificado) > MAX_IDADE_MIN || minutos(dados.programados.verificado) > MAX_IDADE_MIN;
     var todos = cortes.concat(agora), n = todos.length, linhas = [], proximo = null;
 
@@ -721,6 +730,8 @@
       else if (avisos.some(function (a) { return a.prolongado; })) linhas.push(t("A intervenção foi prolongada."));
       if (avisos.some(function (a) { return a.horas_diferentes; })) linhas.push(t("Horas por confirmar: o título e o texto do aviso não dizem o mesmo."));
     }
+    var consumo = programados.some(comRestricao);
+    if (consumo) linhas.push(t("A água da rede pode não ser própria para beber. Leia o aviso."));
     if (n) {
       var fins = cortes.map(function (c) { return c.fim_previsto; }).concat(agora.map(fimAtual));
       var ultimo = fins.every(Boolean) ? fins.sort(function (a, b) { return new Date(a) - new Date(b); }).pop() : null;
@@ -735,9 +746,9 @@
       if (semLocal) mostrarEstado("duvida", t("Há um corte sem localidade identificada"), [t("Veja o aviso para saber se o afeta.")].concat(linhas));
       else mostrarEstado("corte", n === 1 ? t("Corte de água {0}", em) : t("{0} cortes de água {1}", n, em), linhas);
     } else if (velho) {
-      mostrarEstado("duvida", t("Sem confirmação recente"), [t("Não consigo ler os avisos há mais de uma hora. Confirme com os SIMAR pelo {0}.", TELEFONE)]);
+      mostrarEstado("duvida", t("Sem confirmação recente"), [t("Não consigo ler os avisos há mais de uma hora. Confirme com os SIMAR pelo {0}.", TELEFONE)].concat(linhas));
     } else if (porLer.length) {
-      mostrarEstado("duvida", t("Há um aviso que não consegui interpretar"), [t("Leia o texto original na lista.")]);
+      mostrarEstado("duvida", t("Há um aviso que não consegui interpretar"), [t("Leia o texto original na lista.")].concat(linhas));
     } else if (porVoltar.length) {
       linhas.push(t("Já passou a hora anunciada."), t("Os SIMAR ainda não confirmaram que a água voltou."));
       mostrarEstado("duvida", t("Intervenção prolongada {0}", em), linhas);
@@ -758,7 +769,8 @@
       if (semData.length) {
         linhas.unshift(t("Há um aviso, mas não consegui ler a data. Leia-o na lista."));
         mostrarEstado("duvida", t("Possível falta de água {0}", em), linhas);
-      } else mostrarEstado("ok", proximo ? t("Sem cortes a decorrer {0}", em) : t("Sem cortes anunciados {0}", em), linhas);
+      } else if (consumo) mostrarEstado("duvida", t("Atenção ao consumo da água {0}", em), linhas);
+      else mostrarEstado("ok", proximo ? t("Sem cortes a decorrer {0}", em) : t("Sem cortes anunciados {0}", em), linhas);
     }
     var visto = dados.ativos.verificado;
     $("verificado").hidden = false;
@@ -803,7 +815,13 @@
       li.append(el("b", locais.nome));
       if (a.corte === false) li.append(original("span", frase(a.titulo)));
       a.periodos.forEach(function (p) { li.append(el("span", periodo(p))); });
-      if (!a.periodos.length) li.append(el("span", a.corte === false ? t("Publicado {0}", quando(a.publicado)) : t("Não consegui ler a data. Veja o aviso.")));
+      if (!a.periodos.length) li.append(el("span", a.corte === false || a.concluido ? t("Publicado {0}", quando(a.publicado)) : t("Não consegui ler a data. Veja o aviso.")));
+      if (a.concluido) li.append(el("span", t("Os SIMAR informam que o abastecimento já voltou.")));
+      if (a.consumo && (a.atualizacao || "").replace(/\s+/g, " ").indexOf(a.consumo) < 0) {
+        var beber = el("span", (comRestricao(a) ? t("Consumo da água:") : t("Água dos autotanques:")) + " ");
+        beber.append(original("q", a.consumo));
+        li.append(beber);
+      }
       if (a.aberto_ate) li.append(el("span", t("Intervenção prolongada, sem previsão confirmada.")));
       else if (a.prolongado) li.append(el("span", t("A intervenção foi prolongada.")));
       if (a.atualizacao) {
@@ -904,7 +922,7 @@
     var todos = r.aviso.periodos, desta = (r.aviso.horarios || {})[r.nome];
     if (!todos.length) return t("data por confirmar");
     if (todos.length > 1 && !desta) return t("o aviso tem vários horários, veja nele o desta rua");
-    var nota = emAberto(r.aviso) ? t("prolongado, sem previsão confirmada") : r.aviso.horas_diferentes ? t("horas por confirmar") : "";
+    var nota = r.aviso.concluido ? t("já terminou, mas leia o aviso antes de beber a água") : emAberto(r.aviso) ? t("prolongado, sem previsão confirmada") : r.aviso.horas_diferentes ? t("horas por confirmar") : "";
     return (desta ? desta.map(function (i) { return todos[i]; }).filter(Boolean) : todos).map(function (x) { return periodo(x); }).join("; ") + (nota ? " (" + nota + ")" : "");
   }
   function procurarRua() {
