@@ -148,7 +148,7 @@
   .conselhos details { margin: 0; } .conselhos details[open] summary { margin-bottom: 0; }
   .conselhos ul { padding-left: 20px; display: grid; gap: 6px; font-size: 16px; }
 
-  footer { font-size: 14px; color: var(--suave); display: grid; gap: 8px; max-width: 68ch; }
+  footer { font-size: 14px; color: var(--suave); display: grid; gap: 10px; margin-top: 8px; padding-top: 20px; border-top: 1px solid var(--linha); text-wrap: pretty; }
 
   @media (min-width: 820px) {
     /* À esquerda o que é fixo, à direita o que muda. A última linha absorve a diferença de altura das colunas. */
@@ -159,7 +159,10 @@
     .ajuda { grid-column: 1; grid-row: 3; }
     .listas { display: grid; gap: 24px; align-content: start; grid-column: 2; grid-row: 2 / 4; }
     .listas > section, .ajuda { margin-top: 0; }
-    footer { grid-column: 1 / -1; margin-top: 12px; }
+    /* As mesmas duas colunas da página: o aviso à esquerda, o resto à direita. */
+    footer { grid-column: 1 / -1; grid-template-columns: subgrid; column-gap: 32px; align-content: start; margin-top: 8px; padding-top: 24px; }
+    footer p { grid-column: 2; }
+    footer p:first-child { grid-column: 1; grid-row: 1 / span 3; }
     .estado h2 { font-size: 38px; }
   }
   .lado { display: grid; gap: 16px; }
