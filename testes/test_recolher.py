@@ -248,7 +248,7 @@ class Recolha(unittest.TestCase):
             self.assertEqual(len(d["programados"]["avisos"]), na_pagina, (dia, hora))
             self.assertEqual(len(self.programados()), 1)
         guardado = self.programados()[0]
-        self.assertEqual(set(guardado), {"id", "corte", "titulo", "link", "publicado", "zonas", "ruas", "periodos", "concluido"})
+        self.assertEqual(set(guardado), {"id", "corte", "titulo", "link", "publicado", "modificado", "zonas", "ruas", "periodos", "concluido"})
         self.assertEqual((guardado["zonas"], guardado["ruas"]), (["Unhos"], ["Rua Nova", "Rua Velha"]))
 
     def test_programado_ja_acabado_na_primeira_vez(self):
@@ -317,6 +317,42 @@ class Recolha(unittest.TestCase):
             r.juntar_publicados(pasta, self.site)
         self.assertEqual([(p["id"], p["titulo"]) for p in self.programados()], [(1, um[0]["titulo"]), (2, um[0]["titulo"])])
         self.assertEqual(self.historico(), [])
+
+    def test_juntar_escolhe_a_versao_mais_recente(self):
+        texto = "Entre as 9h e as {}h de dia 9 de janeiro"
+        def versao(fim, modificado):
+            return r.atualizar_programados([], [dict(aviso(self.TITULO + "UNHOS", texto.format(fim)), modified=modificado)])
+        antiga, nova = versao(12, "2027-01-02T10:00:00"), versao(18, "2027-01-03T10:00:00")
+        for guardado, publicado, fim in ((antiga, nova, "18:00"), (nova, antiga, "18:00")):
+            r.gravar(self.site / "programados.json", guardado)
+            with tempfile.TemporaryDirectory() as pasta:
+                r.gravar(Path(pasta) / "programados.json", publicado)
+                r.juntar_publicados(Path(pasta), self.site)
+            self.assertEqual([p["periodos"][0]["fim"][11:16] for p in self.programados()], [fim])
+
+    def test_dados_publicados_invalidos_sao_ignorados(self):
+        self.correr(pagina(""), 0)
+        bons = (self.site / "dados.json").read_bytes()
+        with tempfile.TemporaryDirectory() as pasta:
+            for mau in ("<html>200 mas não é JSON</html>", "[]", "{}", '{"ativos": {}, "programados": {}}', '{"ativos": null}'):
+                (Path(pasta) / "dados.json").write_text(mau, "utf-8")
+                r.juntar_publicados(Path(pasta), self.site)
+                self.assertEqual((self.site / "dados.json").read_bytes(), bons, mau)
+
+    def test_validar_antes_de_publicar(self):
+        self.assertEqual(r.problemas(self.site), ["falta o dados.json"])
+        self.correr(pagina(corte("A", "29-12-2026 às 13h")), 0)
+        self.assertEqual(r.problemas(self.site), [])
+        (self.site / "calendario" / "en" / "unhos.ics").unlink()
+        self.assertEqual(r.problemas(self.site), ["faltam calendários"])
+        self.correr(pagina(""), 15)
+        for ficheiro, mau in (("historico", "{"), ("historico", '[{"zona": "A"}]'), ("programados", "[1]"), ("dados", "[]")):
+            caminho = self.site / f"{ficheiro}.json"
+            antes = caminho.read_text("utf-8") if caminho.exists() else "[]"
+            caminho.write_text(mau, "utf-8")
+            self.assertEqual(len(r.problemas(self.site)), 1, (ficheiro, mau))
+            caminho.write_text(antes, "utf-8")
+        self.assertEqual(r.problemas(self.site), [])
 
     def test_alerta_de_avisos_por_interpretar(self):
         def alerta(dia, hora, texto="Formato novo"):

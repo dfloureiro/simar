@@ -18,7 +18,7 @@ from zoneinfo import ZoneInfo
 
 SIMAR = "https://www.simar-louresodivelas.pt"
 URL_ATIVOS = SIMAR + "/index.php/roturas-com-texto"
-URL_AVISOS = SIMAR + "/wp-json/wp/v2/posts?per_page=50&_fields=id,date,title,link,content"
+URL_AVISOS = SIMAR + "/wp-json/wp/v2/posts?per_page=50&_fields=id,date,modified,title,link,content"
 SITE = Path(__file__).resolve().parent / "site"
 LISBOA = ZoneInfo("Europe/Lisbon")
 
@@ -235,7 +235,7 @@ def ler_aviso_agua(aviso):
     publicado = datetime.fromisoformat(aviso["date"]).replace(tzinfo=LISBOA)
     return {
         "id": aviso["id"], "corte": "interrupcao no abastecimento" in limpar(titulo), "titulo": titulo,
-        "link": aviso["link"], "publicado": publicado.isoformat(),
+        "link": aviso["link"], "publicado": publicado.isoformat(), "modificado": aviso.get("modified"),
         "zonas": zonas_em(titulo + "\n" + texto), "periodos": periodos(titulo + "\n" + texto, publicado),
         "ruas": ruas_em(texto), "texto": texto,
         "concluido": bool(re.search(r"totalmente restabelecido|trabalhos estao concluidos", limpar(texto))),
@@ -255,7 +255,7 @@ def ler_programados(avisos, agora):
     return sorted(programados, key=lambda p: p["periodos"][0]["inicio"] if p["periodos"] else p["publicado"])
 
 
-CAMPOS_GUARDADOS = ("id", "corte", "titulo", "link", "publicado", "zonas", "ruas", "periodos", "concluido")
+CAMPOS_GUARDADOS = ("id", "corte", "titulo", "link", "publicado", "modificado", "zonas", "ruas", "periodos", "concluido")
 
 
 def atualizar_programados(guardados, avisos):
@@ -336,8 +336,47 @@ def juntar_historico(guardado, publicado):
     return juntos + publicado[len(guardado):]
 
 
+def dados_validos(dados):
+    """Diz se um dados.json tem a forma que a recolha e a página esperam."""
+    return (isinstance(dados, dict)
+            and all(isinstance(dados.get(fonte), dict) and {"verificado", "erro", lista} <= set(dados[fonte])
+                    and isinstance(dados[fonte][lista], list)
+                    for fonte, lista in (("ativos", "cortes"), ("programados", "avisos"))))
+
+
+def problemas(site=SITE):
+    """Lista o que impede o site de ser publicado. Vazia se estiver tudo bem."""
+    maus = []
+    for nome, valido in (("dados", dados_validos),
+                         ("historico", lambda h: isinstance(h, list) and all("visto_primeiro" in r and r.get("previsoes") for r in h)),
+                         ("programados", lambda p: isinstance(p, list) and all(r.get("periodos") for r in p))):
+        caminho = site / f"{nome}.json"
+        try:
+            if not valido(json.loads(caminho.read_text("utf-8"))):
+                maus.append(f"{nome}.json não tem a forma esperada")
+        except FileNotFoundError:
+            if nome == "dados":  # os históricos só existem depois do primeiro corte
+                maus.append("falta o dados.json")
+        except (OSError, ValueError, AttributeError, TypeError) as erro:
+            maus.append(f"{nome}.json inválido: {erro}")
+    if not maus:
+        ficheiros = json.loads((site / "dados.json").read_text("utf-8")).get("calendarios") or {}
+        if not ficheiros or not all((site / "calendario" / pasta / f).exists() for f in ficheiros.values() for pasta in ("", "en")):
+            maus.append("faltam calendários")
+    return maus
+
+
 def juntar_publicados(pasta, site=SITE):
     """Junta aos ficheiros do repositório os que foram descarregados do site para `pasta`."""
+    try:
+        dados = json.loads((pasta / "dados.json").read_text("utf-8"))
+    except (OSError, ValueError):
+        dados = None
+    if dados_validos(dados):
+        gravar(site / "dados.json", dados)
+    else:
+        print("::warning::O dados.json publicado não existe ou é inválido: ignorado")
+
     def ler(caminho):
         try:
             dados = json.loads(caminho.read_text("utf-8"))
@@ -351,10 +390,13 @@ def juntar_publicados(pasta, site=SITE):
         gravar(site / "historico.json", juntos)
         print("::notice::Histórico recuperado do site publicado")
     programados = ler_json(site / "programados.json", [])
-    conhecidos = {p["id"] for p in programados}
-    novos = [p for p in ler(pasta / "programados.json") if p["id"] not in conhecidos]
-    if novos:
-        gravar(site / "programados.json", sorted(programados + novos, key=lambda g: (datetime.fromisoformat(g["periodos"][0]["inicio"]), g["id"])))
+    por_id = {p["id"]: p for p in programados}
+    for p in ler(pasta / "programados.json"):
+        # Um aviso já conhecido só se troca se os SIMAR o tiverem alterado depois.
+        if p["id"] not in por_id or (p.get("modificado") or "") > (por_id[p["id"]].get("modificado") or ""):
+            por_id[p["id"]] = p
+    if list(por_id.values()) != programados:
+        gravar(site / "programados.json", sorted(por_id.values(), key=lambda g: (datetime.fromisoformat(g["periodos"][0]["inicio"]), g["id"])))
         print("::notice::Cortes programados recuperados do site publicado")
 
 
@@ -512,6 +554,11 @@ if __name__ == "__main__":
         if alertar:
             print(f"::error::Há avisos por interpretar há mais de uma hora: {atuais['ativos']['por_ler']}")
         sys.exit(1 if paradas or alertar else 0)
+    if sys.argv[1:] == ["--validar"]:  # antes de guardar e publicar
+        maus = problemas()
+        for mau in maus:
+            print(f"::error::{mau}. O site fica como estava.")
+        sys.exit(1 if maus else 0)
     if sys.argv[1:2] == ["--juntar"]:  # usado no início da tarefa do GitHub
         juntar_publicados(Path(sys.argv[2]))
         sys.exit(0)

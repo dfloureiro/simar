@@ -17,8 +17,10 @@ import unittest
 from datetime import datetime, timedelta, timezone
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 SITE = Path(__file__).resolve().parent.parent / "site"
+LISBOA = ZoneInfo("Europe/Lisbon")
 LINK = "https://www.simar-louresodivelas.pt/index.php/arquivo/1"
 CHROME = next(filter(None, map(shutil.which, ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser"))),
               "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
@@ -66,6 +68,9 @@ CENARIOS = {
     "por_interpretar": ("", dados(por_ler=["Texto <b>estranho</b>"]), [], [], ""),
     "programado_a_decorrer": ("", dados(avisos=[aviso(1, ["Unhos"], -1, 2)]), [], [], ""),
     "programado_futuro": ("", dados(avisos=[aviso(1, ["Unhos"], 30, 34)]), [], [], ""),
+    "proximo_entre_varios": ("", dados(avisos=[  # A: ontem e daqui a 4 dias; B: daqui a 2 dias
+        aviso(1, ["Unhos"], -30, -26, periodos=[{"inicio": daqui_a(-30), "fim": daqui_a(-26)}, {"inicio": daqui_a(96), "fim": daqui_a(100)}]),
+        aviso(2, ["Bucelas"], 48, 52)]), [], [], ""),
     "possivel_falta": ("", dados(avisos=[aviso(1, ["Unhos"], -1, 2, corte=False)]), [], [], ""),
     "sem_historicos": ("", dados([avaria("Unhos")]), None, None, ""),
     "sem_dados": ("", None, None, None, ""),
@@ -181,6 +186,10 @@ class Estados(unittest.TestCase):
         self.confirmar("programado_a_decorrer", "corte", "Corte de água")
         v = self.confirmar("programado_futuro", "ok", "Sem cortes a decorrer", "Próximo corte programado")
         self.assertEqual(v["mapa"]["Camarate, Unhos e Apelação"], "programado")
+        v = self.confirmar("proximo_entre_varios", "ok")
+        dia = (datetime.now(LISBOA) + timedelta(hours=48)).day
+        self.assertRegex(v["resumo"], rf"Próximo corte programado: \w+, {dia} de")
+        self.assertLess(v["programados"].index("Bucelas"), v["programados"].index("Unhos"))
         v = self.confirmar("possivel_falta", "duvida", "Possível falta de água")
         self.assertEqual(v["mapa"]["Camarate, Unhos e Apelação"], "programado")
 

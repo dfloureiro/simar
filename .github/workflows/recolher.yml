@@ -42,12 +42,14 @@ jobs:
           for f in dados historico programados; do
             curl -sf "${{ steps.pages.outputs.base_url }}/$f.json?$GITHUB_RUN_ID" -o "$RUNNER_TEMP/publicado/$f.json" || rm -f "$RUNNER_TEMP/publicado/$f.json"
           done
-          [ ! -f "$RUNNER_TEMP/publicado/dados.json" ] || cp "$RUNNER_TEMP/publicado/dados.json" site/dados.json
           python recolher.py --juntar "$RUNNER_TEMP/publicado"
       - name: Recolher
         id: recolher
         run: python recolher.py
         continue-on-error: true
+      - name: Validar
+        # Com dados estragados não se guarda nem se publica nada: fica no ar a versão anterior.
+        run: python recolher.py --validar
       - name: Guardar o histórico
         run: |
           # Um de cada vez: com os dois juntos, se um faltasse o git não guardava nenhum.

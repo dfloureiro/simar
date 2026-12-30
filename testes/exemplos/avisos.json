@@ -1,0 +1,557 @@
+[
+ {
+  "aviso": {
+   "id": 50167,
+   "date": "2026-12-11T09:28:06",
+   "modified": "2026-12-17T13:04:59",
+   "link": "https://www.simar-louresodivelas.pt/index.php/arquivo/50167",
+   "title": {
+    "rendered": "INTERRUPÇÃO NO ABASTECIMENTO DE ÁGUA- FRIELAS"
+   },
+   "content": {
+    "rendered": "\t\t<div data-elementor-type=\"wp-post\" data-elementor-id=\"50167\" class=\"elementor elementor-50167\">\n\t\t\t\t\t\t<section class=\"elementor-section elementor-top-section elementor-element elementor-element-0f3a6b3 elementor-section-boxed elementor-section-height-default elementor-section-height-default\" data-id=\"0f3a6b3\" data-element_type=\"section\">\n\t\t\t\t\t\t<div class=\"elementor-container elementor-column-gap-default\">\n\t\t\t\t\t<div class=\"aux-parallax-section elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-e796502\" data-id=\"e796502\" data-element_type=\"column\">\n\t\t\t<div class=\"elementor-widget-wrap elementor-element-populated\">\n\t\t\t\t\t\t<div class=\"elementor-element elementor-element-93bb39b elementor-widget elementor-widget-text-editor\" data-id=\"93bb39b\" data-element_type=\"widget\" data-widget_type=\"text-editor.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<p><strong>DATA E HORÁRIO:</strong> ENTRE AS 10H E AS 20H DE DIA 14 DE DEZEMBRO E AS 10H E AS 15H DE DIA 15 DE DEZEMBRO.</p><p><strong>FREGUESIA:</strong> SANTO ANTÓNIO DOS CAVALEIROS E FRIELAS</p><p><strong>MOTIVO:</strong> TRABALHOS DE MANUTENÇÃO NA REDE DE ABASTECIMENTO DE ÁGUA</p><p> </p><p><strong>ZONAS ABRANGIDAS EM FRIELAS:</strong></p><ul><li><strong>Bairro da Lameiras</strong> &#8211; Rua Cidade da Covilhã, Rua Cidade de Braga nº1, Rua Cidade de Santarém, Lote 32, Rua Cidade de Loures (números pares e Lote 40) e Rua das Lameiras (exceto supermercado Mercadona).<br /><br /></li><li><strong>Urbanização Industrial de Frielas</strong> &#8211; Rua Cidade de Beja, Rua Cidade de Évora, Rua Cidade de Faro e Rua Cidade de Lisboa nº 51, 51A e 51B.</li></ul><p>Estamos a trabalhar, todos os dias, para melhorar as condições de abastecimento de água nos concelhos de Loures e Odivelas.</p><p>Apelamos à compreensão de todos e lamentamos, desde já, os transtornos causados pela situação assinalada.</p>\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t</div>\n\t\t\t\t\t</div>\n\t\t</section>\n\t\t\t\t</div>\n\t\t",
+    "protected": false
+   }
+  },
+  "esperado": {
+   "assunto": "agua",
+   "corte": true,
+   "concluido": false,
+   "zonas": [
+    "Frielas",
+    "Santo António dos Cavaleiros"
+   ],
+   "periodos": [
+    [
+     "2026-12-14T10:00:00+00:00",
+     "2026-12-14T20:00:00+00:00"
+    ],
+    [
+     "2026-12-15T10:00:00+00:00",
+     "2026-12-15T15:00:00+00:00"
+    ]
+   ],
+   "quantas_ruas": 9,
+   "primeira_rua": "Rua Cidade da Covilhã"
+  }
+ },
+ {
+  "aviso": {
+   "id": 50364,
+   "date": "2026-12-15T11:33:46",
+   "modified": "2026-12-21T16:07:58",
+   "link": "https://www.simar-louresodivelas.pt/index.php/arquivo/50364",
+   "title": {
+    "rendered": "INTERRUPÇÃO NO ABASTECIMENTO DE ÁGUA | SERRA DA LUZ &#8211; PONTINHA"
+   },
+   "content": {
+    "rendered": "\t\t<div data-elementor-type=\"wp-post\" data-elementor-id=\"50364\" class=\"elementor elementor-50364\">\n\t\t\t\t\t\t<section class=\"elementor-section elementor-top-section elementor-element elementor-element-0f3a6b3 elementor-section-boxed elementor-section-height-default elementor-section-height-default\" data-id=\"0f3a6b3\" data-element_type=\"section\">\n\t\t\t\t\t\t<div class=\"elementor-container elementor-column-gap-default\">\n\t\t\t\t\t<div class=\"aux-parallax-section elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-e796502\" data-id=\"e796502\" data-element_type=\"column\">\n\t\t\t<div class=\"elementor-widget-wrap elementor-element-populated\">\n\t\t\t\t\t\t<div class=\"elementor-element elementor-element-93bb39b elementor-widget elementor-widget-text-editor\" data-id=\"93bb39b\" data-element_type=\"widget\" data-widget_type=\"text-editor.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<p><strong>DATA E HORÁRIO:</strong> ENTRE AS 9H E AS 17H DE DIA 17 DE DEZEMBRO (QUINTA-FEIRA).</p><p><strong>FREGUESIA:</strong> PONTINHA</p><p><strong>MOTIVO:</strong> TRABALHOS DE MANUTENÇÃO NA REDE COMUNICADOS PELA EPAL.</p><p><strong>ZONAS ABRANGIDAS:</strong> RUA DOM AFONSO HENRIQUES – SERRA DA LUZ.</p><p>Estamos a trabalhar, todos os dias, para melhorar as condições de abastecimento de água nos concelhos de Loures e Odivelas.</p><p>Apelamos à compreensão de todos e lamentamos, desde já, os transtornos causados pela situação assinalada.</p>\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t</div>\n\t\t\t\t\t</div>\n\t\t</section>\n\t\t\t\t</div>\n\t\t",
+    "protected": false
+   }
+  },
+  "esperado": {
+   "assunto": "agua",
+   "corte": true,
+   "concluido": false,
+   "zonas": [
+    "Pontinha"
+   ],
+   "periodos": [
+    [
+     "2026-12-17T09:00:00+00:00",
+     "2026-12-17T17:00:00+00:00"
+    ]
+   ],
+   "quantas_ruas": 1,
+   "primeira_rua": "RUA DOM AFONSO HENRIQUES"
+  }
+ },
+ {
+  "aviso": {
+   "id": 49608,
+   "date": "2026-11-30T15:01:47",
+   "modified": "2026-12-04T08:56:20",
+   "link": "https://www.simar-louresodivelas.pt/index.php/arquivo/49608",
+   "title": {
+    "rendered": "INTERRUPÇÃO NO ABASTECIMENTO DE ÁGUA- ODIVELAS, PÓVOA DE STO. ADRIÃO E OLIVAL BASTO"
+   },
+   "content": {
+    "rendered": "\t\t<div data-elementor-type=\"wp-post\" data-elementor-id=\"49608\" class=\"elementor elementor-49608\">\n\t\t\t\t\t\t<section class=\"elementor-section elementor-top-section elementor-element elementor-element-0f3a6b3 elementor-section-boxed elementor-section-height-default elementor-section-height-default\" data-id=\"0f3a6b3\" data-element_type=\"section\">\n\t\t\t\t\t\t<div class=\"elementor-container elementor-column-gap-default\">\n\t\t\t\t\t<div class=\"aux-parallax-section elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-e796502\" data-id=\"e796502\" data-element_type=\"column\">\n\t\t\t<div class=\"elementor-widget-wrap elementor-element-populated\">\n\t\t\t\t\t\t<div class=\"elementor-element elementor-element-93bb39b elementor-widget elementor-widget-text-editor\" data-id=\"93bb39b\" data-element_type=\"widget\" data-widget_type=\"text-editor.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<p><strong>DATA E HORÁRIO:</strong> ENTRE AS 7H E AS 18H DE DIA 3 DE DEZEMBRO (QUINTAFEIRA).</p><p><strong>FREGUESIAS:</strong> ODIVELAS; PÓVOA DE SANTO ADRIÃO E OLIVAL BASTO</p><p><strong>MOTIVO:</strong> TRABALHOS DE MANUTENÇÃO NA REDE DE ABASTECIMENTO DE ÁGUA</p><p> </p><p><strong>ZONAS ABRANGIDAS NA FREGUESIA DE ODIVELAS:</strong></p><ul><li><strong>Odivelas:</strong> Rua José Duarte Lexim, Rua Heróis de Chaimite, Rua Norberto Oliveira, Praceta António José da Silva.</li><li><strong>Urbanização da Codivel:</strong> Praceta Camilo Pessanha, Rua Álvaro de Campos, nº 15 e 17.</li></ul><p> </p><p><strong>ZONAS ABRANGIDAS NA FREGUESIA DE PÓVOA DE SANTO ADRIÃO E OLIVAL BASTO:</strong></p><ul><li><strong>Olival Basto:</strong> Rua Marechal Humberto Delgado nº 2,4,6 e 8, Rua Diu, Rua de Angola, Rua Ilha da Madeira, Rua de Timor, Rua Damão, Rua de Moçambique, Praceta Sidónio Muralha, Rua Pedro Álvares Cabral, Largo José Afonso, Praceta de Goa, Rua Macau, Rua Manuel Ferreira, Avenida das Forças Armadas, Praceta Maria Lamas, Rua de Cabo Verde, Rua dos Açores, Rua de São Tomé e Príncipe, Rua da Guiné, Rua Presidente Samora Machel.</li><li><strong>Póvoa de Santo Adrião:</strong> Rua Júlio Borba, Rua General Alves Roçadas nº 8 e 13.</li></ul><p> </p><p>Estamos a trabalhar, todos os dias, para melhorar as condições de abastecimento de água nos concelhos de Loures e Odivelas.</p><p>Apelamos à compreensão de todos e lamentamos, desde já, os transtornos causados pela situação assinalada.</p>\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t</div>\n\t\t\t\t\t</div>\n\t\t</section>\n\t\t\t\t</div>\n\t\t",
+    "protected": false
+   }
+  },
+  "esperado": {
+   "assunto": "agua",
+   "corte": true,
+   "concluido": false,
+   "zonas": [
+    "Odivelas",
+    "Olival Basto",
+    "Póvoa de Santo Adrião"
+   ],
+   "periodos": [
+    [
+     "2026-12-03T07:00:00+00:00",
+     "2026-12-03T18:00:00+00:00"
+    ]
+   ],
+   "quantas_ruas": 28,
+   "primeira_rua": "Rua José Duarte Lexim"
+  }
+ },
+ {
+  "aviso": {
+   "id": 46530,
+   "date": "2026-09-07T13:56:58",
+   "modified": "2026-09-11T22:36:47",
+   "link": "https://www.simar-louresodivelas.pt/index.php/arquivo/46530",
+   "title": {
+    "rendered": "INTERRUPÇÃO NO ABASTECIMENTO DE ÁGUA ENTRE AS 9H E AS 21H DE DIA 10 DE SETEMBRO (QUINTA-FEIRA) &#8211; RAMADA E ODIVELAS"
+   },
+   "content": {
+    "rendered": "\t\t<div data-elementor-type=\"wp-post\" data-elementor-id=\"46530\" class=\"elementor elementor-46530\">\n\t\t\t\t\t\t<section class=\"elementor-section elementor-top-section elementor-element elementor-element-3ac70bdb elementor-section-boxed elementor-section-height-default elementor-section-height-default\" data-id=\"3ac70bdb\" data-element_type=\"section\">\n\t\t\t\t\t\t<div class=\"elementor-container elementor-column-gap-default\">\n\t\t\t\t\t<div class=\"aux-parallax-section elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-7061d828\" data-id=\"7061d828\" data-element_type=\"column\">\n\t\t\t<div class=\"elementor-widget-wrap elementor-element-populated\">\n\t\t\t\t\t\t<div class=\"elementor-element elementor-element-1d2b5246 elementor-widget elementor-widget-text-editor\" data-id=\"1d2b5246\" data-element_type=\"widget\" data-widget_type=\"text-editor.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<p>Na sequência de realização de trabalhos na rede de abastecimento de água, na Ramada, informamos que:</p><p><strong>O ABASTECIMENTO DE ÁGUA SERÁ INTERROMPIDO, PREVISIVELMENTE, ENTRE AS 9H E AS 21H, NO DIA 10 DE SETEMBRO, NOS SEGUINTES LOCAIS:</strong></p><p><strong>FREGUESIA DA RAMADA:</strong></p><ul><li><strong>BAIRRO DOS PEDERNAIS</strong>: Rua da Caiada (LT D 57, LT D 58, LT D 61).</li><li><strong>BONS DIAS</strong>: Praceta Francisco A. Taborda, Rua Alves da Cunha, Rua Mário Viegas, Praceta Ivone Silva, Rua Palmira Bastos, Rua João Villaret (Nº1C, Nº4ª, Nº7, Nº 9, Nº12, Nº14, Nº18) e Praceta João Villaret.</li><li><strong>CASALINHO DO OUTEIRO</strong>: Rua Casalinho do Outeiro (nº2 VV Alvito).</li><li><strong>PEDERNAIS</strong>: Rua Alfredo Ruas (Nºs 2,4 e 6).</li><li>RAMADA: Rua Aura Abranches, Praceta Augusto Rosa, Travessa Palmira Bastos, Rua Torcato Jorge, Rua Nascimento Fernandes, Escadinhas José Carlos dos Santos, Rua Ivone Silva, Praceta Rogério Paulo, Rua Maria Matos, Rua Estevão Amarante, Rua António Sousa Bastos, Praceta Terra da Mina e Rua Comandante Sacadura Cabral</li><li><strong>SERRA DA AMOREIRA</strong>: Rua da Solidariedade (LT 13) e Praceta da Concórdia.</li><li><strong>TERRAS DA MINA</strong>: Rua Vasco Santana.</li></ul><p><strong>FREGUESIA DE ODIVELAS:</strong></p><ul><li><strong>CASAL DO CHAPIM</strong>: Praceta Pêro Escobar, Praceta Nuno Tristão, Praceta Diogo Gomes, Rua Cristóvão Colombo, Praça da Ordem de Cristo, Rua João de Santarém, Rua D. Tristão Vaz Teixeira, Praceta Diogo de Teive, Rua D. João de Castro, Rua Bartolomeu Perestrelo, Praceta 25 de Agosto, Rua Diogo de Silves, Rua Dr. Francisco de Almeida, Praceta Paulo Gama e Praceta Gonçalves Zarco.</li><li><strong>ODIVELAS</strong>: Praceta João Paiva, Rua Almada Negreiros, Rua Tony de Matos, Praceta David Mourão Ferreira, Travessa do Pomarinho e Rua do Pomarinho.</li><li><strong>QUINTA NOVA</strong>: Rua Artur Bual, Rua Soares dos Reis, Rua Alfredo Keil, Rua Abel Manta e Rua Vieira da Silva.</li><li><strong>RIBEIRADA</strong>: Rua Beatriz Costa, Rua Laura Alves, Rua Vasco Santana, Avenida Amália Rodrigues e Largo Artur Semedo.</li></ul><p>Estamos a trabalhar, todos os dias, para melhorar as condições de abastecimento de água nos concelhos de Loures e Odivelas.</p><p>Apelamos à compreensão de todos e lamentamos, desde já, os transtornos causados.</p>\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t</div>\n\t\t\t\t\t</div>\n\t\t</section>\n\t\t\t\t</div>\n\t\t",
+    "protected": false
+   }
+  },
+  "esperado": {
+   "assunto": "agua",
+   "corte": true,
+   "concluido": false,
+   "zonas": [
+    "Odivelas",
+    "Ramada"
+   ],
+   "periodos": [
+    [
+     "2026-09-10T09:00:00+01:00",
+     "2026-09-10T21:00:00+01:00"
+    ]
+   ],
+   "quantas_ruas": 56,
+   "primeira_rua": "Rua da Caiada"
+  }
+ },
+ {
+  "aviso": {
+   "id": 44686,
+   "date": "2026-07-06T07:30:00",
+   "modified": "2026-07-09T15:58:32",
+   "link": "https://www.simar-louresodivelas.pt/index.php/arquivo/44686",
+   "title": {
+    "rendered": "INTERRUPÇÃO NO ABASTECIMENTO DE ÁGUA ENTRE AS 8H30 E AS 18H DE DIA 8 DE JULHO (QUARTA-FEIRA) &#8211; VALE GRANDE, PONTINHA"
+   },
+   "content": {
+    "rendered": "\t\t<div data-elementor-type=\"wp-post\" data-elementor-id=\"44686\" class=\"elementor elementor-44686\">\n\t\t\t\t\t\t<section class=\"elementor-section elementor-top-section elementor-element elementor-element-140c88cf elementor-section-boxed elementor-section-height-default elementor-section-height-default\" data-id=\"140c88cf\" data-element_type=\"section\">\n\t\t\t\t\t\t<div class=\"elementor-container elementor-column-gap-default\">\n\t\t\t\t\t<div class=\"aux-parallax-section elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-a82060a\" data-id=\"a82060a\" data-element_type=\"column\">\n\t\t\t<div class=\"elementor-widget-wrap elementor-element-populated\">\n\t\t\t\t\t\t<div class=\"elementor-element elementor-element-2f25ee69 elementor-widget elementor-widget-text-editor\" data-id=\"2f25ee69\" data-element_type=\"widget\" data-widget_type=\"text-editor.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<p>ATUALIZAÇÃO 08-07-2026 16H00 :</p><p>Informamos que os trabalhos estão concluídos e o abastecimento de água totalmente restabelecido.</p><p>Agradecemos a compreensão de todos. Foram desenvolvidos todos os esforços para concluir os trabalhos no mais curto espaço de tempo possível.</p><p>______________________________________________________________________________________________________________</p><p>Na sequência de realização de trabalhos de manutenção do Hidropressor de Vale Grande, informamos que:</p><p><strong>O ABASTECIMENTO DE ÁGUA SERÁ INTERROMPIDO, PREVISIVELMENTE, </strong><strong>ENTRE AS 8H30 E AS 18H, NO DIA 8 DE JULHO, NOS SEGUINTES LOCAIS:</strong></p><p>Rua Cidade de Lamego, Avenida do Vale Grande, Rua Cidade de Santarém, Rua Cidade de Leiria, Rua de São Pedro (LT31, 86, LT87 e LT138), Rua de São Domingos (LT168, LT169, LT170, LT175 e LT176), Rua Cidade de Loures (LT360, LT463, LT464 e LT465), Rua Cidade de Alcobaça, Rua de São Martinho (LT53, LT113, LT114, LT115, LT116, LT116A, LT117, LT118, LT119, LT154, LT156 e LT349), Rua Cidade de Aveiro, Rua Cidade de Odivelas, Rua Cidade da Figueira da Foz, Rua de São José e Rua Cidade de Castelo Branco (LT354, LT368, LT373 e LT376).</p><p>Estamos a trabalhar, todos os dias, para melhorar as condições de abastecimento de água nos concelhos de Loures e Odivelas.</p><p>Apelamos à compreensão de todos e lamentamos, desde já, os transtornos causados.</p>\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t</div>\n\t\t\t\t\t</div>\n\t\t</section>\n\t\t\t\t</div>\n\t\t",
+    "protected": false
+   }
+  },
+  "esperado": {
+   "assunto": "agua",
+   "corte": true,
+   "concluido": true,
+   "zonas": [
+    "Pontinha"
+   ],
+   "periodos": [
+    [
+     "2026-07-08T08:30:00+01:00",
+     "2026-07-08T18:00:00+01:00"
+    ]
+   ],
+   "quantas_ruas": 14,
+   "primeira_rua": "Rua Cidade de Lamego"
+  }
+ },
+ {
+  "aviso": {
+   "id": 44303,
+   "date": "2026-06-23T16:47:10",
+   "modified": "2026-06-25T08:20:47",
+   "link": "https://www.simar-louresodivelas.pt/index.php/arquivo/44303",
+   "title": {
+    "rendered": "CONSTRANGIMENTOS NO ABASTECIMENTO DE ÁGUA | DA 1H ÀS 6H DO DIA 24 DE JUNHO &#8211; CATUJAL, QUINTA DA FONTE – APELAÇÃO E UNHOS"
+   },
+   "content": {
+    "rendered": "\t\t<div data-elementor-type=\"wp-post\" data-elementor-id=\"44303\" class=\"elementor elementor-44303\">\n\t\t\t\t\t\t<section class=\"elementor-section elementor-top-section elementor-element elementor-element-1a0e9d7e elementor-section-boxed elementor-section-height-default elementor-section-height-default\" data-id=\"1a0e9d7e\" data-element_type=\"section\">\n\t\t\t\t\t\t<div class=\"elementor-container elementor-column-gap-default\">\n\t\t\t\t\t<div class=\"aux-parallax-section elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-44a047f9\" data-id=\"44a047f9\" data-element_type=\"column\">\n\t\t\t<div class=\"elementor-widget-wrap elementor-element-populated\">\n\t\t\t\t\t\t<div class=\"elementor-element elementor-element-396e4b62 elementor-widget elementor-widget-text-editor\" data-id=\"396e4b62\" data-element_type=\"widget\" data-widget_type=\"text-editor.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<p>Devido a intervenção na rede de abastecimento pela EPAL, prevêem-se perturbações no abastecimento de água entre a 1h e as 6h do dia 24 de junho, no Catujal, Quinta da Fonte – Apelação e Unhos.<br /><br />Na zona alta do Catujal e Parcela 6, poderá ser interrompido o abastecimento de água até mais tarde.<br /><br />Apesar de ser uma situação alheia aos SIMAR, estamos a acompanhar os trabalhos para que decorrem no mais curto espaço de tempo possível.<br /><br />Agradecemos desde já a compreensão.</p>\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t</div>\n\t\t\t\t\t</div>\n\t\t</section>\n\t\t\t\t</div>\n\t\t",
+    "protected": false
+   }
+  },
+  "esperado": {
+   "assunto": "agua",
+   "corte": false,
+   "concluido": false,
+   "zonas": [
+    "Apelação",
+    "Unhos"
+   ],
+   "periodos": [
+    [
+     "2026-06-24T01:00:00+01:00",
+     "2026-06-24T06:00:00+01:00"
+    ]
+   ],
+   "quantas_ruas": 0,
+   "primeira_rua": null
+  }
+ },
+ {
+  "aviso": {
+   "id": 42064,
+   "date": "2026-04-27T07:01:43",
+   "modified": "2026-04-30T08:59:33",
+   "link": "https://www.simar-louresodivelas.pt/index.php/arquivo/42064",
+   "title": {
+    "rendered": "INTERRUPÇÃO NO ABASTECIMENTO DE ÁGUA DIA 29 E 30 DE ABRIL &#8211; SERRA DA AMOREIRA-  RAMADA"
+   },
+   "content": {
+    "rendered": "\t\t<div data-elementor-type=\"wp-post\" data-elementor-id=\"42064\" class=\"elementor elementor-42064\">\n\t\t\t\t\t\t<section class=\"elementor-section elementor-top-section elementor-element elementor-element-0f3a6b3 elementor-section-boxed elementor-section-height-default elementor-section-height-default\" data-id=\"0f3a6b3\" data-element_type=\"section\">\n\t\t\t\t\t\t<div class=\"elementor-container elementor-column-gap-default\">\n\t\t\t\t\t<div class=\"aux-parallax-section elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-e796502\" data-id=\"e796502\" data-element_type=\"column\">\n\t\t\t<div class=\"elementor-widget-wrap elementor-element-populated\">\n\t\t\t\t\t\t<div class=\"elementor-element elementor-element-93bb39b elementor-widget__width-initial elementor-widget elementor-widget-text-editor\" data-id=\"93bb39b\" data-element_type=\"widget\" data-widget_type=\"text-editor.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<p>Na sequência de realização de trabalhos na rede de abastecimento de água na Rua do Poder Local, na Ramada, informamos que:</p>\n<p><strong>O ABASTECIMENTO DE ÁGUA SERÁ INTERROMPIDO, NOS SEGUINTES HORÁRIOS E LOCAIS:</strong></p>\n<ul>\n<li><strong>29 DE ABRIL, ENTRE AS 8H E AS 13H:</strong> Largo da Amoreira.</li>\n<li><strong>29 DE ABRIL, ENTRE AS 13H E AS 18H:</strong> Rua Adriano Correia de Oliveira.</li>\n<li><strong>30 DE ABRIL, ENTRE AS 8H E AS 13H:</strong> Rua 25 de Abril LT3, LT4, LT5, LT7, LT8, LT9, LT9A, LT10, LT10B e Rua do Poder Local Nº5.</li>\n<li><strong>30 DE ABRIL, ENTRE AS 8H E AS 20H:</strong> Rua Almirante Gago Coutinho Nºs 30/31, 42, 44, 46, 50, 52A, LT29, LT32, LT33, LT34.</li>\n</ul>\n<p>Estamos a trabalhar, todos os dias, para melhorar as condições de abastecimento de água nos concelhos de Loures e Odivelas.</p>\n<p>Apelamos à compreensão de todos e lamentamos, desde já, os transtornos causados.</p>\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t</div>\n\t\t\t\t\t</div>\n\t\t</section>\n\t\t\t\t</div>\n\t\t",
+    "protected": false
+   }
+  },
+  "esperado": {
+   "assunto": "agua",
+   "corte": true,
+   "concluido": false,
+   "zonas": [
+    "Ramada"
+   ],
+   "periodos": [
+    [
+     "2026-04-29T08:00:00+01:00",
+     "2026-04-29T13:00:00+01:00"
+    ],
+    [
+     "2026-04-29T13:00:00+01:00",
+     "2026-04-29T18:00:00+01:00"
+    ],
+    [
+     "2026-04-30T08:00:00+01:00",
+     "2026-04-30T13:00:00+01:00"
+    ],
+    [
+     "2026-04-30T08:00:00+01:00",
+     "2026-04-30T20:00:00+01:00"
+    ]
+   ],
+   "quantas_ruas": 5,
+   "primeira_rua": "Rua do Poder Local"
+  }
+ },
+ {
+  "aviso": {
+   "id": 39682,
+   "date": "2026-02-07T15:42:10",
+   "modified": "2026-02-13T16:03:03",
+   "link": "https://www.simar-louresodivelas.pt/index.php/arquivo/39682",
+   "title": {
+    "rendered": "ROTURA NA REDE DE ABASTECIMENTO DE ÁGUA &#8211; RUA CIDADE DE BRAGA | FRIELAS"
+   },
+   "content": {
+    "rendered": "\t\t<div data-elementor-type=\"wp-post\" data-elementor-id=\"39682\" class=\"elementor elementor-39682\">\n\t\t\t\t\t\t<section class=\"elementor-section elementor-top-section elementor-element elementor-element-0f3a6b3 elementor-section-boxed elementor-section-height-default elementor-section-height-default\" data-id=\"0f3a6b3\" data-element_type=\"section\">\n\t\t\t\t\t\t<div class=\"elementor-container elementor-column-gap-default\">\n\t\t\t\t\t<div class=\"aux-parallax-section elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-e796502\" data-id=\"e796502\" data-element_type=\"column\">\n\t\t\t<div class=\"elementor-widget-wrap elementor-element-populated\">\n\t\t\t\t\t\t<div class=\"elementor-element elementor-element-93bb39b elementor-widget elementor-widget-text-editor\" data-id=\"93bb39b\" data-element_type=\"widget\" data-widget_type=\"text-editor.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<p>Devido a um desabamento de terras, ocorreu uma rotura na rede de abastecimento de água, na Rua Cidade de Braga (Bairro das Lameiras), em Frielas, Loures.</p><p>Estamos a desenvolver todos os esforços para normalizar a situação no mais curto espaço de tempo possível.</p><p>Agradecemos a compreensão de todos.</p>\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t</div>\n\t\t\t\t\t</div>\n\t\t</section>\n\t\t\t\t</div>\n\t\t",
+    "protected": false
+   }
+  },
+  "esperado": {
+   "assunto": "agua",
+   "corte": false,
+   "concluido": false,
+   "zonas": [
+    "Frielas"
+   ],
+   "periodos": [],
+   "quantas_ruas": 1,
+   "primeira_rua": "Rua Cidade de Braga"
+  }
+ },
+ {
+  "aviso": {
+   "id": 37833,
+   "date": "2025-12-12T09:32:48",
+   "modified": "2025-12-17T10:00:46",
+   "link": "https://www.simar-louresodivelas.pt/index.php/arquivo/37833",
+   "title": {
+    "rendered": "Interrupção no abastecimento de água das 8h às 18h30 do dia 16 de dezembro  &#8211; Arneiro, São Julião do Tojal"
+   },
+   "content": {
+    "rendered": "\t\t<div data-elementor-type=\"wp-post\" data-elementor-id=\"37833\" class=\"elementor elementor-37833\">\n\t\t\t\t\t\t<section class=\"elementor-section elementor-top-section elementor-element elementor-element-0f3a6b3 elementor-section-boxed elementor-section-height-default elementor-section-height-default\" data-id=\"0f3a6b3\" data-element_type=\"section\">\n\t\t\t\t\t\t<div class=\"elementor-container elementor-column-gap-default\">\n\t\t\t\t\t<div class=\"aux-parallax-section elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-e796502\" data-id=\"e796502\" data-element_type=\"column\">\n\t\t\t<div class=\"elementor-widget-wrap elementor-element-populated\">\n\t\t\t\t\t\t<div class=\"elementor-element elementor-element-93bb39b elementor-widget elementor-widget-text-editor\" data-id=\"93bb39b\" data-element_type=\"widget\" data-widget_type=\"text-editor.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<p>Na sequência de realização de trabalhos na rede de abastecimento de água, informamos:</p><p><strong>O ABASTECIMENTO DE ÁGUA SERÁ INTERROMPIDO, PREVISIVELMENTE, ENTRE AS 8H E AS 18H30 DIA 16 DE DEZEMBRO DE 2025, NOS DEGUINTES LOCAIS:</strong></p><ul><li>Rua Cidade de Oslo</li><li>Rua Cidade de Madrid</li><li>Rua Cidade de Paris</li><li>Rua Cidade de Bruxelas</li><li>Rua Cidade de Lisboa</li><li>Rua Cidade de Viena</li><li>Rua Cidade de Amsterdão</li><li>Praceta Cidade de Roma</li><li>Praceta Cidade de Londres</li></ul><p>Estamos a trabalhar, todos os dias, para melhorar as condições de abastecimento de água nos concelhos de Loures e Odivelas.</p><p>Apelamos à compreensão de todos e lamentamos os transtornos causados.</p>\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t</div>\n\t\t\t\t\t</div>\n\t\t</section>\n\t\t\t\t</div>\n\t\t",
+    "protected": false
+   }
+  },
+  "esperado": {
+   "assunto": "agua",
+   "corte": true,
+   "concluido": false,
+   "zonas": [
+    "São Julião do Tojal"
+   ],
+   "periodos": [
+    [
+     "2025-12-16T08:00:00+00:00",
+     "2025-12-16T18:30:00+00:00"
+    ]
+   ],
+   "quantas_ruas": 9,
+   "primeira_rua": "Rua Cidade de Oslo"
+  }
+ },
+ {
+  "aviso": {
+   "id": 36308,
+   "date": "2025-10-30T15:19:00",
+   "modified": "2025-11-04T14:21:04",
+   "link": "https://www.simar-louresodivelas.pt/index.php/arquivo/36308",
+   "title": {
+    "rendered": "Interrupção no abastecimento de água das 10h do dia 3 de novembro, às 02h do dia 4 de novembro &#8211; Loures, Ramada e Caneças"
+   },
+   "content": {
+    "rendered": "\t\t<div data-elementor-type=\"wp-post\" data-elementor-id=\"36308\" class=\"elementor elementor-36308\">\n\t\t\t\t\t\t<section class=\"elementor-section elementor-top-section elementor-element elementor-element-0f3a6b3 elementor-section-boxed elementor-section-height-default elementor-section-height-default\" data-id=\"0f3a6b3\" data-element_type=\"section\">\n\t\t\t\t\t\t<div class=\"elementor-container elementor-column-gap-default\">\n\t\t\t\t\t<div class=\"aux-parallax-section elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-e796502\" data-id=\"e796502\" data-element_type=\"column\">\n\t\t\t<div class=\"elementor-widget-wrap elementor-element-populated\">\n\t\t\t\t\t\t<div class=\"elementor-element elementor-element-93bb39b elementor-widget elementor-widget-text-editor\" data-id=\"93bb39b\" data-element_type=\"widget\" data-widget_type=\"text-editor.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<p>Para conclusão dos trabalhos iniciados no dia 23 de outubro e que tiveram continuidade no dia 29 de outubro, com o objetivo de substituição integral das tubagens da casa de manobras das instalações de abastecimento dos Bons Dias Zona Baixa, informamos:</p><p><strong>1. O ABASTECIMENTO DE ÁGUA SERÁ INTERROMPIDO, PREVISIVELMENTE, ENTRE AS 10H DO DIA 3 DE NOVEMBRO E AS 2H DO DIA 4 DE NOVEMBRO DE 2025. PODERÃO OCORRER PERTURBAÇÕES (COMO PRESSÃO BAIXA OU INTERMITENTE) NAS HORAS SEGUINTES.</strong></p><p>Esta obra planeada trará benefícios na melhoria do abastecimento de água aos clientes que dependem destas instalações.</p><p> </p><p><strong> LOCAIS ABRANGIDOS NA FREGUESIA DE LOURES:</strong></p><p><strong>MONTEMOR –</strong> Rua Santa Catarina, Rua Alto da Carrasqueira, Rua Casal da Mata, Travessa de Santa Catarina, Largo da Laje, Rua das Antas, Rua da Escola Primária, Rua da Caneja, Rua da Carrasqueira, Rua do Casal das Figueiras, Travessa Dário Cannas, Estrada do Ceirão, Rua Progresso, Rua Eng.º Carlos Santos, Rua dos Rouxinóis, Rua do Campo Desportivo, Rua da Ermida, Rua Sociedade Recreativa Beneficência Montemorense, Beco Eng.º Carlos Santos; Rua Major Rosa Bastos; Largo da Boa Vontade; Azinhaga da Caneja, Largo da Saudade, Beco Particular ao Pombal, Rua do Olival, Rua da Belavista, Rua Olivença e Bairro do Contador.</p><p> </p><p><strong>LOCAIS ABRANGIDOS NA FREGUESIA DA RAMADA:</strong></p><p><strong>BAIRRO DE SÃO JORGE –</strong> Rua Barbosa du Bocage, Rua Cesário Verde, Rua Alves Redol, Rua Alexandre Herculano e Rua Eça de Queiróz.</p><p><strong>BAIRRO DO BORRAGEIRO &#8211;</strong> Travessa do Duque, Rua Boavista, Rua da Boa Esperança, Rua da Eira, Escadinha do Borrageiro, Travessa de Santo António e Rua da Boa Vontade.</p><p> </p><p><strong>LOCAIS ABRANGIDOS NA FREGUESIA DE CANEÇAS:</strong></p><p>Estrada de Montemor (Nºs pares do 56 até ao 68, Nºs Ímpares do 37 até ao 45), Casal de Santo António, Quinta do Pinhal, Lote 2, Vivenda Quinta da Eira, Vivenda Martins, Lote 20, Lote 22, Lote 25, Lote 31, Vivenda Martins e Vivenda das Oliveiras.</p><p> </p><p>Estamos a trabalhar, todos os dias, para melhorar as condições de abastecimento de água nos concelhos de Loures e Odivelas.</p><p>Apelamos à compreensão de todos e lamentamos os transtornos causados.</p>\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t</div>\n\t\t\t\t\t</div>\n\t\t</section>\n\t\t\t\t</div>\n\t\t",
+    "protected": false
+   }
+  },
+  "esperado": {
+   "assunto": "agua",
+   "corte": true,
+   "concluido": false,
+   "zonas": [
+    "Loures",
+    "Caneças",
+    "Ramada"
+   ],
+   "periodos": [
+    [
+     "2025-11-03T10:00:00+00:00",
+     "2025-11-04T02:00:00+00:00"
+    ]
+   ],
+   "quantas_ruas": 38,
+   "primeira_rua": "Rua Santa Catarina"
+  }
+ },
+ {
+  "aviso": {
+   "id": 34434,
+   "date": "2025-09-08T13:08:14",
+   "modified": "2025-09-14T21:21:17",
+   "link": "https://www.simar-louresodivelas.pt/index.php/arquivo/34434",
+   "title": {
+    "rendered": "Interrupção no abastecimento de água das 09h às 17h, no dia 13 de setembro (sábado)- Santo António dos Cavaleiros e Loures"
+   },
+   "content": {
+    "rendered": "\t\t<div data-elementor-type=\"wp-post\" data-elementor-id=\"34434\" class=\"elementor elementor-34434\">\n\t\t\t\t\t\t<section class=\"elementor-section elementor-top-section elementor-element elementor-element-0f3a6b3 elementor-section-boxed elementor-section-height-default elementor-section-height-default\" data-id=\"0f3a6b3\" data-element_type=\"section\">\n\t\t\t\t\t\t<div class=\"elementor-container elementor-column-gap-default\">\n\t\t\t\t\t<div class=\"aux-parallax-section elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-e796502\" data-id=\"e796502\" data-element_type=\"column\">\n\t\t\t<div class=\"elementor-widget-wrap elementor-element-populated\">\n\t\t\t\t\t\t<div class=\"elementor-element elementor-element-93bb39b elementor-widget elementor-widget-text-editor\" data-id=\"93bb39b\" data-element_type=\"widget\" data-widget_type=\"text-editor.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<p>Na sequência de realização de trabalhos na rede de abastecimento de água, previsivelmente, <strong>entre as 9h e as 17h, no dia 13 de setembro</strong>, informamos:</p><p><strong>O ABASTECIMENTO DE ÁGUA SERÁ INTERROMPIDO NOS SEGUINTES LOCAIS: </strong></p><p><strong>Quinta do Conventinho:</strong></p><ul><li>Rua Bernardino António Gomes;</li><li>Rua D. João de Castro;</li><li>Rua Carlos Ribeiro;</li><li>Rua Manuel Valadares;</li><li>Rua Rómulo de Carvalho;</li><li>Rua Correia da Serra;</li><li>Rua José Anastácio da Cunha;</li><li>Rua Sebastião e Silva.</li></ul><p><strong>Cidade Nova:</strong></p><ul><li>Avª. Luís de Camões nº60 (LT91).</li></ul><p><strong>Mealhada:</strong></p><ul><li>Rua Vieira da Silva do nº23 ao nº53.</li></ul><p>Estamos a trabalhar, todos os dias, para melhorar as condições de abastecimento de água nos concelhos de Loures e Odivelas.</p><p>Apelamos à compreensão de todos e lamentamos os transtornos causados. </p>\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t</div>\n\t\t\t\t\t</div>\n\t\t</section>\n\t\t\t\t<section class=\"elementor-section elementor-top-section elementor-element elementor-element-32a6ec4 elementor-section-boxed elementor-section-height-default elementor-section-height-default\" data-id=\"32a6ec4\" data-element_type=\"section\">\n\t\t\t\t\t\t<div class=\"elementor-container elementor-column-gap-default\">\n\t\t\t\t\t<div class=\"aux-parallax-section elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-1aff278\" data-id=\"1aff278\" data-element_type=\"column\">\n\t\t\t<div class=\"elementor-widget-wrap elementor-element-populated\">\n\t\t\t\t\t\t<section class=\"elementor-section elementor-inner-section elementor-element elementor-element-a966593 elementor-section-boxed elementor-section-height-default elementor-section-height-default\" data-id=\"a966593\" data-element_type=\"section\">\n\t\t\t\t\t\t<div class=\"elementor-container elementor-column-gap-default\">\n\t\t\t\t\t<div class=\"aux-parallax-section elementor-column elementor-col-50 elementor-inner-column elementor-element elementor-element-29e17b5\" data-id=\"29e17b5\" data-element_type=\"column\">\n\t\t\t<div class=\"elementor-widget-wrap\">\n\t\t\t\t\t\t\t</div>\n\t\t</div>\n\t\t\t\t<div class=\"aux-parallax-section elementor-column elementor-col-50 elementor-inner-column elementor-element elementor-element-8a1d81c\" data-id=\"8a1d81c\" data-element_type=\"column\">\n\t\t\t<div class=\"elementor-widget-wrap\">\n\t\t\t\t\t\t\t</div>\n\t\t</div>\n\t\t\t\t\t</div>\n\t\t</section>\n\t\t\t\t\t</div>\n\t\t</div>\n\t\t\t\t\t</div>\n\t\t</section>\n\t\t\t\t</div>\n\t\t",
+    "protected": false
+   }
+  },
+  "esperado": {
+   "assunto": "agua",
+   "corte": true,
+   "concluido": false,
+   "zonas": [
+    "Loures",
+    "Santo António dos Cavaleiros"
+   ],
+   "periodos": [
+    [
+     "2025-09-13T09:00:00+01:00",
+     "2025-09-13T17:00:00+01:00"
+    ]
+   ],
+   "quantas_ruas": 9,
+   "primeira_rua": "Rua Bernardino António Gomes"
+  }
+ },
+ {
+  "aviso": {
+   "id": 34506,
+   "date": "2025-09-09T18:27:04",
+   "modified": "2025-09-10T08:25:10",
+   "link": "https://www.simar-louresodivelas.pt/index.php/arquivo/34506",
+   "title": {
+    "rendered": "Rotura &#8211; Interrupção no abastecimento  de água"
+   },
+   "content": {
+    "rendered": "\t\t<div data-elementor-type=\"wp-post\" data-elementor-id=\"34506\" class=\"elementor elementor-34506\">\n\t\t\t\t\t\t<section class=\"elementor-section elementor-top-section elementor-element elementor-element-0f3a6b3 elementor-section-boxed elementor-section-height-default elementor-section-height-default\" data-id=\"0f3a6b3\" data-element_type=\"section\">\n\t\t\t\t\t\t<div class=\"elementor-container elementor-column-gap-default\">\n\t\t\t\t\t<div class=\"aux-parallax-section elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-e796502\" data-id=\"e796502\" data-element_type=\"column\">\n\t\t\t<div class=\"elementor-widget-wrap elementor-element-populated\">\n\t\t\t\t\t\t<div class=\"elementor-element elementor-element-93bb39b elementor-widget elementor-widget-text-editor\" data-id=\"93bb39b\" data-element_type=\"widget\" data-widget_type=\"text-editor.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<p>Devido à ocorrência de rotura na rede de abastecimento de água da EPAL, informamos que o abastecimento de água será interrompido, hoje, em Camarate, Unhos, Prior Velho (Qta. Santo António da Serra) e Sacavém (Terraços da Ponte e Courela do Foguete), entre as 22h e a 02h.</p><p>Prevê-se que a partir da 02h seja iniciado o processo de restabelecimento do abastecimento, que poderá decorrer até cerca das 03h.</p><p>Embora seja uma situação alheia aos SIMAR, estamos a acompanhar a situação e agradecemos a compreensão de todos, lamentando os transtornos causados.</p>\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t</div>\n\t\t\t\t\t</div>\n\t\t</section>\n\t\t\t\t</div>\n\t\t",
+    "protected": false
+   }
+  },
+  "esperado": {
+   "assunto": "agua",
+   "corte": true,
+   "concluido": false,
+   "zonas": [
+    "Camarate",
+    "Prior Velho",
+    "Sacavém",
+    "Unhos"
+   ],
+   "periodos": [],
+   "quantas_ruas": 0,
+   "primeira_rua": null
+  }
+ },
+ {
+  "aviso": {
+   "id": 27807,
+   "date": "2025-03-03T12:37:18",
+   "modified": "2025-03-06T10:23:11",
+   "link": "https://www.simar-louresodivelas.pt/index.php/arquivo/27807",
+   "title": {
+    "rendered": "Intervenção na rede pelos SMAS de Sintra &#8211; Interrupção no Abastecimento de Água entre as 10h e as 12h de dia 5 de março (quarta-feira)  &#8211; Bairro da Sete Quintas, Odivelas"
+   },
+   "content": {
+    "rendered": "\t\t<div data-elementor-type=\"wp-post\" data-elementor-id=\"27807\" class=\"elementor elementor-27807\">\n\t\t\t\t\t\t<section class=\"elementor-section elementor-top-section elementor-element elementor-element-df9391e elementor-section-boxed elementor-section-height-default elementor-section-height-default\" data-id=\"df9391e\" data-element_type=\"section\">\n\t\t\t\t\t\t<div class=\"elementor-container elementor-column-gap-default\">\n\t\t\t\t\t<div class=\"aux-parallax-section elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-a1a147e\" data-id=\"a1a147e\" data-element_type=\"column\">\n\t\t\t<div class=\"elementor-widget-wrap elementor-element-populated\">\n\t\t\t\t\t\t<div class=\"elementor-element elementor-element-330863d elementor-widget elementor-widget-text-editor\" data-id=\"330863d\" data-element_type=\"widget\" data-widget_type=\"text-editor.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<p>Os SMAS de SINTRA vão proceder a uma intervenção na rede de abastecimento de água e será necessário interromper o abastecimento de água entre as 10h e as 12h do dia 5 de março (4ª feira), no Bairro das Sete Quintas, em Odivelas.</p>\n<p><br />Embora alheios a esta situação, os SIMAR de Loures e Odivelas agradecem a compreensão para os incómodos causados.</p>\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t</div>\n\t\t\t\t\t</div>\n\t\t</section>\n\t\t\t\t</div>\n\t\t",
+    "protected": false
+   }
+  },
+  "esperado": {
+   "assunto": "agua",
+   "corte": true,
+   "concluido": false,
+   "zonas": [
+    "Odivelas"
+   ],
+   "periodos": [
+    [
+     "2025-03-05T10:00:00+00:00",
+     "2025-03-05T12:00:00+00:00"
+    ]
+   ],
+   "quantas_ruas": 0,
+   "primeira_rua": null
+  }
+ },
+ {
+  "aviso": {
+   "id": 23855,
+   "date": "2024-11-23T13:08:57",
+   "modified": "2024-11-26T16:43:42",
+   "link": "https://www.simar-louresodivelas.pt/index.php/arquivo/23855",
+   "title": {
+    "rendered": "Interrupção no Abastecimento de Água entre as 8h e as 14h, no dia 26 de novembro (terça-feira), em Odivelas e Famões."
+   },
+   "content": {
+    "rendered": "\t\t<div data-elementor-type=\"wp-post\" data-elementor-id=\"23855\" class=\"elementor elementor-23855\">\n\t\t\t\t\t\t<section class=\"elementor-section elementor-top-section elementor-element elementor-element-df9391e elementor-section-boxed elementor-section-height-default elementor-section-height-default\" data-id=\"df9391e\" data-element_type=\"section\">\n\t\t\t\t\t\t<div class=\"elementor-container elementor-column-gap-default\">\n\t\t\t\t\t<div class=\"aux-parallax-section elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-a1a147e\" data-id=\"a1a147e\" data-element_type=\"column\">\n\t\t\t<div class=\"elementor-widget-wrap elementor-element-populated\">\n\t\t\t\t\t\t<div class=\"elementor-element elementor-element-330863d elementor-widget elementor-widget-text-editor\" data-id=\"330863d\" data-element_type=\"widget\" data-widget_type=\"text-editor.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<p>Na sequência da realização de trabalhos na rede de abastecimento de água, informamos que:</p><p>O ABASTECIMENTO DE ÁGUA SERÁ INTERROMPIDO, PREVISIVELMENTE, ENTRE AS 8H E AS 14H, NO DIA 26 DE NOVEMBRO NOS SEGUINTES LOCAIS:</p><p><strong>ODIVELAS</strong>: Rua Gil Vicente, Rua Augusto Gil (números pares do n.º 2 ao n.º 18), Rua Lobito, Rua S. José, Rua Cesário Verde, Rua João das Regras, Rua Duque da Terceira.</p><p><strong>URBANIZAÇÃO COLINAS DO CRUZEIRO</strong>: Av. Magalhães Coutinho, Rua Fernando Namora, Rua Mário Moreira, Travessa Gregório Rodrigues Fernandes, Rua Pulido Valente, Rua João Maria Porto, Av. Reinaldo dos Santos, Praceta Fernando de Almeida, Praceta Manuel Álvares, Praceta Ladislau Patrício, Praceta Aleixo Abreu, Praceta Tiago Augusto de Almeida, Rua Silva Carvalho, Praceta Álvaro António Pinheiro Rodrigues, Rua Cristóvão da Costa, Rua Maria José Cardo, Praça Portugal, Rua Augusto da Cunha Lamas, Rua Antero de Quental, Rua Diogo Guilherme Silva Alves Furtado, Av. das Acácias, Praceta José Maria Bomtempo, Rua Eusébio Leão, Praceta Manuel Nazaré Cordeiro Ferreira, Praceta Francisco Cambournac, Praceta Afonso Dinis Portugal, Rua Rodrigo Paganino, Travessa Augusto da Cunha Lamas, Al. do Porto Pinheiro, Rua Lima Basto, Praceta Bernardino de Almeida.</p><p><strong>POMBAIS</strong>: Rua S. Pedro.</p><p><strong>FAMÕES</strong>: Rua Filipa Vacondeus, Av. das Oliveiras, Av. Dr. António Manuel Silva Marques.</p><p><strong>URBANIZAÇÃO MOINHOS DO CRUZEIRO</strong>: Rua Embaixador Aristides de Sousa Mendes, Praceta dos Girassóis, Av. Dr. Salgado Zenha.</p><p><strong>QUINTA DA RAPOSEIRA</strong>: Av. António dos Santos Rodrigues, Rua Veríssimo Sim Sim.</p><p>Estamos a trabalhar, todos os dias, para melhorar as condições de abastecimento de água nos concelhos de Loures e Odivelas.</p><p>Apelamos à compreensão de todos e lamentamos os transtornos causados.</p>\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t</div>\n\t\t\t\t\t</div>\n\t\t</section>\n\t\t\t\t</div>\n\t\t",
+    "protected": false
+   }
+  },
+  "esperado": {
+   "assunto": "agua",
+   "corte": true,
+   "concluido": false,
+   "zonas": [
+    "Famões",
+    "Odivelas"
+   ],
+   "periodos": [
+    [
+     "2024-11-26T08:00:00+00:00",
+     "2024-11-26T14:00:00+00:00"
+    ]
+   ],
+   "quantas_ruas": 46,
+   "primeira_rua": "Rua Gil Vicente"
+  }
+ },
+ {
+  "aviso": {
+   "id": 19534,
+   "date": "2024-06-26T07:54:54",
+   "modified": "2024-10-29T12:34:51",
+   "link": "https://www.simar-louresodivelas.pt/index.php/arquivo/19534",
+   "title": {
+    "rendered": "Interrupção no Abastecimento de Água | Das 9h às 12h do dia 28 de junho | Guerreiros e Lousa"
+   },
+   "content": {
+    "rendered": "\t\t<div data-elementor-type=\"wp-post\" data-elementor-id=\"19534\" class=\"elementor elementor-19534\">\n\t\t\t\t\t\t<section class=\"elementor-section elementor-top-section elementor-element elementor-element-08efb1a elementor-section-boxed elementor-section-height-default elementor-section-height-default\" data-id=\"08efb1a\" data-element_type=\"section\">\n\t\t\t\t\t\t<div class=\"elementor-container elementor-column-gap-default\">\n\t\t\t\t\t<div class=\"aux-parallax-section elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-7155c4e\" data-id=\"7155c4e\" data-element_type=\"column\">\n\t\t\t<div class=\"elementor-widget-wrap elementor-element-populated\">\n\t\t\t\t\t\t<div class=\"elementor-element elementor-element-e449381 elementor-widget elementor-widget-text-editor\" data-id=\"e449381\" data-element_type=\"widget\" data-widget_type=\"text-editor.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<p>Em sequência da realização de trabalhos de manutenção na rede de abastecimento de água pela EPAL (Empresa Portuguesa das Águas Livres, SA),  informamos:</p><p><br /><strong>O ABASTECIMENTO DE ÁGUA SERÁ INTERROMPIDO, PREVISIVELMENTE, ENTRE AS 9H00 E AS 12H00, DO DIA 28 DE JUNHO DE 2024, NOS SEGUINTES LOCAIS:</strong></p><p><br /><strong>GUERREIROS E MONINHOS:</strong><br />Largo dos Autocarros, Rua das Mouriscas, Beco do Luar, Rua da Peça, Rua Nova; Rua S. Sebastião, Rua da Fonte Velha, Rua da Paz, Rua dos Unidos, Rua Fernando Namora, Rua do Poço, Rua da Padaria, Travessa Santo André, Rua Portela das Maunças, Rua Combatentes do Ultramar, Rua do Sol, Calçada da Azenha, Rua das Hortas, Rua da Bola, Rua Salvador Hermenegildo, Beco dos Unidos, Rua dos Moinhos, Rua dos Depósitos, Rua Maria da Conceição Silva e Rua Casal dos Pomares.</p><p><br /><strong>PONTE DE LOUSA E TORRE DOS TROTES:</strong><br />Beco do Poço, Rua Maria Etelvina Estácio Batista, Rua das Flores, Rua da Estrada Velha, Rua Principal, Largo Marechal Carmona, Estrada de Santa Eulália, Rua Angola, Rua das Fontelas, Rua Combatentes do Ultramar, Rua Joaquim Caetano Dias, Rua António da Silva Capela, Ponto do Infesto, Rua das Lavadeiras, Rua do Parque, Rua do Rossio, Rua das Irinhas, Travessa do Parque, Azinhaga da Torre, Rua do Silval, Travessa Maria Etelvina Estácio Batista e Rua das Ruivas.</p><p>Estamos a trabalhar, todos os dias, para melhorar as condições de abastecimento de água nos concelhos de Loures e Odivelas.</p><p><br />Apelamos à compreensão de todos e lamentamos os transtornos causados.</p><p> </p>\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t</div>\n\t\t\t\t\t</div>\n\t\t</section>\n\t\t\t\t</div>\n\t\t",
+    "protected": false
+   }
+  },
+  "esperado": {
+   "assunto": "agua",
+   "corte": true,
+   "concluido": false,
+   "zonas": [
+    "Loures",
+    "Lousa"
+   ],
+   "periodos": [
+    [
+     "2024-06-28T09:00:00+01:00",
+     "2024-06-28T12:00:00+01:00"
+    ]
+   ],
+   "quantas_ruas": 44,
+   "primeira_rua": "Largo dos Autocarros"
+  }
+ },
+ {
+  "aviso": {
+   "id": 17294,
+   "date": "2024-05-07T15:57:58",
+   "modified": "2024-10-29T13:35:56",
+   "link": "https://www.simar-louresodivelas.pt/index.php/arquivo/17294",
+   "title": {
+    "rendered": "Interrupção no Abastecimento de Água | Das 8h às 17h do dia 9 de maio | Murteira &#8211; Loures"
+   },
+   "content": {
+    "rendered": "\t\t<div data-elementor-type=\"wp-post\" data-elementor-id=\"17294\" class=\"elementor elementor-17294\">\n\t\t\t\t\t\t<section class=\"elementor-section elementor-top-section elementor-element elementor-element-5e28e0d elementor-section-boxed elementor-section-height-default elementor-section-height-default\" data-id=\"5e28e0d\" data-element_type=\"section\">\n\t\t\t\t\t\t<div class=\"elementor-container elementor-column-gap-default\">\n\t\t\t\t\t<div class=\"aux-parallax-section elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-c9737cc\" data-id=\"c9737cc\" data-element_type=\"column\">\n\t\t\t<div class=\"elementor-widget-wrap elementor-element-populated\">\n\t\t\t\t\t\t<div class=\"elementor-element elementor-element-1a0d8de elementor-widget elementor-widget-text-editor\" data-id=\"1a0d8de\" data-element_type=\"widget\" data-widget_type=\"text-editor.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<p>Na sequência da realização dos trabalhos para melhorar a rede de abastecimento de água na Murteira, em Loures, informamos que é necessário interromper o abastecimento de água, previsivelmente, das 8h00 às 17h00, do dia 9 de maio de 2024, nos seguintes arruamentos:</p><p>• Rua da Mouraria, Rua Dr. António Carvalho Figueiredo, Rua Dr. António Antunes de Almeida, Rua António Frade, Rua Francisco Sales Ribeiro, Rua Casal das Torres, Rua José Afonso, Rua Maria Guilhermina Ascenso, Rua António Rodrigues Ascenso, Rua Dário Cannas, Rua Comandante Carvalho Araújo, Rua Telhados, Rua Cabine, Rua Guilherme Custódio Lopes, Rua Campo da Bola, Rua do Alecrim, Rua CSL das Cobras, Rua Francisco Simões (Chacoso), Rua Maria Amália Vaz de Carvalho, Rua das Rosas, Rua Sta. Petronilha, Tv Guilherme Custódio Lopes, Rua Manuel Miguel Brazuna, Rua das Dálias, Rua Luís de Camões, Rua José Lopes Casquilho, Rua de Santo António, Lg Rancho Velho, Rua António Cardoso Ivo, Casal Chacoso, Rua da Escola Primária, Rua José Gomes Carapinha, Rua São Miguel, Tv da Prezinha, Rua São Silvestre, Rua de São João, Rua de Santa Rita de Cássia, Rua da Ermida, Rua de Santa Filomena, Rua de Santa Maria Madalena, Bc.  Dr. António Carvalho Figueiredo, Rua das Várzeas, Rua de São Pedro, Rua de Santa Luzia da Boavista, Rua do Sol.</p><p>Estamos a trabalhar, todos os dias, para melhorar as condições de abastecimento de água nos concelhos de Loures e Odivelas. Vamos desenvolver todos os esforços para a rápida conclusão dos trabalhos.</p><p>Apelamos à compreensão de todos e lamentamos os transtornos causados.</p>\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t</div>\n\t\t\t\t\t</div>\n\t\t</section>\n\t\t\t\t</div>\n\t\t",
+    "protected": false
+   }
+  },
+  "esperado": {
+   "assunto": "agua",
+   "corte": true,
+   "concluido": false,
+   "zonas": [
+    "Loures"
+   ],
+   "periodos": [
+    [
+     "2024-05-09T08:00:00+01:00",
+     "2024-05-09T17:00:00+01:00"
+    ]
+   ],
+   "quantas_ruas": 40,
+   "primeira_rua": "Rua da Mouraria"
+  }
+ },
+ {
+  "aviso": {
+   "id": 50775,
+   "date": "2026-12-22T11:52:37",
+   "modified": "2026-12-26T12:39:47",
+   "link": "https://www.simar-louresodivelas.pt/index.php/arquivo/50775",
+   "title": {
+    "rendered": "NATAL E ANO NOVO &#8211; CONSTRANGIMENTOS NA RECOLHA DE RESÍDUOS"
+   },
+   "content": {
+    "rendered": "\t\t<div data-elementor-type=\"wp-post\" data-elementor-id=\"50775\" class=\"elementor elementor-50775\">\n\t\t\t\t\t\t<section class=\"elementor-section elementor-top-section elementor-element elementor-element-e846c32 elementor-section-boxed elementor-section-height-default elementor-section-height-default\" data-id=\"e846c32\" data-element_type=\"section\">\n\t\t\t\t\t\t<div class=\"elementor-container elementor-column-gap-default\">\n\t\t\t\t\t<div class=\"aux-parallax-section elementor-column elementor-col-33 elementor-top-column elementor-element elementor-element-356d0a5\" data-id=\"356d0a5\" data-element_type=\"column\">\n\t\t\t<div class=\"elementor-widget-wrap elementor-element-populated\">\n\t\t\t\t\t\t<div class=\"elementor-element elementor-element-efc69f6 elementor-widget elementor-widget-video\" data-id=\"efc69f6\" data-element_type=\"widget\" data-settings=\"{&quot;video_type&quot;:&quot;hosted&quot;,&quot;autoplay&quot;:&quot;yes&quot;,&quot;loop&quot;:&quot;yes&quot;,&quot;controls&quot;:&quot;yes&quot;}\" data-widget_type=\"video.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t<div class=\"e-hosted-video elementor-wrapper elementor-open-inline\">\n\t\t\t\t\t<video class=\"elementor-video\" src=\"https://www.simar-louresodivelas.pt/wp-content/uploads/2026/12/Aviso-Natal-e-Ano-Novo-2026_V2_Peq.mp4\" autoplay=\"\" loop=\"\" controls=\"\" controlsList=\"nodownload\"></video>\n\t\t\t\t</div>\n\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t</div>\n\t\t\t\t<div class=\"aux-parallax-section elementor-column elementor-col-66 elementor-top-column elementor-element elementor-element-6207b47\" data-id=\"6207b47\" data-element_type=\"column\">\n\t\t\t<div class=\"elementor-widget-wrap elementor-element-populated\">\n\t\t\t\t\t\t<div class=\"elementor-element elementor-element-a45de8b elementor-widget elementor-widget-text-editor\" data-id=\"a45de8b\" data-element_type=\"widget\" data-widget_type=\"text-editor.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<p><strong>ATUALIZAÇÃO &#8211; dia 26 de dezembro de 2026</strong></p><p><strong>INFORMAÇÃO | RECOLHA DE RESÍDUOS URBANOS</strong></p><p>Na sequência do período festivo, informamos que, durante este fim de semana, poderão continuar a verificar-se alguns constrangimentos na recolha de resíduos urbanos.</p><p>Os SIMAR estão a acompanhar a situação e a desenvolver todos os esforços para minimizar os impactos e assegurar a normalização do serviço com a maior brevidade possível.</p><p>Apelamos à compreensão e colaboração de todos, evitando, sempre que possível, a deposição de resíduos fora dos contentores.</p><p>Agradecemos a compreensão.</p><p> </p><p style=\"margin: 0cm 0cm 9.0pt 0cm;\">O Natal e o Ano Novo são momentos especiais, de partilha e de convívio em família. Também os trabalhadores dos SIMAR merecem viver esta época junto daqueles que lhes são mais próximos.</p><p style=\"margin: 0cm 0cm 9.0pt 0cm;\">Por isso, informamos que na <b>noite de Natal e nos dias 25 de dezembro e 1 de janeiro não haverá recolha de resíduos urbanos</b>.</p><p style=\"margin: 0cm 0cm 9.0pt 0cm;\">Pedimos a colaboração de todos para que mantenham os resíduos devidamente acondicionados e os depositem nos contentores, evitando a sua acumulação na via pública.</p><p style=\"margin: 0cm 0cm 9.0pt 0cm;\">Os SIMAR farão todos os esforços para minimizar os eventuais constrangimentos e garantir a normalização do serviço de recolha após este período festivo.</p><p style=\"margin: 0cm 0cm 9.0pt 0cm;\">Com a ajuda de todos, conseguimos manter a nossa cidade mais limpa e cuidada.</p><p style=\"margin: 0cm 0cm 9.0pt 0cm;\">Lembre-se: <b>Cidade Limpa é Responsabilidade de Todos!</b></p><p style=\"margin: 0cm 0cm 9.0pt 0cm;\">Os SIMAR desejam a todos um Feliz Natal e um Próspero Ano Novo!</p>\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t</div>\n\t\t\t\t\t</div>\n\t\t</section>\n\t\t\t\t</div>\n\t\t",
+    "protected": false
+   }
+  },
+  "esperado": {
+   "assunto": "lixo",
+   "motivo": "Natal e Ano Novo",
+   "ultimo_dia": "2027-01-01"
+  }
+ },
+ {
+  "aviso": {
+   "id": 48946,
+   "date": "2026-11-19T10:06:18",
+   "modified": "2026-11-23T09:34:52",
+   "link": "https://www.simar-louresodivelas.pt/index.php/arquivo/48946",
+   "title": {
+    "rendered": "CONSTRANGIMENTOS NA RECOLHA DE RESÍDUOS URBANOS &#8211; POR MOTIVOS DE GREVE"
+   },
+   "content": {
+    "rendered": "\t\t<div data-elementor-type=\"wp-post\" data-elementor-id=\"48946\" class=\"elementor elementor-48946\">\n\t\t\t\t\t\t<section class=\"elementor-section elementor-top-section elementor-element elementor-element-6f1197e2 elementor-section-boxed elementor-section-height-default elementor-section-height-default\" data-id=\"6f1197e2\" data-element_type=\"section\">\n\t\t\t\t\t\t<div class=\"elementor-container elementor-column-gap-default\">\n\t\t\t\t\t<div class=\"aux-parallax-section elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-70a4638f\" data-id=\"70a4638f\" data-element_type=\"column\">\n\t\t\t<div class=\"elementor-widget-wrap elementor-element-populated\">\n\t\t\t\t\t\t<div class=\"elementor-element elementor-element-546f8697 elementor-widget elementor-widget-text-editor\" data-id=\"546f8697\" data-element_type=\"widget\" data-widget_type=\"text-editor.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<p>Devido ao Aviso Prévio de Greve convocado pelo STAL, para os dias 20 e 21 de novembro de 2026, informamos que poderá ser afetado o normal funcionamento do sistema de recolha de resíduos urbanos.</p><p>Os SIMAR irão desenvolver todos os esforços com vista a minimizar as eventuais consequências da situação assinalada, bem como, após o período em causa, proceder à rápida normalização do sistema de remoção de lixo e atividades complementares, como a recolha de &#8220;Resíduos Volumosos&#8221;.</p><p>Embora alheios a esta situação, agradecemos a melhor compreensão para os transtornos que possam vir a ocorrer.</p>\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t</div>\n\t\t\t\t\t</div>\n\t\t</section>\n\t\t\t\t</div>\n\t\t",
+    "protected": false
+   }
+  },
+  "esperado": {
+   "assunto": "lixo",
+   "motivo": "greve",
+   "ultimo_dia": "2026-11-21"
+  }
+ }
+]

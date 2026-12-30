@@ -664,6 +664,15 @@
     $("escolhida").setAttribute("d", contorno);
   }
 
+  // O primeiro período que ainda não acabou. Um aviso pode ter vários dias, e alguns já terem passado.
+  function proximoPeriodo(a) {
+    return a.periodos.filter(function (p) { return new Date(p.fim) > Date.now(); })
+      .sort(function (x, y) { return new Date(x.inicio) - new Date(y.inicio); })[0];
+  }
+  function porProximo(a, b) {
+    var x = proximoPeriodo(a), y = proximoPeriodo(b);
+    return (x ? +new Date(x.inicio) : 0) - (y ? +new Date(y.inicio) : 0);  // sem data legível vem primeiro
+  }
   function fimAtual(a) {
     return a.periodos.filter(function (p) { return new Date(p.inicio) <= Date.now(); }).map(function (p) { return p.fim; }).pop();
   }
@@ -674,7 +683,7 @@
     }
     var sel = escolhidas(), v = $("zona").value;
     var em = onde(v);
-    var todosProg = dados.programados.avisos.filter(porAcabar);
+    var todosProg = dados.programados.avisos.filter(porAcabar).sort(porProximo);
     var cortes = dados.ativos.cortes.filter(function (c) { return interessa(c.zonas, sel); });
     var programados = todosProg.filter(function (a) { return interessa(a.zonas, sel); });
     var emCurso = programados.filter(aDecorrer), agora = emCurso.filter(eCorte), talvez = emCurso.filter(function (a) { return !eCorte(a); }), semData = programados.filter(function (a) { return !a.periodos.length; }), porLer = dados.ativos.por_ler;
@@ -699,9 +708,9 @@
       linhas.push(t("Os SIMAR avisam que o abastecimento pode falhar até {0}.", quando(talvez.map(fimAtual).sort(function (a, b) { return new Date(a) - new Date(b); }).pop())));
       mostrarEstado("duvida", t("Possível falta de água {0}", em), linhas);
     } else {
-      proximo = programados.filter(function (a) { return a.periodos.length; })[0];
+      proximo = programados.filter(proximoPeriodo)[0];
       if (proximo) {
-        var quandoSera = periodo(proximo.periodos.filter(function (p) { return new Date(p.fim) > Date.now(); })[0], true);
+        var quandoSera = periodo(proximoPeriodo(proximo), true);
         linhas.push(eCorte(proximo) ? t("Próximo corte programado: {0}.", quandoSera) : t("Possível falta de água: {0}.", quandoSera));
       }
       // Sem saber a data de um aviso, não se pode dizer que não há cortes.
