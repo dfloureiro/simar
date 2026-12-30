@@ -210,7 +210,7 @@
       </svg>
       <ul class="legenda">
         <li><svg aria-hidden="true"><rect width="16" height="16" fill="url(#riscas)"/></svg>Corte a decorrer</li>
-        <li><svg aria-hidden="true"><rect width="16" height="16" fill="url(#pontos)"/></svg>Corte programado</li>
+        <li><svg aria-hidden="true"><rect width="16" height="16" fill="url(#pontos)"/></svg>Corte programado ou possível</li>
       </ul>
       <p class="nota">O mapa pinta a freguesia inteira, mesmo que o corte só afete algumas ruas.</p>
     </div>
@@ -285,6 +285,11 @@
     "Texto para partilhar": "Text to share",
     "Mapa das freguesias de Loures e Odivelas": "Map of the parishes of Loures and Odivelas",
     "Corte a decorrer": "Outage now",
+    "Corte programado ou possível": "Planned or possible outage",
+    "Possível falta de água": "Possible lack of water",
+    "Possível falta de água {0}": "Possible lack of water {0}",
+    "Possível falta de água: {0}.": "Possible lack of water: {0}.",
+    "Os SIMAR avisam que o abastecimento pode falhar até {0}.": "SIMAR warns that the supply may fail until {0}.",
     "Corte programado": "Planned outage",
     "O mapa pinta a freguesia inteira, mesmo que o corte só afete algumas ruas.": "The map colours the whole parish, even if the outage only affects a few streets.",
     "Cortes programados e avisos": "Planned outages and notices",
@@ -502,6 +507,7 @@
   function aviso(a, resumo) {
     var d = el("details"), link = el("a", t("Abrir no site dos SIMAR"));
     if (LIGACAO_SIMAR.test(a.link)) link.href = a.link;
+    d.dataset.aviso = a.id;
     d.append(el("summary", resumo));
     if (LINGUA === "en") d.append(el("span", t("Aviso original, em português:")));
     d.append(original("p", a.texto), link);
@@ -538,6 +544,8 @@
   function aDecorrer(a) {
     return a.periodos.some(function (p) { return new Date(p.inicio) <= Date.now() && new Date(p.fim) > Date.now(); });
   }
+  // "Constrangimentos" e "perturbações" não são cortes confirmados.
+  function eCorte(a) { return a.corte !== false; }
   function porAcabar(a) {
     return !a.concluido && (!a.periodos.length || a.periodos.some(function (p) { return new Date(p.fim) > Date.now(); }));
   }
@@ -563,15 +571,22 @@
   }
   function nomeLocal(c) { return c.zona === c.freguesia ? c.zona : c.zona + ", " + c.freguesia; }
 
+  // A página atualiza-se sozinha: só mexe no que mudou, para não fechar um aviso que alguém está a ler.
+  function trocar(s, novo) {
+    if (s.innerHTML.replace(/ open=""/g, "") === novo.innerHTML) return;
+    var abertos = Array.prototype.map.call(s.querySelectorAll("details[open]"), function (d) { return d.dataset.aviso; });
+    s.replaceChildren.apply(s, Array.prototype.slice.call(novo.childNodes));
+    s.querySelectorAll("details").forEach(function (d) { if (abertos.indexOf(d.dataset.aviso) >= 0) d.open = true; });
+  }
   function seccao(id, titulo, itens, vazio) {
-    var s = $(id);
-    s.replaceChildren();
-    if (!itens.length && !vazio) return;
-    if (titulo) s.append(el("h2", titulo));
-    if (!itens.length) { s.append(el("p", vazio, "vazio")); return; }
-    var ul = el("ul", "", "itens");
-    itens.forEach(function (i) { ul.append(i); });
-    s.append(ul);
+    var novo = el("div");
+    if (titulo && (itens.length || vazio)) novo.append(el("h2", titulo));
+    if (itens.length) {
+      var ul = el("ul", "", "itens");
+      itens.forEach(function (i) { ul.append(i); });
+      novo.append(ul);
+    } else if (vazio) novo.append(el("p", vazio, "vazio"));
+    trocar($(id), novo);
   }
 
   var resumoAtual = "";
@@ -589,17 +604,20 @@
     caminhos.forEach(function (c) {
       var nome = c.dataset.f, zonas = FREGUESIAS[nome];
       var toca = function (a) { return a.zonas.some(function (z) { return zonas.indexOf(z) >= 0; }); };
-      var estado = cortes.some(toca) || programados.filter(aDecorrer).some(toca) ? "corte" : programados.some(toca) ? "programado" : "";
+      var estado = cortes.some(toca) || programados.filter(aDecorrer).filter(eCorte).some(toca) ? "corte" : programados.some(toca) ? "programado" : "";
       var sel = v === "f:" + nome || zonas.indexOf(v) >= 0;
       c.setAttribute("class", estado);
       c.setAttribute("aria-pressed", sel);
-      c.setAttribute("aria-label", freguesia(nome) + (estado === "corte" ? ": " + t("Corte a decorrer") : estado ? ": " + t("Corte programado") : ""));
+      c.setAttribute("aria-label", freguesia(nome) + (estado === "corte" ? ": " + t("Corte a decorrer") : estado ? ": " + (programados.filter(toca).some(eCorte) ? t("Corte programado") : t("Possível falta de água")) : ""));
       if (sel) contorno = c.getAttribute("d");
     });
     if (v.slice(0, 2) === "c:") contorno = document.querySelector('#mapa [data-c="' + v.slice(2) + '"]').getAttribute("d");
     $("escolhida").setAttribute("d", contorno);
   }
 
+  function fimAtual(a) {
+    return a.periodos.filter(function (p) { return new Date(p.inicio) <= Date.now(); }).map(function (p) { return p.fim; }).pop();
+  }
   function desenhar() {
     if (!dados) {
       if (falhou) mostrarEstado("duvida", t("Não foi possível carregar os avisos"), [t("Confirme com os SIMAR pelo {0}.", TELEFONE)]);
@@ -610,14 +628,12 @@
     var todosProg = dados.programados.avisos.filter(porAcabar);
     var cortes = dados.ativos.cortes.filter(function (c) { return interessa(c.zonas, sel); });
     var programados = todosProg.filter(function (a) { return interessa(a.zonas, sel); });
-    var agora = programados.filter(aDecorrer), porLer = dados.ativos.por_ler;
+    var emCurso = programados.filter(aDecorrer), agora = emCurso.filter(eCorte), talvez = emCurso.filter(function (a) { return !eCorte(a); }), porLer = dados.ativos.por_ler;
     var velho = minutos(dados.ativos.verificado) > MAX_IDADE_MIN || minutos(dados.programados.verificado) > MAX_IDADE_MIN;
     var todos = cortes.concat(agora), n = todos.length, linhas = [], proximo = null;
 
     if (n) {
-      var fins = cortes.map(function (c) { return c.fim_previsto; }).concat(agora.map(function (a) {
-        return a.periodos.filter(function (p) { return new Date(p.inicio) <= Date.now(); }).map(function (p) { return p.fim; }).pop();
-      }));
+      var fins = cortes.map(function (c) { return c.fim_previsto; }).concat(agora.map(fimAtual));
       var ultimo = fins.every(Boolean) ? fins.sort(function (a, b) { return new Date(a) - new Date(b); }).pop() : null;
       if (!ultimo) linhas.push(n === 1 ? t("Sem previsão de conclusão.") : t("Pelo menos um não tem previsão de conclusão."));
       else if (new Date(ultimo) < Date.now()) linhas.push(t("Devia ter terminado {0}, mas continua na lista dos SIMAR.", quando(ultimo)));
@@ -630,9 +646,15 @@
       mostrarEstado("duvida", t("Sem confirmação recente"), [t("Não consigo ler os avisos há mais de uma hora. Confirme com os SIMAR pelo {0}.", TELEFONE)]);
     } else if (porLer.length) {
       mostrarEstado("duvida", t("Há um aviso que não consegui interpretar"), [t("Leia o texto original na lista.")]);
+    } else if (talvez.length) {
+      linhas.push(t("Os SIMAR avisam que o abastecimento pode falhar até {0}.", quando(talvez.map(fimAtual).sort(function (a, b) { return new Date(a) - new Date(b); }).pop())));
+      mostrarEstado("duvida", t("Possível falta de água {0}", em), linhas);
     } else {
       proximo = programados.filter(function (a) { return a.periodos.length; })[0];
-      if (proximo) linhas.push(t("Próximo corte programado: {0}.", periodo(proximo.periodos.filter(function (p) { return new Date(p.fim) > Date.now(); })[0], true)));
+      if (proximo) {
+        var quandoSera = periodo(proximo.periodos.filter(function (p) { return new Date(p.fim) > Date.now(); })[0], true);
+        linhas.push(eCorte(proximo) ? t("Próximo corte programado: {0}.", quandoSera) : t("Possível falta de água: {0}.", quandoSera));
+      }
       else if (programados.length) linhas.push(t("Mas há um aviso para esta zona. Leia-o na lista."));
       mostrarEstado("ok", t("Sem cortes anunciados {0}", em), linhas);
     }
@@ -697,7 +719,7 @@
     desenharAvisos(v, !programados.some(function (a) { return a.periodos.length; }));
     desenharNumeros(sel);
     // Sem cortes partilha-se o site: "sem cortes" deixaria de ser verdade quando alguém lesse a mensagem.
-    partilha = n || proximo ? { titulo: $("resumo").querySelector("h2").textContent, linhas: linhas, zona: v }
+    partilha = n || proximo || talvez.length && linhas.length ? { titulo: $("resumo").querySelector("h2").textContent, linhas: linhas, zona: v }
       : { titulo: t("Veja se há cortes de água {0}", em), linhas: null, zona: v };
     $("partilhar").hidden = false;
 
@@ -751,8 +773,11 @@
       .replace(/\b(rua|avenida|av|praceta|praca|largo|travessa|alameda|estrada|escadinhas|beco|calcada|de|da|do|das|dos)\b/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
   }
   function procurarRua() {
-    var alvo = $("ruaResultado"), q = simples($("procurar").value);
-    alvo.replaceChildren();
+    var alvo = el("div"), q = simples($("procurar").value);
+    preencherRua(alvo, q);
+    trocar($("ruaResultado"), alvo);
+  }
+  function preencherRua(alvo, q) {
     if ($("rua").hidden || q.length < 3) return;
     var palavras = q.split(" ");
     var achadas = ruas.filter(function (r) { return palavras.every(function (p) { return (" " + r.simples).indexOf(" " + p) >= 0; }); });
@@ -772,8 +797,7 @@
 
   // ---- Calendário ----
   function desenharAvisos(v, vazio) {
-    var s = $("avisos"), cal = dados.calendarios, chave = v;
-    s.replaceChildren();
+    var s = el("div"), cal = dados.calendarios, chave = v;
     if (!cal) return;
     var painel = el("div", "", "painel"), botoes = el("div", "", "botoes");
     if (v.slice(0, 2) === "f:") chave = DE_ODIVELAS.indexOf(v.slice(2)) >= 0 ? "c:Odivelas" : "c:Loures";
@@ -788,6 +812,7 @@
     if (vazio) painel.append(el("p", t("Agora não há nenhum, por isso o calendário começa vazio.")));
     painel.append(botoes);
     s.append(el("h2", t("Ser avisado")), painel);
+    trocar($("avisos"), s);
   }
 
   // ---- Estatísticas ----

@@ -46,7 +46,13 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Atualiza o histórico"
-          git push
+          # Se entretanto alguém enviou código, junta-o e tenta outra vez, para não perder esta leitura.
+          for tentativa in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
+          echo "::warning::Não foi possível guardar o histórico; a próxima recolha volta a tentar."
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
@@ -59,3 +65,6 @@ jobs:
       - if: steps.publicar.outcome == 'failure'
         id: repetir
         uses: actions/deploy-pages@v4
+      # Uma falha isolada não é notícia: a página mostra os últimos dados. Só dá erro se já durar há uma hora.
+      - name: Confirmar que os dados estão atuais
+        run: python recolher.py --verificar

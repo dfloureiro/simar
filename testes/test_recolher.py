@@ -288,6 +288,43 @@ class Recolha(unittest.TestCase):
         self.recolher_avisos(aviso(self.TITULO + "UNHOS", "Entre as 9h e as 12h de dia 4 de janeiro"))
         self.assertEqual(self.historico(), [])
 
+    def test_leitura_incompleta_nao_fecha_avarias(self):
+        self.correr(pagina(corte("A", "29-12-2026 às 13h") + corte("B", "29-12-2026 às 13h")), 0)
+        # O aviso da zona B muda de formato: não se sabe se acabou.
+        self.correr(pagina(corte("A", "29-12-2026 às 13h") + "Continua sem água a zona B"), 15)
+        self.correr(pagina(corte("A", "29-12-2026 às 13h") + "Continua sem água a zona B"), 30)
+        a, b = self.historico()
+        self.assertEqual((a["desapareceu"], b["desapareceu"]), (None, None))
+        self.assertNotIn("visto_ultimo", a)
+        self.assertTrue(b["visto_ultimo"].startswith("2026-12-29T12:00"))
+        # Quando volta a ler-se tudo e B não está, fecha com a última hora em que foi mesmo visto.
+        self.correr(pagina(corte("A", "29-12-2026 às 13h")), 45)
+        b = self.historico()[1]
+        self.assertTrue(b["desapareceu"].startswith("2026-12-29T12:45"))
+        self.assertTrue(b["visto_ultimo"].startswith("2026-12-29T12:00"))
+
+    def test_avaria_que_volta_a_ler_se(self):
+        self.correr(pagina(corte("B", "29-12-2026 às 13h")), 0)
+        self.correr(pagina("Continua sem água a zona B"), 15)
+        self.correr(pagina(corte("B", "29-12-2026 às 13h")), 30)
+        self.assertEqual(len(self.historico()), 1)
+        self.assertNotIn("visto_ultimo", self.historico()[0])
+
+    def test_calendarios_sobrevivem_a_uma_falha(self):
+        a = aviso(self.TITULO + "UNHOS", "Entre as 9h e as 12h de dia 4 de janeiro")
+        self.recolher_avisos(a)
+        for ficheiro in (self.site / "calendario").rglob("*.ics"):
+            ficheiro.unlink()  # no GitHub, cada recolha começa sem eles
+        d = self.correr(pagina(""), 30, OSError("sem rede"))
+        for pasta in ("", "en/"):
+            self.assertIn("BEGIN:VEVENT", (self.site / "calendario" / (pasta + d["calendarios"]["Unhos"])).read_text("utf-8"))
+
+    def test_fontes_paradas(self):
+        d = self.correr(pagina(""), 0)
+        self.assertEqual(r.fontes_paradas(d, AGORA.replace(minute=50)), [])
+        self.assertEqual(r.fontes_paradas(d, AGORA.replace(hour=14)), ["ativos", "programados"])
+        self.assertEqual(r.fontes_paradas({}, AGORA), ["ativos", "programados"])
+
     def test_fontes_independentes(self):
         d = self.correr(pagina(""), 0, OSError("falhou"))
         self.assertIsNone(d["ativos"]["erro"])

@@ -262,10 +262,12 @@ def atualizar_programados(guardados, avisos):
     return sorted(por_id.values(), key=lambda g: (datetime.fromisoformat(g["periodos"][0]["inicio"]), g["id"]))
 
 
-def atualizar_historico(historico, cortes, agora, anterior=None):
+def atualizar_historico(historico, cortes, agora, anterior=None, incompleta=False):
     """Abre, atualiza e fecha registos. O fim é a primeira verificação em que o corte já não aparece.
 
     `anterior` é a hora da verificação com sucesso antes desta: a última em que o corte ainda lá estava.
+    Com uma leitura `incompleta` (há textos por interpretar) não se fecha nada: o corte que falta pode ser um
+    deles. Guarda-se só quando foi visto pela última vez, para a duração não sair maior do que se sabe.
     """
     agora_iso = agora.isoformat(timespec="seconds")
     abertos = [r for r in historico if not r["desapareceu"]]
@@ -286,9 +288,11 @@ def atualizar_historico(historico, cortes, agora, anterior=None):
         if registo["previsoes"][-1] != corte["fim_previsto"]:
             registo["previsoes"].append(corte["fim_previsto"])
         corte["visto_primeiro"] = registo["visto_primeiro"]
+        registo.pop("visto_ultimo", None)  # tinha deixado de se conseguir ler, mas voltou
     for registo in abertos:
-        registo["visto_ultimo"] = anterior or registo["visto_primeiro"]
-        registo["desapareceu"] = agora_iso
+        registo.setdefault("visto_ultimo", anterior or registo["visto_primeiro"])
+        if not incompleta:
+            registo["desapareceu"] = agora_iso
     for corte in por_casar:
         corte["visto_primeiro"] = agora_iso
         historico.append({"freguesia": corte["freguesia"], "zona": corte["zona"], "zonas": corte["zonas"],
@@ -392,7 +396,8 @@ def recolher(site=SITE, obter=descarregar, agora=None):
 
     try:
         cortes, por_ler = ler_ativos(obter(URL_ATIVOS))
-        historico = atualizar_historico(ler_json(site / "historico.json", []), cortes, agora, dados["ativos"]["verificado"])
+        historico = atualizar_historico(ler_json(site / "historico.json", []), cortes, agora,
+                                        dados["ativos"]["verificado"], incompleta=bool(por_ler))
         gravar(site / "historico.json", historico)
         dados["ativos"] = {"verificado": agora_iso, "erro": None, "cortes": cortes, "por_ler": por_ler}
     except Exception as erro:  # rede, formato: a página avisa que não há confirmação
@@ -405,17 +410,33 @@ def recolher(site=SITE, obter=descarregar, agora=None):
             gravar(site / "programados.json", novos)
         avisos = ler_programados(publicados, agora)
         lixo, outros = (ler_gerais(publicados, agora, qual) for qual in ("lixo", "outro"))
-        dados["calendarios"] = gravar_calendarios(site / "calendario", avisos)
         dados["lixo"], dados["outros"] = lixo, outros
         dados["programados"] = {"verificado": agora_iso, "erro": None, "avisos": avisos}
     except Exception as erro:
         dados["programados"]["erro"] = f"{type(erro).__name__}: {erro}"
 
+    # Mesmo que a leitura falhe: os calendários não ficam no repositório e, sem eles, quem os subscreveu
+    # recebia um erro. Saem dos últimos avisos lidos com sucesso.
+    dados["calendarios"] = gravar_calendarios(site / "calendario", dados["programados"]["avisos"])
+
     gravar(site / "dados.json", dados)
     return dados
 
 
+def fontes_paradas(dados, agora, limite=timedelta(hours=1)):
+    """Diz que fontes estão há demasiado tempo sem uma leitura com sucesso."""
+    return [fonte for fonte in ("ativos", "programados")
+            if not dados.get(fonte, {}).get("verificado")
+            or agora - datetime.fromisoformat(dados[fonte]["verificado"]) > limite]
+
+
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--verificar"]:  # usado no fim da tarefa do GitHub
+        atuais = ler_json(SITE / "dados.json", {})
+        paradas = fontes_paradas(atuais, datetime.now(LISBOA))
+        for f in paradas:
+            print(f"::error::Há mais de uma hora sem conseguir ler: {f}. {atuais.get(f, {}).get('erro') or ''}")
+        sys.exit(1 if paradas else 0)
     d = recolher()
     print(f"{len(d['ativos']['cortes'])} cortes ativos, {len(d['programados']['avisos'])} programados, "
           f"{len(d['lixo'])} sobre lixo, {len(d['ativos']['por_ler'])} por interpretar")
