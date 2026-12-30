@@ -68,6 +68,20 @@ class Localidades(unittest.TestCase):
         }.items():
             self.assertEqual(r.zonas_em(texto), [esperado], texto)
 
+    def test_casos_que_enganavam(self):
+        for texto, esperado in {
+            "PORTELA DA AZÓIA: Rua Nova": ["Santa Iria de Azóia"],
+            "MOSCAVIDE E PORTELA": ["Moscavide", "Portela"],
+            "uma rotura na Rua Cidade de Braga (Bairro das Lameiras), em Frielas, Loures.": ["Frielas"],
+            "RUA CIDADE DE BRAGA | FRIELAS": ["Frielas"],
+            "Com um investimento da Câmara Municipal de Loures": [],
+            "Guerreiros e Lousa": ["Loures", "Lousa"],
+            "Murteira – Loures": ["Loures"],
+            "Bairro da Sete Quintas, Odivelas": ["Odivelas"],
+            "Loures, Ramada e Caneças": ["Loures", "Caneças", "Ramada"],
+        }.items():
+            self.assertEqual(r.zonas_em(texto), esperado, texto)
+
     def test_nomes_de_ruas_e_rodape_nao_contam(self):
         self.assertEqual(r.zonas_em("Rua Cidade de Loures, Avenida de Moscavide\nnos concelhos de Loures e Odivelas\nOs SIMAR de Loures e Odivelas"), [])
 

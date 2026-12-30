@@ -30,13 +30,13 @@ ZONAS = {
     "Camarate": r"camarate",
     "Fanhões": r"fanhoes",
     "Frielas": r"frielas",
-    "Loures": r"loures",
+    "Loures": r"loures|guerreiros",  # Guerreiros é um lugar da freguesia de Loures
     "Lousa": r"lousa",
     "Moscavide": r"moscavide",
-    "Portela": r"portela",
+    "Portela": r"portela(?! d[ae] azoia)",  # a Portela da Azóia fica em Santa Iria
     "Prior Velho": r"prior velho",
     "Sacavém": r"sacavem",
-    "Santa Iria de Azóia": r"(?:santa|sta) iria(?: d[ae] azoia)?",
+    "Santa Iria de Azóia": r"(?:santa|sta) iria(?: d[ae] azoia)?|portela d[ae] azoia",
     "Santo Antão do Tojal": r"(?:santo|sto) antao(?: do tojal)?",
     "Santo António dos Cavaleiros": r"(?:santo|sto) antonio d[aeo]s? cavaleiros",
     "São João da Talha": r"(?:sao|s) joao da talha",
@@ -53,7 +53,7 @@ ZONAS = {
 }
 DE_ODIVELAS = ["Caneças", "Famões", "Odivelas", "Olival Basto", "Pontinha", "Póvoa de Santo Adrião", "Ramada"]
 VIAS = (r"\b(?:rua|r|avenida|av|praceta|praca|largo|travessa|alameda|estrada|escadinhas|beco|calcada)"
-        r"\b[^,;:.\n–-]*")
+        r"\b[^,;:.\n|–-]*")
 MESES = {m: i for i, m in enumerate(
     "janeiro fevereiro marco abril maio junho julho agosto setembro outubro novembro dezembro".split(), 1)}
 
@@ -84,7 +84,10 @@ def zonas_em(texto):
     texto = re.sub(r"\bs\. ?(?=joao|juliao)", "s ", limpar(texto))
     texto = re.sub(r"\bst([ao])\. ?", r"st\1 ", texto)
     # "nos concelhos de Loures e Odivelas" ou "os SIMAR de Loures e Odivelas" não dizem onde é o corte.
-    texto = re.sub(r"\b(?:concelhos?|municipios?|simar|servicos [^.\n]*?)(?: de)? (?:loures(?: e(?: de)? odivelas)?|odivelas)\b", " ", texto)
+    texto = re.sub(r"\b(?:concelhos?|municipios?|camaras?(?: municipa(?:l|is))?|simar|servicos [^.\n]*?)(?: de)? (?:loures(?: e(?: de)? odivelas)?|odivelas)\b", " ", texto)
+    # Em "em Frielas, Loures." o Loures é o concelho.
+    outras = "|".join(padrao for nome, padrao in ZONAS.items() if nome not in ("Loures", "Odivelas"))
+    texto = re.sub(rf"(\bem (?:{outras})) ?, ?(?:loures|odivelas)(?= ?[.;\n]|$)", r"\1", texto)
     texto = re.sub(VIAS, " ", texto)
     return [nome for nome, padrao in ZONAS.items() if re.search(rf"\b(?:{padrao})\b", texto)]
 
