@@ -25,5 +25,20 @@
    "2026-12-29T15:00:00+00:00"
   ],
   "visto_ultimo": "2026-12-29T15:29:46+00:00"
+ },
+ {
+  "freguesia": "Camarate",
+  "zona": "Camarate",
+  "zonas": [
+   "Camarate"
+  ],
+  "visto_primeiro": "2026-12-30T14:45:33+00:00",
+  "desapareceu": null,
+  "previsoes": [
+   "2026-12-30T17:00:00+00:00"
+  ],
+  "previsoes_em": [
+   "2026-12-30T14:45:33+00:00"
+  ]
  }
 ]
