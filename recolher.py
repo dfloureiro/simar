@@ -247,6 +247,52 @@ def periodos_do_aviso(titulo, texto, publicado):
     return sorted(lidos, key=lambda p: (p["inicio"], p["fim"])), diferentes
 
 
+def separar_atualizacao(titulo, texto, publicado):
+    """Separa a atualização do aviso original: os SIMAR escrevem-na no topo, antes de uma linha como "***".
+
+    Devolve (atualização ou None, texto original).
+    """
+    linhas = texto.split("\n")
+    anunciada = "atualizacao" in limpar(titulo + "\n" + linhas[0])
+    for i, linha in enumerate(linhas):
+        if i and re.fullmatch(r"\W*[*_–—-]{3,}\W*", linha.strip()):
+            nova, original = "\n".join(linhas[:i]).strip(), "\n".join(linhas[i + 1:])
+            return (nova, original) if anunciada or periodos(original, publicado) else (None, texto)
+    if limpar(linhas[0]).startswith("atualizacao") and len(linhas) > 2:
+        return "\n".join(linhas[:2]), "\n".join(linhas[2:])
+    return None, texto
+
+
+def aplicar_atualizacao(nova, lidos, modificado):
+    """Muda os períodos lidos conforme a atualização. Devolve (se foi prolongado, até quando fica em aberto ou None).
+
+    Só se muda a hora quando a atualização a diz com clareza. Se só disser que os trabalhos continuam, o corte fica
+    em aberto, sem hora de fim, até um dia depois da última alteração do aviso: os SIMAR nem sempre avisam que acabou.
+    """
+    data = datetime.fromisoformat
+    comecados = [p for p in lidos if data(p["inicio"]) <= modificado]
+    if not comecados:
+        return False, None
+    atual = comecados[-1]
+    fim = data(atual["fim"])
+    t = limpar(nova)
+    for frase in re.split(r"[.\n]+\s", t + " "):
+        horas = re.findall(r"\b(?:pelas|ate as|cerca das|as) (\d{1,2})(?:h|:)(\d{2})?", frase)
+        if horas and re.search(r"normaliz|conclu|restabelec|resolvid|termin", frase) and not re.search(r"\bdia \d", frase):
+            h, m = horas[-1]
+            novo = data(instante(fim.year, fim.month, fim.day, int(h) % 24, int(m or 0)))
+            if novo <= fim:
+                novo += timedelta(days=1)
+            if novo - fim <= timedelta(hours=12):  # mais do que isso é uma hora antes do fim, não um prolongamento
+                atual["fim"] = novo.isoformat()
+                return True, None
+            return False, None
+    if re.search(r"\bprolong|\batras|\bcomplexidade|\bcontinua|mais tarde|(?:sem|nao temos).{0,20}previsao", t):
+        ultima = modificado if fim < modificado < fim + timedelta(days=2) else fim
+        return True, (ultima + timedelta(days=1)).isoformat()
+    return False, None
+
+
 def locais_das_ruas(texto, zonas):
     """Num aviso com várias localidades, diz em quais fica cada rua: {rua: [localidades]}.
 
@@ -353,14 +399,26 @@ def ler_aviso_agua(aviso):
     texto = texto_de(aviso["content"]["rendered"])
     texto = re.split(r"\nEstamos a trabalhar, todos os dias", texto)[0]
     publicado = datetime.fromisoformat(aviso["date"]).replace(tzinfo=LISBOA)
-    (lidos, diferentes), ruas, zonas = periodos_do_aviso(titulo, texto, publicado), ruas_em(texto), zonas_do_aviso(titulo, texto)
+    modificado = datetime.fromisoformat(aviso.get("modified") or aviso["date"]).replace(tzinfo=LISBOA)
+    nova, original = separar_atualizacao(titulo, texto, publicado)
+    lidos, diferentes = periodos_do_aviso(titulo, original, publicado)
+    prolongado, aberto_ate = False, None
+    data = datetime.fromisoformat
+    for p in periodos(nova or "", publicado):  # um horário completo na atualização vale mais do que o original
+        velhos = [q for q in lidos if data(p["inicio"]) < data(q["fim"]) and data(q["inicio"]) < data(p["fim"])]
+        prolongado = prolongado or any(data(p["fim"]) > data(q["fim"]) for q in velhos)
+        lidos, diferentes = sorted([q for q in lidos if q not in velhos] + [p], key=lambda q: data(q["inicio"])), False
+    ruas, zonas, concluido = ruas_em(texto), zonas_do_aviso(titulo, texto), esta_concluido(nova or texto)
+    horarios = horarios_das_ruas(original, publicado, lidos)
+    if nova and not concluido and not prolongado:
+        prolongado, aberto_ate = aplicar_atualizacao(nova, lidos, modificado)
     return {
         "id": aviso["id"], "corte": "interrupcao no abastecimento" in limpar(titulo), "titulo": titulo,
         "link": aviso["link"], "publicado": publicado.isoformat(), "modificado": aviso.get("modified"),
         "zonas": zonas, "periodos": lidos, "horas_diferentes": diferentes,
-        "ruas": ruas, "horarios": so_destas(ruas, horarios_das_ruas(texto, publicado, lidos)),
+        "ruas": ruas, "horarios": so_destas(ruas, horarios),
         "locais": so_destas(ruas, locais_das_ruas(texto, zonas)), "texto": texto,
-        "concluido": esta_concluido(texto),
+        "concluido": concluido, "atualizacao": nova, "prolongado": prolongado, "aberto_ate": aberto_ate,
     }
 
 
@@ -369,7 +427,7 @@ def ler_programados(avisos, agora):
     programados = []
     for lido in filter(None, map(ler_aviso_agua, avisos)):
         if lido["periodos"]:
-            if max(datetime.fromisoformat(p["fim"]) for p in lido["periodos"]) < agora:
+            if max(datetime.fromisoformat(f) for f in [p["fim"] for p in lido["periodos"]] + [lido["aberto_ate"]] if f) < agora:
                 continue
         elif agora - datetime.fromisoformat(lido["publicado"]) > timedelta(days=7 if lido["corte"] else 3):
             continue  # sem data legível, só se mostra enquanto é recente; uma rotura resolve-se depressa
@@ -377,7 +435,7 @@ def ler_programados(avisos, agora):
     return sorted(programados, key=lambda p: p["periodos"][0]["inicio"] if p["periodos"] else p["publicado"])
 
 
-CAMPOS_GUARDADOS = ("id", "corte", "titulo", "link", "publicado", "modificado", "zonas", "ruas", "horarios", "periodos", "concluido")
+CAMPOS_GUARDADOS = ("id", "corte", "titulo", "link", "publicado", "modificado", "zonas", "ruas", "horarios", "periodos", "concluido", "prolongado", "aberto_ate")
 
 
 def atualizar_programados(guardados, avisos):
@@ -485,7 +543,8 @@ def com_campos(**campos):
 def aviso_coerente(a):
     """As ruas de "horarios" e "locais" existem, e os horários apontam para períodos do aviso."""
     horarios, locais = a.get("horarios", {}), a.get("locais", {})
-    return (isinstance(horarios, dict) and isinstance(locais, dict) and {*horarios, *locais} <= set(a["ruas"])
+    return (ou_nada(e_data)(a.get("aberto_ate")) and ou_nada(e_texto)(a.get("atualizacao"))
+            and isinstance(horarios, dict) and isinstance(locais, dict) and {*horarios, *locais} <= set(a["ruas"])
             and all(v and lista_de(lambda i: e_numero(i) and 0 <= i < len(a["periodos"]))(v) for v in horarios.values())
             and all(v and lista_de(e_texto)(v) for v in locais.values()))
 
@@ -604,11 +663,13 @@ def nome_ficheiro(zona):
 TEXTOS = {
     "pt": {"tudo": "Cortes de água: Loures e Odivelas", "concelho": "Cortes de água: concelho de {}", "zona": "Cortes de água: {}",
            "corte": "Corte de água: ", "falta": "Possível falta de água: ", "sem_zona": "ver aviso", "original": "",
-           "horas": "O título e o texto do aviso dão horas diferentes. Confirme no site dos SIMAR.\n\n"},
+           "horas": "O título e o texto do aviso dão horas diferentes. Confirme no site dos SIMAR.\n\n",
+           "aberto": "Intervenção prolongada, sem previsão confirmada.\n\n"},
     "en": {"tudo": "Water outages: Loures and Odivelas", "concelho": "Water outages: municipality of {}", "zona": "Water outages: {}",
            "corte": "Planned water outage: ", "falta": "Possible water disruption: ", "sem_zona": "see notice",
            "original": "Original notice, in Portuguese:\n\n",
-           "horas": "The notice's title and text give different times. Check the SIMAR website.\n\n"},
+           "horas": "The notice's title and text give different times. Check the SIMAR website.\n\n",
+           "aberto": "Work extended, with no confirmed end time.\n\n"},
 }
 
 
@@ -639,7 +700,7 @@ def calendario(nome, avisos, lingua="pt"):
             linhas += ["BEGIN:VEVENT", f"UID:simar-{a['id']}-{n}{sufixo}@simar-avisos", "DTSTAMP:" + utc(a["publicado"]),
                        "DTSTART:" + utc(p["inicio"]), "DTEND:" + utc(p["fim"]),
                        "SUMMARY:" + escapar(textos["corte" if a["corte"] else "falta"] + (", ".join(a["zonas"]) or textos["sem_zona"])),
-                       "DESCRIPTION:" + escapar((textos["horas"] if a.get("horas_diferentes") else "") + textos["original"] + a["texto"] + "\n\n" + a["link"]), "URL:" + a["link"], "END:VEVENT"]
+                       "DESCRIPTION:" + escapar((textos["aberto"] if a.get("aberto_ate") else "") + (textos["horas"] if a.get("horas_diferentes") else "") + textos["original"] + a["texto"] + "\n\n" + a["link"]), "URL:" + a["link"], "END:VEVENT"]
     return "\r\n".join(map(dobrar, linhas + ["END:VCALENDAR"])) + "\r\n"
 
 

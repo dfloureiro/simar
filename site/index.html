@@ -304,6 +304,13 @@
     "Essa rua só aparece nos avisos de {0}.": "That street only appears in notices for {0}.",
     "Não há nenhuma rua só com esse nome nos avisos. Se for mais comprido, continue a escrever.": "No street in the notices has exactly that name. If it is longer, keep typing.",
     "O título e o texto do aviso dão horas diferentes. Confirme no aviso.": "The notice's title and text give different times. Check the notice.",
+    "Intervenção prolongada, sem previsão confirmada.": "Work extended, with no confirmed end time.",
+    "A intervenção foi prolongada.": "The work was extended.",
+    "Horas por confirmar: o título e o texto do aviso não dizem o mesmo.": "Times to be confirmed: the notice's title and text do not match.",
+    "Os SIMAR avisam que o abastecimento pode falhar.": "SIMAR warn that the supply may fail.",
+    "Atualização dos SIMAR:": "Update from SIMAR (in Portuguese):",
+    "prolongado, sem previsão confirmada": "extended, no confirmed end time",
+    "horas por confirmar": "times to be confirmed",
     "Onde vive?": "Where do you live?",
     "A carregar…": "Loading…",
     "Partilhar": "Share",
@@ -574,13 +581,17 @@
   }
   // Um aviso sem localidade reconhecida aparece a toda a gente, para não esconder um corte.
   function interessa(zonas, sel) { return !sel || !zonas.length || zonas.some(function (z) { return sel.indexOf(z) >= 0; }); }
+  // Prolongado sem hora de fim: fica em aberto até um dia depois da última atualização (ver recolher.py).
+  function emAberto(a) {
+    return !!a.aberto_ate && new Date(a.aberto_ate) > Date.now() && a.periodos.some(function (p) { return new Date(p.inicio) <= Date.now(); });
+  }
   function aDecorrer(a) {
-    return a.periodos.some(function (p) { return new Date(p.inicio) <= Date.now() && new Date(p.fim) > Date.now(); });
+    return emAberto(a) || a.periodos.some(function (p) { return new Date(p.inicio) <= Date.now() && new Date(p.fim) > Date.now(); });
   }
   // "Constrangimentos" e "perturbações" não são cortes confirmados.
   function eCorte(a) { return a.corte !== false; }
   function porAcabar(a) {
-    return !a.concluido && (!a.periodos.length || a.periodos.some(function (p) { return new Date(p.fim) > Date.now(); }));
+    return !a.concluido && (!a.periodos.length || emAberto(a) || a.periodos.some(function (p) { return new Date(p.fim) > Date.now(); }));
   }
   // "em Loures", "na Pontinha", "no concelho de Odivelas"
   function onde(v) {
@@ -680,7 +691,8 @@
     var x = proximoPeriodo(a), y = proximoPeriodo(b);
     return (x ? +new Date(x.inicio) : 0) - (y ? +new Date(y.inicio) : 0);  // sem data legível vem primeiro
   }
-  function fimAtual(a) {
+  function fimAtual(a) {  // null se foi prolongado e não se sabe até quando
+    if (emAberto(a)) return null;
     return a.periodos.filter(function (p) { return new Date(p.inicio) <= Date.now(); }).map(function (p) { return p.fim; }).pop();
   }
   function desenhar() {
@@ -697,12 +709,20 @@
     var velho = minutos(dados.ativos.verificado) > MAX_IDADE_MIN || minutos(dados.programados.verificado) > MAX_IDADE_MIN;
     var todos = cortes.concat(agora), n = todos.length, linhas = [], proximo = null;
 
+    // O que não é certo diz-se também no resumo, que é o que se partilha.
+    function ressalvas(avisos) {
+      if (avisos.some(emAberto)) linhas.push(t("Intervenção prolongada, sem previsão confirmada."));
+      else if (avisos.some(function (a) { return a.prolongado; })) linhas.push(t("A intervenção foi prolongada."));
+      if (avisos.some(function (a) { return a.horas_diferentes; })) linhas.push(t("Horas por confirmar: o título e o texto do aviso não dizem o mesmo."));
+    }
     if (n) {
       var fins = cortes.map(function (c) { return c.fim_previsto; }).concat(agora.map(fimAtual));
       var ultimo = fins.every(Boolean) ? fins.sort(function (a, b) { return new Date(a) - new Date(b); }).pop() : null;
-      if (!ultimo) linhas.push(n === 1 ? t("Sem previsão de conclusão.") : t("Pelo menos um não tem previsão de conclusão."));
+      if (!ultimo && n === 1 && agora.some(emAberto)) ;  // a ressalva já o diz
+      else if (!ultimo) linhas.push(n === 1 ? t("Sem previsão de conclusão.") : t("Pelo menos um não tem previsão de conclusão."));
       else if (new Date(ultimo) < Date.now()) linhas.push(t("Devia ter terminado {0}, mas continua na lista dos SIMAR.", quando(ultimo)));
       else linhas.push(n === 1 ? t("Deve terminar {0}.", quando(ultimo)) : t("O último deve terminar {0}.", quando(ultimo)));
+      ressalvas(agora);
       if (velho) linhas.push(t("Atenção: esta informação pode estar desatualizada."));
       var semLocal = sel && todos.every(function (c) { return !c.zonas.length; });
       if (semLocal) mostrarEstado("duvida", t("Há um corte sem localidade identificada"), [t("Veja o aviso para saber se o afeta.")].concat(linhas));
@@ -712,13 +732,17 @@
     } else if (porLer.length) {
       mostrarEstado("duvida", t("Há um aviso que não consegui interpretar"), [t("Leia o texto original na lista.")]);
     } else if (talvez.length) {
-      linhas.push(t("Os SIMAR avisam que o abastecimento pode falhar até {0}.", quando(talvez.map(fimAtual).sort(function (a, b) { return new Date(a) - new Date(b); }).pop())));
+      var ate = talvez.map(fimAtual);
+      linhas.push(ate.every(Boolean) ? t("Os SIMAR avisam que o abastecimento pode falhar até {0}.", quando(ate.sort(function (a, b) { return new Date(a) - new Date(b); }).pop()))
+        : t("Os SIMAR avisam que o abastecimento pode falhar."));
+      ressalvas(talvez);
       mostrarEstado("duvida", t("Possível falta de água {0}", em), linhas);
     } else {
       proximo = programados.filter(proximoPeriodo)[0];
       if (proximo) {
         var quandoSera = periodo(proximoPeriodo(proximo), true);
         linhas.push(eCorte(proximo) ? t("Próximo corte programado: {0}.", quandoSera) : t("Possível falta de água: {0}.", quandoSera));
+        ressalvas([proximo]);
       }
       // Sem saber a data de um aviso, não se pode dizer que não há cortes.
       if (semData.length) {
@@ -770,6 +794,13 @@
       if (a.corte === false) li.append(original("span", frase(a.titulo)));
       a.periodos.forEach(function (p) { li.append(el("span", periodo(p))); });
       if (!a.periodos.length) li.append(el("span", a.corte === false ? t("Publicado {0}", quando(a.publicado)) : t("Não consegui ler a data. Veja o aviso.")));
+      if (a.aberto_ate) li.append(el("span", t("Intervenção prolongada, sem previsão confirmada.")));
+      else if (a.prolongado) li.append(el("span", t("A intervenção foi prolongada.")));
+      if (a.atualizacao) {
+        var nova = a.atualizacao.replace(/\s*\n\s*/g, " "), linhaNova = el("span", t("Atualização dos SIMAR:") + " ");
+        linhaNova.append(original("q", nova.length > 300 ? nova.slice(0, 300).replace(/[\s.,;:]+\S*$/, "") + "…" : nova));
+        li.append(linhaNova);
+      }
       if (a.horas_diferentes) li.append(el("span", t("O título e o texto do aviso dão horas diferentes. Confirme no aviso.")));
       if (locais.outras) li.append(el("span", locais.outras));
       li.append(aviso(a, (a.ruas || []).length ? t("Ver ruas afetadas") : t("Ler o aviso")));
@@ -824,6 +855,7 @@
       return { fim: new Date(r.desapareceu), linha: function () { return linhaAnterior(t("Avaria"), nomeLocal(r), linhas); } };
     });
     anunciados.forEach(function (a) {
+      if (!a.concluido && emAberto(a)) return;  // ainda está nos programados
       var ultimo = Math.max.apply(null, a.periodos.map(function (p) { return +new Date(p.fim); }));
       // Um corte dado como concluído já não está nos programados: conta como anterior mesmo antes da hora.
       if (!(a.concluido || ultimo <= Date.now()) || !interessa(a.zonas, sel)) return;
@@ -835,7 +867,7 @@
           link.setAttribute("aria-label", t("Ver o aviso") + ": " + locais.nome + ", " + diaAnterior(new Date(a.periodos[0].inicio)));
         }
         return linhaAnterior(tipo, locais.nome, a.periodos.map(function (p) { return t("Anunciado: {0}", periodo(p, true, diaAnterior)); })
-          .concat(locais.outras || []), link);
+          .concat(a.prolongado ? t("A intervenção foi prolongada.") : [], locais.outras || []), link);
       } });
     });
     itens.sort(function (a, b) { return b.fim - a.fim; });
@@ -862,7 +894,8 @@
     var todos = r.aviso.periodos, desta = (r.aviso.horarios || {})[r.nome];
     if (!todos.length) return t("data por confirmar");
     if (todos.length > 1 && !desta) return t("o aviso tem vários horários, veja nele o desta rua");
-    return (desta ? desta.map(function (i) { return todos[i]; }).filter(Boolean) : todos).map(function (x) { return periodo(x); }).join("; ");
+    var nota = emAberto(r.aviso) ? t("prolongado, sem previsão confirmada") : r.aviso.horas_diferentes ? t("horas por confirmar") : "";
+    return (desta ? desta.map(function (i) { return todos[i]; }).filter(Boolean) : todos).map(function (x) { return periodo(x); }).join("; ") + (nota ? " (" + nota + ")" : "");
   }
   function procurarRua() {
     var alvo = el("div"), escrito = $("procurar").value;
@@ -878,6 +911,10 @@
       return curto ? r.simples === q && r.tipo === tipo : palavras.every(function (p) { return (" " + r.simples).indexOf(" " + p) >= 0; });
     });
     var achadas = todas.filter(function (r) { return !r.deFora; });
+    // Quem escreve "Rua Paris" não quer a Praceta Paris, a não ser que só haja essa.
+    var doTipo = achadas.filter(function (r) { return r.tipo === tipo; });
+    if (tipo && doTipo.length) achadas = doTipo;
+    achadas.sort(function (a, b) { return (b.simples === q) - (a.simples === q); });  // o nome igual primeiro
     if (!achadas.length && todas.length) {
       var onde = [];
       todas.forEach(function (r) { r.deFora.forEach(function (z) { if (onde.indexOf(z) < 0) onde.push(z); }); });

@@ -14,10 +14,12 @@
   "periodos": [
    {
     "inicio": "2024-02-02T09:00:00+00:00",
-    "fim": "2024-02-02T18:00:00+00:00"
+    "fim": "2024-02-02T21:00:00+00:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": true,
+  "aberto_ate": null
  },
  {
   "id": 15319,
@@ -37,7 +39,9 @@
     "fim": "2024-02-14T15:00:00+00:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 17294,
@@ -102,7 +106,9 @@
     "fim": "2024-05-09T17:00:00+01:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 19110,
@@ -169,7 +175,9 @@
     "fim": "2024-06-12T12:00:00+01:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 19403,
@@ -347,7 +355,9 @@
     "fim": "2024-06-26T00:00:00+01:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 19517,
@@ -398,7 +408,9 @@
     "fim": "2024-06-27T15:30:00+01:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 19534,
@@ -465,7 +477,9 @@
     "fim": "2024-06-28T12:00:00+01:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 19932,
@@ -518,7 +532,9 @@
     "fim": "2024-07-11T13:00:00+01:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 21161,
@@ -544,7 +560,9 @@
     "fim": "2024-09-05T13:00:00+01:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 21350,
@@ -566,7 +584,9 @@
     "fim": "2024-09-16T13:00:00+01:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 21845,
@@ -607,7 +627,9 @@
     "fim": "2024-10-03T15:00:00+01:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 22199,
@@ -730,7 +752,9 @@
     "fim": "2024-10-16T18:00:00+01:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 22327,
@@ -807,7 +831,9 @@
     "fim": "2024-10-22T23:00:00+01:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 22714,
@@ -884,7 +910,9 @@
     "fim": "2024-11-05T23:00:00+00:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 23526,
@@ -910,7 +938,9 @@
     "fim": "2024-11-21T18:30:00+00:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 23538,
@@ -937,7 +967,9 @@
     "fim": "2024-11-22T13:00:00+00:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 23855,
@@ -1006,7 +1038,9 @@
     "fim": "2024-11-26T14:00:00+00:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 23980,
@@ -1040,7 +1074,9 @@
     "fim": "2024-11-28T06:00:00+00:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 24705,
@@ -1196,7 +1232,9 @@
     "fim": "2024-12-19T18:00:00+00:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 26849,
@@ -1269,7 +1307,9 @@
     "fim": "2025-02-04T19:00:00+00:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 27597,
@@ -1328,7 +1368,9 @@
     "fim": "2025-02-25T14:30:00+00:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 27602,
@@ -1444,7 +1486,9 @@
     "fim": "2025-02-26T15:00:00+00:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 27807,
@@ -1464,7 +1508,9 @@
     "fim": "2025-03-05T12:00:00+00:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 27886,
@@ -1522,7 +1568,9 @@
     "fim": "2025-03-11T00:00:00+00:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": true,
+  "aberto_ate": "2025-03-12T14:59:52+00:00"
  },
  {
   "id": 28378,
@@ -1637,7 +1685,9 @@
     "fim": "2025-03-26T22:00:00+00:00"
    }
   ],
-  "concluido": true
+  "concluido": true,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 28912,
@@ -1736,7 +1786,9 @@
     "fim": "2025-04-15T00:00:00+01:00"
    }
   ],
-  "concluido": true
+  "concluido": true,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 30287,
@@ -1761,7 +1813,9 @@
     "fim": "2025-06-03T18:00:00+01:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 31082,
@@ -1801,7 +1855,9 @@
     "fim": "2025-06-25T18:00:00+01:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 31976,
@@ -1824,7 +1880,9 @@
     "fim": "2025-07-10T18:00:00+01:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 32617,
@@ -1856,7 +1914,9 @@
     "fim": "2025-07-24T18:00:00+01:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 33118,
@@ -1894,7 +1954,9 @@
     "fim": "2025-08-06T15:00:00+01:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 33370,
@@ -1918,7 +1980,9 @@
     "fim": "2025-08-11T11:00:00+01:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 34356,
@@ -1947,7 +2011,9 @@
     "fim": "2025-09-10T19:00:00+01:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 34434,
@@ -1979,7 +2045,9 @@
     "fim": "2025-09-13T17:00:00+01:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 34663,
@@ -2011,7 +2079,9 @@
     "fim": "2025-09-17T13:00:00+01:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 34659,
@@ -2034,7 +2104,9 @@
     "fim": "2025-09-18T13:00:00+01:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 35945,
@@ -2097,7 +2169,9 @@
     "fim": "2025-10-24T02:00:00+01:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 36302,
@@ -2160,7 +2234,9 @@
     "fim": "2025-10-30T02:00:00+00:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 36308,
@@ -2223,7 +2299,9 @@
     "fim": "2025-11-04T02:00:00+00:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 37316,
@@ -2278,7 +2356,9 @@
     "fim": "2025-12-02T17:30:00+00:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 37833,
@@ -2308,7 +2388,9 @@
     "fim": "2025-12-16T18:30:00+00:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 38948,
@@ -2396,7 +2478,9 @@
     "fim": "2026-01-21T16:00:00+00:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 39181,
@@ -2452,7 +2536,9 @@
     "fim": "2026-01-26T22:00:00+00:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 40263,
@@ -2479,7 +2565,9 @@
     "fim": "2026-03-05T17:00:00+00:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 41403,
@@ -2612,7 +2700,9 @@
     "fim": "2026-04-09T14:00:00+01:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 41790,
@@ -2646,7 +2736,9 @@
     "fim": "2026-04-20T18:00:00+01:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 42064,
@@ -2700,7 +2792,9 @@
     "fim": "2026-04-30T20:00:00+01:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 42508,
@@ -2723,7 +2817,9 @@
     "fim": "2026-05-13T11:30:00+01:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 44303,
@@ -2744,7 +2840,9 @@
     "fim": "2026-06-24T06:00:00+01:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 44287,
@@ -2826,7 +2924,9 @@
     "fim": "2026-06-26T17:00:00+01:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 44686,
@@ -2861,7 +2961,9 @@
     "fim": "2026-07-08T18:00:00+01:00"
    }
   ],
-  "concluido": true
+  "concluido": true,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 45575,
@@ -2921,7 +3023,9 @@
     "fim": "2026-08-07T16:00:00+01:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 46039,
@@ -3025,7 +3129,9 @@
     "fim": "2026-08-24T19:00:00+01:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 46530,
@@ -3103,7 +3209,9 @@
     "fim": "2026-09-10T21:00:00+01:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 47530,
@@ -3211,7 +3319,9 @@
     "fim": "2026-10-15T16:00:00+01:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 47731,
@@ -3949,7 +4059,9 @@
     "fim": "2026-10-23T00:00:00+01:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 48413,
@@ -3989,7 +4101,9 @@
     "fim": "2026-11-12T16:00:00+00:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 48711,
@@ -4362,7 +4476,9 @@
     "fim": "2026-11-17T22:00:00+00:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 49608,
@@ -4413,7 +4529,9 @@
     "fim": "2026-12-03T18:00:00+00:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 50167,
@@ -4484,7 +4602,9 @@
     "fim": "2026-12-15T15:00:00+00:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  },
  {
   "id": 50364,
@@ -4506,6 +4626,8 @@
     "fim": "2026-12-17T17:00:00+00:00"
    }
   ],
-  "concluido": false
+  "concluido": false,
+  "prolongado": false,
+  "aberto_ate": null
  }
 ]

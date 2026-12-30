@@ -248,7 +248,7 @@ class Recolha(unittest.TestCase):
             self.assertEqual(len(d["programados"]["avisos"]), na_pagina, (dia, hora))
             self.assertEqual(len(self.programados()), 1)
         guardado = self.programados()[0]
-        self.assertEqual(set(guardado), {"id", "corte", "titulo", "link", "publicado", "modificado", "zonas", "ruas", "horarios", "periodos", "concluido"})
+        self.assertEqual(set(guardado), {"id", "corte", "titulo", "link", "publicado", "modificado", "zonas", "ruas", "horarios", "periodos", "concluido", "prolongado", "aberto_ate"})
         self.assertEqual((guardado["zonas"], guardado["ruas"]), (["Unhos"], ["Rua Nova", "Rua Velha"]))
 
     def test_programado_ja_acabado_na_primeira_vez(self):
@@ -413,6 +413,31 @@ class Recolha(unittest.TestCase):
         # O título resume os dois períodos do texto: valem os do texto.
         self.assertEqual(ler("Entre as 8h e as 18h de dia 14 de abril", "14 DE ABRIL, ENTRE AS 8H E AS 13H: Rua A\n14 DE ABRIL, ENTRE AS 13H E AS 18H: Rua B"),
                          ([("14T08", "14T13"), ("14T13", "14T18")], False))
+
+    def test_atualizacoes(self):
+        aviso = {"id": 1, "date": "2026-03-06T10:00:00", "modified": "2026-03-11T09:00:00", "link": "x",
+                 "title": {"rendered": "ATUALIZAÇÃO – Interrupção no Abastecimento de Água – Odivelas"}}
+        original = "O ABASTECIMENTO SERÁ INTERROMPIDO ENTRE AS 8H E AS 24H, NO DIA 10 DE MARÇO.<br>Rua A"
+
+        def ler(nova, **mudancas):
+            a = r.ler_aviso_agua(dict(aviso, content={"rendered": (nova + "<br>***<br>" if nova else "") + original}, **mudancas))
+            return a["periodos"][-1]["fim"][8:16], a["prolongado"], (a["aberto_ate"] or "")[8:16], a["concluido"]
+        noite = "Dada a complexidade da obra, a intervenção prolongou-se durante a noite, estando prevista a conclusão durante esta manhã."
+        self.assertEqual(ler(""), ("11T00:00", False, "", False))
+        self.assertEqual(ler(noite), ("11T00:00", True, "12T09:00", False))
+        self.assertEqual(ler(noite, modified="2026-05-01T09:00:00"), ("11T00:00", True, "12T00:00", False))  # correção muito depois
+        self.assertEqual(ler("O horário previsto para normalização do abastecimento de água é pelas 3h30."), ("11T03:30", True, "", False))
+        self.assertEqual(ler("Prevê-se a conclusão pelas 22h."), ("11T00:00", False, "", False))  # mais cedo: fica a hora anunciada
+        self.assertEqual(ler("O corte será entre as 8h e as 20h do dia 10 de março."), ("10T20:00", False, "", False))
+        self.assertEqual(ler("O abastecimento de água está normalizado."), ("11T00:00", False, "", True))
+        self.assertEqual(ler(noite, modified="2026-03-07T09:00:00"), ("11T00:00", False, "", False))  # o corte ainda não começou
+
+    def test_aviso_prolongado_continua_na_lista(self):
+        aviso = {"id": 1, "date": "2026-03-06T10:00:00", "modified": "2026-03-11T09:00:00", "link": "x",
+                 "title": {"rendered": "ATUALIZAÇÃO – Interrupção no Abastecimento de Água – Odivelas"},
+                 "content": {"rendered": "A intervenção prolongou-se.<br>***<br>ENTRE AS 8H E AS 24H, NO DIA 10 DE MARÇO"}}
+        for dia, hora, quantos in ((11, 10, 1), (12, 8, 1), (12, 10, 0)):
+            self.assertEqual(len(r.ler_programados([aviso], datetime(2026, 3, dia, hora, tzinfo=r.LISBOA))), quantos)
 
     def test_locais_das_ruas(self):
         zonas = ["Odivelas", "Olival Basto", "Póvoa de Santo Adrião"]

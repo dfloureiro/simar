@@ -80,7 +80,9 @@
     ]
    },
    "locais": {},
-   "horas_diferentes": false
+   "horas_diferentes": false,
+   "prolongado": false,
+   "aberto_ate": null
   }
  },
  {
@@ -115,7 +117,9 @@
    ],
    "horarios": {},
    "locais": {},
-   "horas_diferentes": false
+   "horas_diferentes": false,
+   "prolongado": false,
+   "aberto_ate": null
   }
  },
  {
@@ -264,7 +268,9 @@
      "Póvoa de Santo Adrião"
     ]
    },
-   "horas_diferentes": false
+   "horas_diferentes": false,
+   "prolongado": false,
+   "aberto_ate": null
   }
  },
  {
@@ -521,7 +527,9 @@
      "Odivelas"
     ]
    },
-   "horas_diferentes": false
+   "horas_diferentes": false,
+   "prolongado": false,
+   "aberto_ate": null
   }
  },
  {
@@ -569,7 +577,9 @@
    ],
    "horarios": {},
    "locais": {},
-   "horas_diferentes": false
+   "horas_diferentes": false,
+   "prolongado": false,
+   "aberto_ate": null
   }
  },
  {
@@ -603,7 +613,9 @@
    "ruas": [],
    "horarios": {},
    "locais": {},
-   "horas_diferentes": false
+   "horas_diferentes": false,
+   "prolongado": false,
+   "aberto_ate": null
   }
  },
  {
@@ -670,7 +682,9 @@
     ]
    },
    "locais": {},
-   "horas_diferentes": false
+   "horas_diferentes": false,
+   "prolongado": false,
+   "aberto_ate": null
   }
  },
  {
@@ -700,7 +714,9 @@
    ],
    "horarios": {},
    "locais": {},
-   "horas_diferentes": false
+   "horas_diferentes": false,
+   "prolongado": false,
+   "aberto_ate": null
   }
  },
  {
@@ -743,7 +759,9 @@
    ],
    "horarios": {},
    "locais": {},
-   "horas_diferentes": false
+   "horas_diferentes": false,
+   "prolongado": false,
+   "aberto_ate": null
   }
  },
  {
@@ -940,7 +958,9 @@
      "Caneças"
     ]
    },
-   "horas_diferentes": false
+   "horas_diferentes": false,
+   "prolongado": false,
+   "aberto_ate": null
   }
  },
  {
@@ -985,7 +1005,9 @@
    ],
    "horarios": {},
    "locais": {},
-   "horas_diferentes": false
+   "horas_diferentes": false,
+   "prolongado": false,
+   "aberto_ate": null
   }
  },
  {
@@ -1016,7 +1038,9 @@
    "ruas": [],
    "horarios": {},
    "locais": {},
-   "horas_diferentes": false
+   "horas_diferentes": false,
+   "prolongado": false,
+   "aberto_ate": null
   }
  },
  {
@@ -1049,7 +1073,9 @@
    "ruas": [],
    "horarios": {},
    "locais": {},
-   "horas_diferentes": false
+   "horas_diferentes": false,
+   "prolongado": false,
+   "aberto_ate": null
   }
  },
  {
@@ -1162,7 +1188,9 @@
      "Famões"
     ]
    },
-   "horas_diferentes": false
+   "horas_diferentes": false,
+   "prolongado": false,
+   "aberto_ate": null
   }
  },
  {
@@ -1375,7 +1403,9 @@
      "Lousa"
     ]
    },
-   "horas_diferentes": false
+   "horas_diferentes": false,
+   "prolongado": false,
+   "aberto_ate": null
   }
  },
  {
@@ -1453,7 +1483,9 @@
    ],
    "horarios": {},
    "locais": {},
-   "horas_diferentes": false
+   "horas_diferentes": false,
+   "prolongado": false,
+   "aberto_ate": null
   }
  },
  {
@@ -1973,7 +2005,9 @@
      "Olival Basto"
     ]
    },
-   "horas_diferentes": false
+   "horas_diferentes": false,
+   "prolongado": false,
+   "aberto_ate": null
   }
  },
  {
@@ -2314,7 +2348,226 @@
      "Famões"
     ]
    },
-   "horas_diferentes": true
+   "horas_diferentes": true,
+   "prolongado": false,
+   "aberto_ate": null
+  }
+ },
+ {
+  "aviso": {
+   "id": 27886,
+   "date": "2025-03-06T13:56:36",
+   "modified": "2025-03-11T14:59:52",
+   "link": "https://www.simar-louresodivelas.pt/index.php/arquivo/27886",
+   "title": {
+    "rendered": "ATUALIZAÇÃO &#8211; Interrupção no Abastecimento de Água &#8211; Entre as 8h e as 24h de dia 10 de março (2ª feira)  &#8211; Odivelas e Pontinha"
+   },
+   "content": {
+    "rendered": "\t\t<div data-elementor-type=\"wp-post\" data-elementor-id=\"27886\" class=\"elementor elementor-27886\">\n\t\t\t\t\t\t<section class=\"elementor-section elementor-top-section elementor-element elementor-element-df9391e elementor-section-boxed elementor-section-height-default elementor-section-height-default\" data-id=\"df9391e\" data-element_type=\"section\">\n\t\t\t\t\t\t<div class=\"elementor-container elementor-column-gap-default\">\n\t\t\t\t\t<div class=\"aux-parallax-section elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-a1a147e\" data-id=\"a1a147e\" data-element_type=\"column\">\n\t\t\t<div class=\"elementor-widget-wrap elementor-element-populated\">\n\t\t\t\t\t\t<div class=\"elementor-element elementor-element-330863d elementor-widget elementor-widget-text-editor\" data-id=\"330863d\" data-element_type=\"widget\" data-widget_type=\"text-editor.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<p>Dada a complexidade da obra, a intervenção prolongou-se durante toda a noite, estando prevista a conclusão durante esta manhã.</p><p>Neste sentido, será distribuída água por dois autotanques dos bombeiros que estarão na Rotunda Portugal ( junto à Padaria Portuguesa) e na Zona Industrial da Paiã.</p><p>Alertamos que esta água não pode ser utilizada para consumo humano.</p><p>Pedimos desculpa pelos transtornos causados e apelamos à compreensão.</p><p> </p><p>                                                                     ***</p><p> </p><p>Na sequência da realização de intervenção no Reservatório do Alvito, com o objetivo de melhorar as condições de abastecimento de água, informamos:</p><ol><li><strong>O ABASTECIMENTO DE ÁGUA SERÁ INTERROMPIDO, PREVISIVELMENTE, ENTRE AS 8H E AS 24H, NO DIA 10 DE MARÇO DE 2025.</strong></li><li>DADA A COMPLEXIDADE DOS TRABALHOS, SERÁ AINDA NECESSÁRIO INTERROMPER O ABASTECIMENTO DURANTE MAIS UM DIA, EM DATA A DIVULGAR BREVEMENTE</li></ol><p><strong><span style=\"color: #0000ff;\">LOCAIS ABRANGIDOS NA FREGUESIA DE ODIVELAS:</span></strong></p><p><strong>BAIRRO QUINTA DA FONTE: </strong>Rua António de Freitas.</p><p><strong>ODIVELAS:  </strong>Travessa Bulhão Pato, Rua Augusto Gil, Rua Dr. Sidónio Pais, Rua Dr. António Prior do Crato, Rua António Nobre e Rua Stig Husted-Andersen.</p><p><strong>PATAMEIRAS: </strong>Rua António Feijó, Praceta Alexandre O’Neill, Rua da Paiã, Rua Antero de Quental, Rua Actor José Camacho Costa e Rua Sebastião da Gama.</p><p><strong>URBANIZAÇÃO COLINAS DO CRUZEIRO: </strong>Rua Pulido Valente, Avenida Miguel Torga, Rua Francisco Sanches, Rua Alfredo da Costa, Rua Gama Pinto, Praceta Álvaro Pinheiro Rodrigues, Praça Cidade de Odivelas e Praceta Afonso Dinis de Portugal.</p><p><strong>URBANIZAÇÃO DOS POMBAIS:</strong> Praceta Sacadura Cabral e Rua Gago Coutinho.</p><p><strong><span style=\"color: #0000ff;\">LOCAIS ABRANGIDOS NA FREGUESIA DA PONTINHA:</span></strong></p><p><strong>BAIRRO SANTO ANTÓNIO DA URMEIRA: </strong>Rua de Santo António.</p><p><strong>PORTO PAIÃ</strong>: Estrada da Paiã, Rua Projetada à Estrada de Paiã, Rua Quinta da Cabaça e Avenida José Francisco Guerreiro.</p><p><strong>SERRA DA LUZ:</strong> Rua Padre Américo Monteiro de Aguiar.</p><p><strong>URMEIRA:</strong> Bairro São José, Bairro Santa Maria, Quinta do Enforcado, Bairro da Urmeira e Rua da Urmeira.</p><p><strong>ZONA INDUSTRIAL DA PAIÃ</strong>: Estrada da Paiã, Rua Casal dos Moinhos, Rua Particular à Quinta das Urmeiras, Rua Ribeira do Troca, Rua Serra das Umbelinas, Impasse à Avenida José Francisco Guerreiro, Rua Quinta da Moita e Rua Quinta das Lamas</p><p>Estamos a trabalhar, todos os dias, para melhorar as condições de abastecimento de água nos concelhos de Loures e Odivelas.</p><p>Apelamos à compreensão de todos e lamentamos os transtornos causados.</p>\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t</div>\n\t\t\t\t\t</div>\n\t\t</section>\n\t\t\t\t</div>\n\t\t",
+    "protected": false
+   }
+  },
+  "esperado": {
+   "assunto": "agua",
+   "corte": true,
+   "concluido": false,
+   "zonas": [
+    "Odivelas",
+    "Pontinha"
+   ],
+   "periodos": [
+    [
+     "2025-03-10T08:00:00+00:00",
+     "2025-03-11T00:00:00+00:00"
+    ]
+   ],
+   "ruas": [
+    "Rua António de Freitas",
+    "Travessa Bulhão Pato",
+    "Rua Augusto Gil",
+    "Rua Dr. Sidónio Pais",
+    "Rua Dr. António Prior do Crato",
+    "Rua António Nobre",
+    "Rua Stig Husted-Andersen",
+    "Rua António Feijó",
+    "Praceta Alexandre O’Neill",
+    "Rua da Paiã",
+    "Rua Antero de Quental",
+    "Rua Actor José Camacho Costa",
+    "Rua Sebastião da Gama",
+    "Rua Pulido Valente",
+    "Avenida Miguel Torga",
+    "Rua Francisco Sanches",
+    "Rua Alfredo da Costa",
+    "Rua Gama Pinto",
+    "Praceta Álvaro Pinheiro Rodrigues",
+    "Praça Cidade de Odivelas",
+    "Praceta Afonso Dinis de Portugal",
+    "Praceta Sacadura Cabral",
+    "Rua Gago Coutinho",
+    "Rua de Santo António",
+    "Estrada da Paiã",
+    "Rua Projetada à Estrada de Paiã",
+    "Rua Quinta da Cabaça",
+    "Avenida José Francisco Guerreiro",
+    "Rua Padre Américo Monteiro de Aguiar",
+    "Rua da Urmeira",
+    "Rua Casal dos Moinhos",
+    "Rua Particular à Quinta das Urmeiras",
+    "Rua Ribeira do Troca",
+    "Rua Serra das Umbelinas",
+    "Rua Quinta da Moita",
+    "Rua Quinta das Lamas"
+   ],
+   "horarios": {},
+   "locais": {
+    "Rua António de Freitas": [
+     "Odivelas"
+    ],
+    "Travessa Bulhão Pato": [
+     "Odivelas"
+    ],
+    "Rua Augusto Gil": [
+     "Odivelas"
+    ],
+    "Rua Dr. Sidónio Pais": [
+     "Odivelas"
+    ],
+    "Rua Dr. António Prior do Crato": [
+     "Odivelas"
+    ],
+    "Rua António Nobre": [
+     "Odivelas"
+    ],
+    "Rua Stig Husted-Andersen": [
+     "Odivelas"
+    ],
+    "Rua António Feijó": [
+     "Odivelas"
+    ],
+    "Praceta Alexandre O’Neill": [
+     "Odivelas"
+    ],
+    "Rua da Paiã": [
+     "Odivelas"
+    ],
+    "Rua Antero de Quental": [
+     "Odivelas"
+    ],
+    "Rua Actor José Camacho Costa": [
+     "Odivelas"
+    ],
+    "Rua Sebastião da Gama": [
+     "Odivelas"
+    ],
+    "Rua Pulido Valente": [
+     "Odivelas"
+    ],
+    "Avenida Miguel Torga": [
+     "Odivelas"
+    ],
+    "Rua Francisco Sanches": [
+     "Odivelas"
+    ],
+    "Rua Alfredo da Costa": [
+     "Odivelas"
+    ],
+    "Rua Gama Pinto": [
+     "Odivelas"
+    ],
+    "Praceta Álvaro Pinheiro Rodrigues": [
+     "Odivelas"
+    ],
+    "Praça Cidade de Odivelas": [
+     "Odivelas"
+    ],
+    "Praceta Afonso Dinis de Portugal": [
+     "Odivelas"
+    ],
+    "Praceta Sacadura Cabral": [
+     "Odivelas"
+    ],
+    "Rua Gago Coutinho": [
+     "Odivelas"
+    ],
+    "Rua de Santo António": [
+     "Pontinha"
+    ],
+    "Estrada da Paiã": [
+     "Pontinha"
+    ],
+    "Rua Projetada à Estrada de Paiã": [
+     "Pontinha"
+    ],
+    "Rua Quinta da Cabaça": [
+     "Pontinha"
+    ],
+    "Avenida José Francisco Guerreiro": [
+     "Pontinha"
+    ],
+    "Rua Padre Américo Monteiro de Aguiar": [
+     "Pontinha"
+    ],
+    "Rua da Urmeira": [
+     "Pontinha"
+    ],
+    "Rua Casal dos Moinhos": [
+     "Pontinha"
+    ],
+    "Rua Particular à Quinta das Urmeiras": [
+     "Pontinha"
+    ],
+    "Rua Ribeira do Troca": [
+     "Pontinha"
+    ],
+    "Rua Serra das Umbelinas": [
+     "Pontinha"
+    ],
+    "Rua Quinta da Moita": [
+     "Pontinha"
+    ],
+    "Rua Quinta das Lamas": [
+     "Pontinha"
+    ]
+   },
+   "horas_diferentes": false,
+   "prolongado": true,
+   "aberto_ate": "2025-03-12T14:59:52+00:00"
+  }
+ },
+ {
+  "aviso": {
+   "id": 15168,
+   "date": "2024-02-01T18:29:12",
+   "modified": "2024-10-29T13:50:02",
+   "link": "https://www.simar-louresodivelas.pt/index.php/arquivo/15168",
+   "title": {
+    "rendered": "ATUALIZAÇÃO &#8211; Interrupção no abastecimento de água &#8211; 2 de fevereiro &#8211; Prior Velho"
+   },
+   "content": {
+    "rendered": "\t\t<div data-elementor-type=\"wp-post\" data-elementor-id=\"15168\" class=\"elementor elementor-15168\">\n\t\t\t\t\t\t<section class=\"elementor-section elementor-top-section elementor-element elementor-element-e4fd11a elementor-section-boxed elementor-section-height-default elementor-section-height-default\" data-id=\"e4fd11a\" data-element_type=\"section\">\n\t\t\t\t\t\t<div class=\"elementor-container elementor-column-gap-default\">\n\t\t\t\t\t<div class=\"aux-parallax-section elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-77759de\" data-id=\"77759de\" data-element_type=\"column\">\n\t\t\t<div class=\"elementor-widget-wrap elementor-element-populated\">\n\t\t\t\t\t\t<div class=\"elementor-element elementor-element-973f1b5 elementor-widget elementor-widget-text-editor\" data-id=\"973f1b5\" data-element_type=\"widget\" data-widget_type=\"text-editor.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<p>Apesar dos esforços desenvolvidos pelos SIMAR, o horário previsto para normalização do abastecimento de água é pelas 21h.</p>\n<p>Apelamos à compreensão pelos transtornos causados. </p>\n<p></p>\n<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ***</p>\n<p></p>\n<p>No âmbito dos trabalhos de reparação de uma rotura no Prior Velho, <strong>&nbsp;é necessário suspender o abastecimento de água das 9h&nbsp; às 18h do dia 02 de fevereiro de 2024.</strong></p>\n<p>Estamos a trabalhar, todos os dias, para melhorar as condições de abastecimento de água nos concelhos de Loures e Odivelas.</p>\n<p>Vamos desenvolver todos os esforços para a rápida conclusão dos trabalhos.</p>\n<p>Apelamos à compreensão de todos e lamentamos os transtornos causados.</p>\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t</div>\n\t\t\t\t\t</div>\n\t\t</section>\n\t\t\t\t</div>\n\t\t",
+    "protected": false
+   }
+  },
+  "esperado": {
+   "assunto": "agua",
+   "corte": true,
+   "concluido": false,
+   "zonas": [
+    "Prior Velho"
+   ],
+   "periodos": [
+    [
+     "2024-02-02T09:00:00+00:00",
+     "2024-02-02T21:00:00+00:00"
+    ]
+   ],
+   "ruas": [],
+   "horarios": {},
+   "locais": {},
+   "horas_diferentes": false,
+   "prolongado": true,
+   "aberto_ate": null
   }
  }
 ]

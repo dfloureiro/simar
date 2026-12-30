@@ -89,6 +89,15 @@ CENARIOS = {
     **{f"curta_{n}": ("zona=Unhos", dados(avisos=[aviso(1, ["Unhos", "Bucelas"], 30, 34, ruas=["Rua A", "Rua António Aleixo", "Travessa 1", "Rua 1", "Rua Júlio Borba"],
         locais={"Rua Júlio Borba": ["Bucelas"], "Rua A": ["Unhos"]}, horas_diferentes=True)]), [], [], ESCREVER_RUA % q)
        for n, q in enumerate(("rua a", "a", "Tv. 1", "Rua B", "julio borba", "rua"))},
+    "prolongado": ("", dados(avisos=[aviso(1, ["Unhos"], -20, -2, ruas=["Rua Nova"], prolongado=True, aberto_ate=daqui_a(10), atualizacao="ATUALIZAÇÃO\nA obra continua.")]),
+                   [], [aviso(1, ["Unhos"], -20, -2, prolongado=True, aberto_ate=daqui_a(10))], ESCREVER_RUA % "nova"),
+    "prolongado_ja_passou": ("", dados(avisos=[aviso(1, ["Unhos"], -40, -30, prolongado=True, aberto_ate=daqui_a(-1))]), [],
+                             [aviso(1, ["Unhos"], -40, -30, prolongado=True, aberto_ate=daqui_a(-1))], ""),
+    "possivel_falta_prolongada": ("", dados(avisos=[aviso(1, ["Unhos"], -20, -2, corte=False, prolongado=True, aberto_ate=daqui_a(10))]), [], [], ""),
+    "horas_incertas": ("", dados(avisos=[aviso(1, ["Unhos"], -1, 2, ruas=["Rua Nova"], horas_diferentes=True)]), [], [], ESCREVER_RUA % "nova"),
+    "horas_incertas_futuro": ("", dados(avisos=[aviso(1, ["Unhos"], 30, 34, horas_diferentes=True)]), [], [], ""),
+    **{f"tipo_{n}": ("", dados(avisos=[aviso(1, ["Unhos"], 30, 34, ruas=["Travessa Paris", "Rua Paris Velha", "Rua Paris", "Praceta Paris"])]), [], [], ESCREVER_RUA % q)
+       for n, q in enumerate(("paris", "rua paris", "beco paris"))},
     "rua_nao_encontrada": ("", dados(avisos=[aviso(1, ["Unhos"], 30, 34, ruas=["Rua Nova"])]), [], [], ESCREVER_RUA % "rua velha"),
     "mapa": ("", dados([avaria("Unhos")]), [], [], "document.querySelector('[data-f=\"Bucelas\"]').dispatchEvent(new MouseEvent('click', { bubbles: true }));"),
     "ingles": ("lang=en&zona=Unhos", dados([avaria("Unhos")]), [], [], ""),
@@ -241,6 +250,30 @@ class Estados(unittest.TestCase):
         v = self.ver("rua_sem_horario")["ruaResultado"]
         self.assertIn("vários horários", v)
         self.assertNotIn("08:00", v)
+
+    def test_prolongado(self):
+        v = self.confirmar("prolongado", "corte", "Corte de água", "Intervenção prolongada, sem previsão confirmada")
+        self.assertNotIn("Sem previsão de conclusão", v["resumo"])
+        self.assertIn("A obra continua.", v["programados"])
+        self.assertIn("prolongado, sem previsão confirmada", v["ruaResultado"])
+        self.assertNotIn("Unhos", v["historico"])  # não aparece nos dois sítios
+        self.assertEqual(v["mapa"]["Camarate, Unhos e Apelação"], "corte")
+        self.assertIn("A intervenção foi prolongada", self.confirmar("prolongado_ja_passou", "ok")["historico"])
+        self.confirmar("possivel_falta_prolongada", "duvida", "o abastecimento pode falhar.", "sem previsão confirmada")
+
+    def test_horas_por_confirmar(self):
+        v = self.confirmar("horas_incertas", "corte", "Horas por confirmar")
+        self.assertIn("horas por confirmar", v["ruaResultado"])
+        self.confirmar("horas_incertas_futuro", "ok", "Próximo corte programado", "Horas por confirmar")
+
+    def test_tipo_de_via(self):
+        todas, rua, beco = (self.ver(f"tipo_{n}")["ruaResultado"] for n in range(3))
+        for nome in ("Rua Paris:", "Travessa Paris:", "Praceta Paris:"):
+            self.assertIn(nome, todas)
+            self.assertIn(nome, beco)  # não há nenhum beco: mostra o que há
+        self.assertTrue(rua.startswith("Rua Paris:"), rua)
+        self.assertNotIn("Travessa", rua)
+        self.assertNotIn("Praceta", rua)
 
     def test_ruas_de_nome_curto(self):
         v = [self.ver(f"curta_{n}") for n in range(6)]
