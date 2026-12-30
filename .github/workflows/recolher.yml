@@ -36,7 +36,14 @@ jobs:
         id: pages
       - name: Recuperar os últimos dados publicados
         # Se os SIMAR não responderem, a página continua a mostrar estes, com a hora antiga.
-        run: curl -sf "${{ steps.pages.outputs.base_url }}/dados.json" -o site/dados.json || rm -f site/dados.json
+        # O histórico publicado também se lê: se a recolha anterior não o conseguiu guardar no git, só está ali.
+        run: |
+          mkdir -p "$RUNNER_TEMP/publicado"
+          for f in dados historico programados; do
+            curl -sf "${{ steps.pages.outputs.base_url }}/$f.json?$GITHUB_RUN_ID" -o "$RUNNER_TEMP/publicado/$f.json" || rm -f "$RUNNER_TEMP/publicado/$f.json"
+          done
+          [ ! -f "$RUNNER_TEMP/publicado/dados.json" ] || cp "$RUNNER_TEMP/publicado/dados.json" site/dados.json
+          python recolher.py --juntar "$RUNNER_TEMP/publicado"
       - name: Recolher
         id: recolher
         run: python recolher.py

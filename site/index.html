@@ -102,6 +102,13 @@
   .itens span { display: block; font-size: 15px; color: var(--suave); }
   .itens b { color: var(--tinta); }
   .item { display: flex; gap: 14px; justify-content: space-between; align-items: flex-start; }
+  .cronologia { list-style: none; margin: 10px 0 0; padding: 0; font-size: 15px; color: var(--suave); }
+  .cronologia li { position: relative; display: flex; gap: 10px; padding: 0 0 8px 18px; }
+  .cronologia li::before { content: ""; position: absolute; left: 0; top: 7px; width: 9px; height: 9px; border-radius: 50%; background: var(--linha); }
+  .cronologia li:not(:last-child)::after { content: ""; position: absolute; left: 4px; top: 16px; bottom: -7px; width: 1px; background: var(--linha); }
+  .cronologia li:last-child { color: var(--tinta); font-weight: 600; padding-bottom: 0; }
+  .cronologia li:last-child::before { background: var(--terracota); }
+  .cronologia time { flex: none; font-variant-numeric: tabular-nums; }
   .anterior { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 12px; }
   .anterior b { flex: 1 1 60%; }
   .itens .etiqueta { flex: none; font-size: 13px; font-weight: 600; line-height: 1.5; padding: 1px 9px; border: 1px solid var(--linha); border-radius: 7px; }
@@ -165,7 +172,7 @@
     <img src="icone.svg" alt="">
     <div>
       <h1>SIMAR</h1>
-      <p>Cortes de água em Loures e Odivelas. Página não oficial.</p>
+      <p>Cortes de água em Loures e Odivelas</p>
     </div>
     <div class="lingua" id="lingua" role="group" aria-label="Língua / Language">
       <button type="button" data-lingua="pt" lang="pt" aria-label="Português" title="Português">PT</button>
@@ -289,7 +296,7 @@
   // ---- Línguas ----
   // A chave é o texto em português. Os testes confirmam que nenhum texto fica sem tradução.
   var EN = {
-    "Cortes de água em Loures e Odivelas. Página não oficial.": "Water outages in Loures and Odivelas. Unofficial page.",
+    "Cortes de água em Loures e Odivelas": "Water outages in Loures and Odivelas",
     "Onde vive?": "Where do you live?",
     "A carregar…": "Loading…",
     "Partilhar": "Share",
@@ -362,7 +369,12 @@
     "Há um aviso que não consegui interpretar": "There is a notice this page could not interpret",
     "Leia o texto original na lista.": "Read the original text in the list.",
     "Próximo corte programado: {0}.": "Next planned outage: {0}.",
-    "Mas há um aviso para esta zona. Leia-o na lista.": "But there is a notice for this area. Read it in the list.",
+    "Há um aviso, mas não consegui ler a data. Leia-o na lista.": "There is a notice, but its date could not be read. Read it in the list.",
+    "Sem cortes a decorrer {0}": "No outages right now {0}",
+    "Detetado. Fim previsto: {0}": "Detected. Expected end: {0}",
+    "Detetado, sem hora prevista": "Detected, no expected end time",
+    "Novo fim previsto: {0}": "New expected end: {0}",
+    "Deixou de ter hora prevista": "No longer has an expected end time",
     "Sem cortes anunciados {0}": "No outages announced {0}",
     "Verificado {0}": "Checked {0}",
     "Ainda sem nenhuma verificação com sucesso": "Not checked successfully yet",
@@ -592,15 +604,28 @@
     s.replaceChildren.apply(s, Array.prototype.slice.call(novo.childNodes));
     s.querySelectorAll("details").forEach(function (d) { if (abertos.indexOf(d.dataset.aviso) >= 0) d.open = true; });
   }
+  // A hora e, se não for no dia em que o corte apareceu, também o dia: "15:00" ou "31/12 09:00".
+  function horaNoCorte(iso, r) {
+    var d = new Date(iso);
+    return (diaDe(d) === diaDe(new Date(r.visto_primeiro)) ? "" : d.toLocaleDateString(local(), { timeZone: FUSO, day: "numeric", month: "numeric" }) + " ") + hora(d);
+  }
   // "Previsão alterada: 13:00 → 15:00 → 16:00". Devolve null se nunca mudou.
   function mudancas(r) {
     if (!r.previsoes || r.previsoes.length < 2) return null;
-    var primeiro = diaDe(new Date(r.visto_primeiro));
-    return t("Previsão alterada: {0}", r.previsoes.map(function (p) {
-      if (!p) return t("sem hora");
-      var d = new Date(p);
-      return (diaDe(d) === primeiro ? "" : d.toLocaleDateString(local(), { timeZone: FUSO, day: "numeric", month: "numeric" }) + " ") + hora(d);
-    }).join(" → "));
+    return t("Previsão alterada: {0}", r.previsoes.map(function (p) { return p ? horaNoCorte(p, r) : t("sem hora"); }).join(" → "));
+  }
+  // O que se foi sabendo de uma avaria, hora a hora. Só quando a previsão mudou e se sabe quando.
+  function cronologia(c) {
+    if (!c.previsoes || c.previsoes.length < 2 || !c.previsoes_em || !c.previsoes_em.every(Boolean)) return null;
+    var ol = el("ol", "", "cronologia");
+    c.previsoes.forEach(function (p, i) {
+      var li = el("li"), quandoFoi = el("time", horaNoCorte(c.previsoes_em[i], c)), fim = p && horaNoCorte(p, c);
+      quandoFoi.dateTime = c.previsoes_em[i];
+      li.append(quandoFoi, " ", !i ? (p ? t("Detetado. Fim previsto: {0}", fim) : t("Detetado, sem hora prevista"))
+        : p ? t("Novo fim previsto: {0}", fim) : t("Deixou de ter hora prevista"));
+      ol.append(li);
+    });
+    return ol;
   }
   function seccao(id, titulo, itens, vazio) {
     var novo = el("div");
@@ -652,7 +677,7 @@
     var todosProg = dados.programados.avisos.filter(porAcabar);
     var cortes = dados.ativos.cortes.filter(function (c) { return interessa(c.zonas, sel); });
     var programados = todosProg.filter(function (a) { return interessa(a.zonas, sel); });
-    var emCurso = programados.filter(aDecorrer), agora = emCurso.filter(eCorte), talvez = emCurso.filter(function (a) { return !eCorte(a); }), porLer = dados.ativos.por_ler;
+    var emCurso = programados.filter(aDecorrer), agora = emCurso.filter(eCorte), talvez = emCurso.filter(function (a) { return !eCorte(a); }), semData = programados.filter(function (a) { return !a.periodos.length; }), porLer = dados.ativos.por_ler;
     var velho = minutos(dados.ativos.verificado) > MAX_IDADE_MIN || minutos(dados.programados.verificado) > MAX_IDADE_MIN;
     var todos = cortes.concat(agora), n = todos.length, linhas = [], proximo = null;
 
@@ -679,8 +704,11 @@
         var quandoSera = periodo(proximo.periodos.filter(function (p) { return new Date(p.fim) > Date.now(); })[0], true);
         linhas.push(eCorte(proximo) ? t("Próximo corte programado: {0}.", quandoSera) : t("Possível falta de água: {0}.", quandoSera));
       }
-      else if (programados.length) linhas.push(t("Mas há um aviso para esta zona. Leia-o na lista."));
-      mostrarEstado("ok", t("Sem cortes anunciados {0}", em), linhas);
+      // Sem saber a data de um aviso, não se pode dizer que não há cortes.
+      if (semData.length) {
+        linhas.unshift(t("Há um aviso, mas não consegui ler a data. Leia-o na lista."));
+        mostrarEstado("duvida", t("Possível falta de água {0}", em), linhas);
+      } else mostrarEstado("ok", proximo ? t("Sem cortes a decorrer {0}", em) : t("Sem cortes anunciados {0}", em), linhas);
     }
     var visto = dados.ativos.verificado;
     $("verificado").hidden = false;
@@ -689,11 +717,12 @@
     pintarMapa(dados.ativos.cortes, todosProg);
 
     seccao("ativos", t("A decorrer"), cortes.map(function (c) {
-      var li = el("li"), item = el("div", "", "item"), texto = el("div"), fim = c.fim_previsto && new Date(c.fim_previsto);
-      texto.append(el("b", nomeLocal(c)), el("span", t("Detetado {0}", quando(c.visto_primeiro))));
+      var li = el("li"), item = el("div", "", "item"), texto = el("div"), fim = c.fim_previsto && new Date(c.fim_previsto), passos = cronologia(c);
+      texto.append(el("b", nomeLocal(c)));
+      if (!passos) texto.append(el("span", t("Detetado {0}", quando(c.visto_primeiro))));
       if (!fim) texto.append(el("span", t("Sem previsão de conclusão")));
       else if (fim < Date.now()) texto.append(el("span", t("Já devia ter terminado")));
-      if (mudancas(c)) texto.append(el("span", mudancas(c)));
+      if (!passos && mudancas(c)) texto.append(el("span", mudancas(c)));
       item.append(texto);
       if (fim) {
         var h = el("div", "", "hora");
@@ -701,6 +730,7 @@
         item.append(h);
       }
       li.append(item);
+      if (passos) li.append(passos);
       return li;
     }).concat(porLer.map(function (texto) {
       var li = el("li");
@@ -744,7 +774,7 @@
     desenharAvisos(v, !programados.some(function (a) { return a.periodos.length; }));
     desenharNumeros(sel);
     // Sem cortes partilha-se o site: "sem cortes" deixaria de ser verdade quando alguém lesse a mensagem.
-    partilha = n || proximo || talvez.length && linhas.length ? { titulo: $("resumo").querySelector("h2").textContent, linhas: linhas, zona: v }
+    partilha = linhas.length ? { titulo: $("resumo").querySelector("h2").textContent, linhas: linhas, zona: v }
       : { titulo: t("Veja se há cortes de água {0}", em), linhas: null, zona: v };
     $("partilhar").hidden = false;
 
@@ -826,8 +856,7 @@
     var s = el("div"), cal = dados.calendarios, chave = v;
     if (!cal) return;
     var painel = el("div", "", "painel"), botoes = el("div", "", "botoes");
-    if (v.slice(0, 2) === "f:") chave = DE_ODIVELAS.indexOf(v.slice(2)) >= 0 ? "c:Odivelas" : "c:Loures";
-    var nome = !chave ? t("Loures e Odivelas") : chave.slice(0, 2) === "c:" ? t("o concelho de {0}", chave.slice(2)) : CONCELHOS[chave] ? t("a freguesia de {0}", chave) : chave;
+    var nome = !chave ? t("Loures e Odivelas") : chave.slice(0, 2) === "c:" ? t("o concelho de {0}", chave.slice(2)) : CONCELHOS[chave] ? t("a freguesia de {0}", chave) : freguesia(chave.replace(/^f:/, ""));
     painel.append(el("p", t("Junte ao seu calendário os cortes programados para {0}. As avarias não entram, porque o calendário pode demorar até um dia a atualizar.", nome)));
     function botao(texto, url) { var a = el("a", texto, "botao"); a.href = url; botoes.append(a); }
     if (cal[chave]) {

@@ -52,6 +52,18 @@ ZONAS = {
     "Ramada": r"ramada",
 }
 DE_ODIVELAS = ["Caneças", "Famões", "Odivelas", "Olival Basto", "Pontinha", "Póvoa de Santo Adrião", "Ramada"]
+# Uniões de freguesias que se podem escolher na página, com um calendário próprio.
+UNIOES = {
+    "Camarate, Unhos e Apelação": ["Camarate", "Unhos", "Apelação"],
+    "Moscavide e Portela": ["Moscavide", "Portela"],
+    "Pontinha e Famões": ["Pontinha", "Famões"],
+    "Póvoa de Santo Adrião e Olival Basto": ["Póvoa de Santo Adrião", "Olival Basto"],
+    "Ramada e Caneças": ["Ramada", "Caneças"],
+    "Sacavém e Prior Velho": ["Sacavém", "Prior Velho"],
+    "Santa Iria de Azoia, São João da Talha e Bobadela": ["Santa Iria de Azóia", "São João da Talha", "Bobadela"],
+    "Santo Antão e São Julião do Tojal": ["Santo Antão do Tojal", "São Julião do Tojal"],
+    "Santo António dos Cavaleiros e Frielas": ["Santo António dos Cavaleiros", "Frielas"],
+}
 VIAS = (r"\b(?:rua|r|avenida|av|praceta|praca|largo|travessa|alameda|estrada|escadinhas|beco|calcada)"
         r"\b[^,;:.\n|–-]*")
 MESES = {m: i for i, m in enumerate(
@@ -290,7 +302,7 @@ def atualizar_historico(historico, cortes, agora, anterior=None, incompleta=Fals
             registo.setdefault("previsoes_em", [registo["visto_primeiro"]] + [None] * (len(registo["previsoes"]) - 1))
             registo["previsoes"].append(corte["fim_previsto"])
             registo["previsoes_em"].append(agora_iso)
-        corte["previsoes"] = list(registo["previsoes"])
+        corte["previsoes"], corte["previsoes_em"] = list(registo["previsoes"]), registo.get("previsoes_em")
         corte["visto_primeiro"] = registo["visto_primeiro"]
         registo.pop("visto_ultimo", None)  # tinha deixado de se conseguir ler, mas voltou
     for registo in abertos:
@@ -299,11 +311,62 @@ def atualizar_historico(historico, cortes, agora, anterior=None, incompleta=Fals
             registo["desapareceu"] = agora_iso
     for corte in por_casar:
         corte["visto_primeiro"] = agora_iso
-        corte["previsoes"] = [corte["fim_previsto"]]
+        corte["previsoes"], corte["previsoes_em"] = [corte["fim_previsto"]], [agora_iso]
         historico.append({"freguesia": corte["freguesia"], "zona": corte["zona"], "zonas": corte["zonas"],
                           "visto_primeiro": agora_iso, "desapareceu": None,
                           "previsoes": [corte["fim_previsto"]], "previsoes_em": [agora_iso]})
     return historico
+
+
+def juntar_historico(guardado, publicado):
+    """Recupera o que foi publicado no site mas não chegou a ficar no repositório.
+
+    O histórico só cresce: o publicado só serve se for a continuação do guardado.
+    """
+    def quem(r):
+        return r["freguesia"], r["zona"], r["visto_primeiro"]
+
+    def avanco(r):
+        return bool(r["desapareceu"]), len(r["previsoes"]), r.get("visto_ultimo") or ""
+
+    if [quem(r) for r in publicado[:len(guardado)]] != [quem(r) for r in guardado]:
+        return guardado
+    # As zonas do repositório ganham sempre, porque podem ter sido corrigidas.
+    juntos = [dict(p, zonas=g["zonas"]) if avanco(p) > avanco(g) else g for g, p in zip(guardado, publicado)]
+    return juntos + publicado[len(guardado):]
+
+
+def juntar_publicados(pasta, site=SITE):
+    """Junta aos ficheiros do repositório os que foram descarregados do site para `pasta`."""
+    def ler(caminho):
+        try:
+            dados = json.loads(caminho.read_text("utf-8"))
+            return dados if isinstance(dados, list) else []
+        except (OSError, ValueError):
+            return []
+
+    guardado = ler_json(site / "historico.json", [])
+    juntos = juntar_historico(guardado, ler(pasta / "historico.json"))
+    if juntos != guardado:
+        gravar(site / "historico.json", juntos)
+        print("::notice::Histórico recuperado do site publicado")
+    programados = ler_json(site / "programados.json", [])
+    conhecidos = {p["id"] for p in programados}
+    novos = [p for p in ler(pasta / "programados.json") if p["id"] not in conhecidos]
+    if novos:
+        gravar(site / "programados.json", sorted(programados + novos, key=lambda g: (datetime.fromisoformat(g["periodos"][0]["inicio"]), g["id"])))
+        print("::notice::Cortes programados recuperados do site publicado")
+
+
+def acompanhar_por_ler(antes, por_ler, agora):
+    """Diz há quanto tempo há avisos por interpretar e se está na altura de avisar (ao fim de 1 h, depois 1 vez por dia)."""
+    if not por_ler:
+        return {}
+    desde = antes.get("por_ler_desde") or agora.isoformat(timespec="seconds")
+    ultimo = antes.get("ultimo_alerta")
+    alertar = (agora - datetime.fromisoformat(desde) >= timedelta(hours=1)
+               and (not ultimo or agora - datetime.fromisoformat(ultimo) >= timedelta(days=1)))
+    return {"por_ler_desde": desde, "alertar": alertar, "ultimo_alerta": agora.isoformat(timespec="seconds") if alertar else ultimo}
 
 
 def descarregar(url):
@@ -367,7 +430,7 @@ def calendario(nome, avisos, lingua="pt"):
 
 
 def gravar_calendarios(pasta, avisos):
-    """Um ficheiro por localidade, um por concelho e um com tudo, em português e, na subpasta en, em inglês.
+    """Um ficheiro por localidade, união de freguesias e concelho, e um com tudo, em português e, na subpasta en, em inglês.
 
     Devolve {escolha na página: ficheiro}. O nome do ficheiro é igual nas duas línguas.
     """
@@ -377,13 +440,15 @@ def gravar_calendarios(pasta, avisos):
         escolhas["c:" + concelho] = ("concelho", concelho, zonas, "concelho-" + nome_ficheiro(concelho))
     for zona in ZONAS:
         escolhas[zona] = ("zona", zona, [zona], nome_ficheiro(zona))
+    for uniao, zonas in UNIOES.items():
+        escolhas["f:" + uniao] = ("zona", uniao, zonas, "uniao-" + nome_ficheiro(uniao))
     ativos = [a for a in avisos if not a["concluido"]]
     for lingua, destino in (("pt", pasta), ("en", pasta / "en")):
         destino.mkdir(parents=True, exist_ok=True)
         for tipo, local, zonas, ficheiro in escolhas.values():
             # Sem localidade reconhecida, o aviso vai para todos os calendários.
             meus = [a for a in ativos if not a["zonas"] or set(a["zonas"]) & set(zonas)]
-            nome = TEXTOS[lingua][tipo].format(local)
+            nome = TEXTOS[lingua][tipo].format(local.replace(" e ", " and ") if lingua == "en" else local)
             (destino / ficheiro).write_bytes(calendario(nome, meus, lingua).encode())
     return {escolha: ficheiro for escolha, (_, _, _, ficheiro) in escolhas.items()}
 
@@ -404,8 +469,10 @@ def recolher(site=SITE, obter=descarregar, agora=None):
         historico = atualizar_historico(ler_json(site / "historico.json", []), cortes, agora,
                                         dados["ativos"]["verificado"], incompleta=bool(por_ler))
         gravar(site / "historico.json", historico)
-        dados["ativos"] = {"verificado": agora_iso, "erro": None, "cortes": cortes, "por_ler": por_ler}
+        dados["ativos"] = {"verificado": agora_iso, "erro": None, "cortes": cortes, "por_ler": por_ler,
+                           **acompanhar_por_ler(dados["ativos"], por_ler, agora)}
     except Exception as erro:  # rede, formato: a página avisa que não há confirmação
+        dados["ativos"]["alertar"] = False
         dados["ativos"]["erro"] = f"{type(erro).__name__}: {erro}"
     try:
         publicados = json.loads(obter(URL_AVISOS))
@@ -441,7 +508,13 @@ if __name__ == "__main__":
         paradas = fontes_paradas(atuais, datetime.now(LISBOA))
         for f in paradas:
             print(f"::error::Há mais de uma hora sem conseguir ler: {f}. {atuais.get(f, {}).get('erro') or ''}")
-        sys.exit(1 if paradas else 0)
+        alertar = atuais.get("ativos", {}).get("alertar")
+        if alertar:
+            print(f"::error::Há avisos por interpretar há mais de uma hora: {atuais['ativos']['por_ler']}")
+        sys.exit(1 if paradas or alertar else 0)
+    if sys.argv[1:2] == ["--juntar"]:  # usado no início da tarefa do GitHub
+        juntar_publicados(Path(sys.argv[2]))
+        sys.exit(0)
     d = recolher()
     print(f"{len(d['ativos']['cortes'])} cortes ativos, {len(d['programados']['avisos'])} programados, "
           f"{len(d['lixo'])} sobre lixo, {len(d['ativos']['por_ler'])} por interpretar")

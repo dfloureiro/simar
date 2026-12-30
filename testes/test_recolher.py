@@ -181,8 +181,9 @@ class Calendario(unittest.TestCase):
         with tempfile.TemporaryDirectory() as pasta:
             nomes = r.gravar_calendarios(Path(pasta), avisos)
             ler = lambda escolha: (Path(pasta) / nomes[escolha]).read_bytes()
-            self.assertEqual(len(set(nomes.values())), len(r.ZONAS) + 3)
-            for escolha, quantos in {"": 1, "c:Loures": 1, "Unhos": 1, "c:Odivelas": 0, "Loures": 0}.items():
+            self.assertEqual(len(set(nomes.values())), len(r.ZONAS) + len(r.UNIOES) + 3)
+            for escolha, quantos in {"": 1, "c:Loures": 1, "Unhos": 1, "f:Camarate, Unhos e Apelação": 1,
+                                    "c:Odivelas": 0, "Loures": 0, "f:Moscavide e Portela": 0}.items():
                 self.assertEqual(ler(escolha).count(b"BEGIN:VEVENT"), quantos, escolha)
             self.assertIn(b"DTSTART:20270104T090000Z", ler("Unhos"))
             self.assertTrue(all(len(linha) <= 75 for linha in ler("Unhos").split(b"\r\n")))
@@ -287,6 +288,45 @@ class Recolha(unittest.TestCase):
     def test_programados_separados_das_avarias(self):
         self.recolher_avisos(aviso(self.TITULO + "UNHOS", "Entre as 9h e as 12h de dia 4 de janeiro"))
         self.assertEqual(self.historico(), [])
+
+    def test_historico_que_so_ficou_no_site(self):
+        self.correr(pagina(corte("A", "29-12-2026 às 13h")), 0)
+        guardado = self.historico()  # é isto que está no git
+        # Esta recolha é publicada, mas o envio para o git falha: A muda de previsão e B começa e acaba.
+        self.correr(pagina(corte("A", "29-12-2026 às 15h") + corte("B", "29-12-2026 às 13h")), 15)
+        self.correr(pagina(corte("A", "29-12-2026 às 15h")), 30)
+        publicado = self.historico()
+        guardado[0]["zonas"] = ["Unhos"]  # correção feita à mão no repositório
+        juntos = r.juntar_historico(guardado, publicado)
+        self.assertEqual([(x["zona"], len(x["previsoes"]), bool(x["desapareceu"])) for x in juntos], [("A", 2, False), ("B", 1, True)])
+        self.assertEqual(juntos[0]["zonas"], ["Unhos"])
+        # Uma cópia antiga ou diferente não estraga o que está guardado.
+        self.assertEqual(r.juntar_historico(publicado, guardado), publicado)
+        self.assertEqual(r.juntar_historico(publicado, []), publicado)
+        self.assertEqual(r.juntar_historico(publicado, [dict(publicado[0], zona="Z")]), publicado)
+
+    def test_juntar_ficheiros_publicados(self):
+        a = dict(aviso(self.TITULO + "UNHOS", "Entre as 9h e as 12h de dia 9 de janeiro"), id=1)
+        self.recolher_avisos(a)
+        um = self.programados()
+        with tempfile.TemporaryDirectory() as pasta:
+            pasta = Path(pasta)
+            r.juntar_publicados(pasta, self.site)  # sem ficheiros
+            (pasta / "historico.json").write_text("<html>404</html>")
+            (pasta / "programados.json").write_text(json.dumps([dict(um[0], titulo="antigo"), dict(um[0], id=2)]))
+            r.juntar_publicados(pasta, self.site)
+        self.assertEqual([(p["id"], p["titulo"]) for p in self.programados()], [(1, um[0]["titulo"]), (2, um[0]["titulo"])])
+        self.assertEqual(self.historico(), [])
+
+    def test_alerta_de_avisos_por_interpretar(self):
+        def alerta(dia, hora, texto="Formato novo"):
+            d = r.recolher(self.site, lambda url: pagina(texto) if url == r.URL_ATIVOS else "[]", datetime(2026, 12, dia, hora, 0, tzinfo=r.LISBOA))
+            return bool(d["ativos"].get("alertar"))
+        self.assertEqual([alerta(1, 8), alerta(1, 9), alerta(1, 10), alerta(1, 20), alerta(2, 9), alerta(2, 10)],
+                         [False, True, False, False, True, False])
+        self.assertFalse(alerta(2, 11, ""))      # resolvido
+        self.assertFalse(alerta(2, 12))          # volta a contar do zero
+        self.assertTrue(alerta(2, 13))
 
     def test_mudancas_de_previsao(self):
         for hora, minuto in ((13, 0), (13, 15), (15, 30), (16, 45)):

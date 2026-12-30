@@ -55,6 +55,11 @@ CENARIOS = {
     "avaria_atrasada": ("", dados([avaria("Unhos", -1)]), [], [], ""),
     "avaria_adiada": ("", dados([avaria("Unhos", 3, previsoes=["2026-01-05T13:00:00+00:00", None, "2026-01-05T16:00:00+00:00"],
                                         visto_primeiro="2026-01-05T10:00:00+00:00")]), [], [], ""),
+    "avaria_com_cronologia": ("", dados([avaria("Unhos", 3, visto_primeiro="2026-01-05T12:00:00+00:00",
+        previsoes=["2026-01-05T13:00:00+00:00", "2026-01-05T15:00:00+00:00", None, "2026-01-06T09:00:00+00:00"],
+        previsoes_em=["2026-01-05T12:00:00+00:00", "2026-01-05T12:45:00+00:00", "2026-01-05T14:30:00+00:00", "2026-01-05T14:45:00+00:00"])]), [], [], ""),
+    "aviso_sem_data": ("", dados(avisos=[aviso(1, ["Unhos"], 1, 2, periodos=[])]), [], [], ""),
+    "uniao": ("zona=f:Moscavide e Portela", dados(calendarios={"f:Moscavide e Portela": "uniao-x.ics"}), [], [], ""),
     "sem_localidade": ("zona=Bucelas", dados([dict(avaria("Zona Nova"), zonas=[])]), [], [], ""),
     "desatualizado": ("", dados(idade=3), [], [], ""),
     "desatualizado_com_corte": ("", dados([avaria("Unhos")], idade=3), [], [], ""),
@@ -99,6 +104,7 @@ const esperar = ms => new Promise(r => setTimeout(r, ms));
         mapa: Object.fromEntries([...document.querySelectorAll('#mapa [data-f]')].map(c => [c.dataset.f, c.getAttribute('class') || ''])),
         abertos: [...document.querySelectorAll('details[open]')].map(d => d.dataset.aviso),
         anteriores: [...document.querySelectorAll('#historico li')].map(l => l.innerText.replace(/\\s+/g, ' ').trim()),
+        calendarios: [...document.querySelectorAll('#avisos a')].map(a => decodeURIComponent(a.href)),
         largura: document.documentElement.scrollWidth };
       for (const id of ['resumo', 'ativos', 'programados', 'historico', 'ruaResultado', 'avisos']) r[nome][id] = texto(id);
     } catch (e) { r[nome] = { erro: String(e) }; }
@@ -166,14 +172,14 @@ class Estados(unittest.TestCase):
         self.confirmar("sem_localidade", "duvida", "sem localidade identificada")
 
     def test_nunca_diz_que_nao_ha_cortes_sem_saber(self):
-        for nome in ("desatualizado", "por_interpretar", "sem_dados"):
+        for nome in ("desatualizado", "por_interpretar", "sem_dados", "aviso_sem_data"):
             self.assertNotIn("Sem cortes", self.confirmar(nome, "duvida")["resumo"], nome)
         self.confirmar("desatualizado_com_corte", "corte", "pode estar desatualizada")
         self.assertIn("Texto <b>estranho</b>", self.ver("por_interpretar")["ativos"])
 
     def test_programados_e_possiveis(self):
         self.confirmar("programado_a_decorrer", "corte", "Corte de água")
-        v = self.confirmar("programado_futuro", "ok", "Próximo corte programado")
+        v = self.confirmar("programado_futuro", "ok", "Sem cortes a decorrer", "Próximo corte programado")
         self.assertEqual(v["mapa"]["Camarate, Unhos e Apelação"], "programado")
         v = self.confirmar("possivel_falta", "duvida", "Possível falta de água")
         self.assertEqual(v["mapa"]["Camarate, Unhos e Apelação"], "programado")
@@ -181,6 +187,17 @@ class Estados(unittest.TestCase):
     def test_previsao_alterada(self):
         self.assertIn("Previsão alterada: 13:00 → sem hora → 16:00", self.ver("avaria_adiada")["ativos"])
         self.assertNotIn("Previsão alterada", self.ver("avaria")["ativos"])
+
+    def test_cronologia(self):
+        v = self.ver("avaria_com_cronologia")["ativos"]
+        self.assertIn("12:00 Detetado. Fim previsto: 13:00 12:45 Novo fim previsto: 15:00 14:30 Deixou de ter hora prevista "
+                      "14:45 Novo fim previsto: 06/01 09:00", v)
+        self.assertNotIn("Previsão alterada", v)
+
+    def test_calendario_da_uniao(self):
+        v = self.ver("uniao")
+        self.assertIn("para Moscavide e Portela", v["avisos"])
+        self.assertTrue(all("uniao-x.ics" in c for c in v["calendarios"]) and v["calendarios"], v["calendarios"])
 
     def test_sem_historicos_o_resto_funciona(self):
         self.assertEqual(self.confirmar("sem_historicos", "corte")["historico"], "")

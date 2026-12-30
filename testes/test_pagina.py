@@ -63,6 +63,7 @@ class Localidades(unittest.TestCase):
         zonas = [z for lista in freguesias.values() for z in lista]
         self.assertEqual(sorted(zonas), sorted(recolher.ZONAS))
         self.assertEqual(sorted(z for f in de_odivelas for z in freguesias[f]), sorted(recolher.DE_ODIVELAS))
+        self.assertEqual({f: z for f, z in freguesias.items() if len(z) > 1}, recolher.UNIOES)
         self.assertEqual(sorted(re.findall(r'<path data-f="([^"]+)"', PAGINA)), sorted(freguesias))
 
 
