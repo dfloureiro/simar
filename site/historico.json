@@ -58,5 +58,20 @@
    "2026-12-30T16:00:22+00:00",
    "2026-12-30T20:00:33+00:00"
   ]
+ },
+ {
+  "freguesia": "Stº António dos Cavaleiros",
+  "zona": "Santo António dos Cavaleiros",
+  "zonas": [
+   "Santo António dos Cavaleiros"
+  ],
+  "visto_primeiro": "2026-12-30T20:15:35+00:00",
+  "desapareceu": null,
+  "previsoes": [
+   "2026-12-31T00:00:00+00:00"
+  ],
+  "previsoes_em": [
+   "2026-12-30T20:15:35+00:00"
+  ]
  }
 ]
