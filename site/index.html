@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="canonical" href="https://dfloureiro.github.io/simar/">
-<meta name="description" content="Falta de água em Loures ou Odivelas? Veja os cortes a decorrer e programados na sua zona e as falhas na recolha de lixo. Página não oficial.">
+<meta name="description" content="Falta de água em Loures ou Odivelas? Veja as avarias e os cortes programados na sua zona e as falhas na recolha de lixo. Página não oficial.">
 <meta name="theme-color" content="#1d3f9e">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_PT">
 <meta property="og:url" content="https://dfloureiro.github.io/simar/">
-<meta property="og:title" content="Cortes de água hoje em Loures e Odivelas (avisos dos SIMAR)">
-<meta property="og:description" content="Veja se há cortes de água na sua zona, os programados e as falhas na recolha de lixo. Página não oficial.">
+<meta property="og:title" content="Há falta de água na sua zona? Loures e Odivelas">
+<meta property="og:description" content="Avarias, cortes programados e recolha de lixo, a partir dos avisos dos SIMAR.">
 <meta property="og:image" content="https://dfloureiro.github.io/simar/partilha.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="SIMAR. Cortes de água em Loures e Odivelas. Página não oficial.">
+<meta property="og:image:alt" content="SIMAR. Falta de água em Loures e Odivelas.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="apple-mobile-web-app-title" content="SIMAR">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icone-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<title>Cortes de água hoje em Loures e Odivelas (avisos dos SIMAR)</title>
+<title>Falta de água hoje em Loures e Odivelas (avisos dos SIMAR)</title>
 <style>
   :root {
     --fundo: #eef3fb; --carta: #fff; --tinta: #0f1e47; --suave: #51608a; --linha: #d3ddf0;
@@ -175,7 +175,7 @@
     <img src="icone.svg" alt="">
     <div>
       <p class="nome">SIMAR</p>
-      <h1>Cortes de água em Loures e Odivelas</h1>
+      <h1>Falta de água em Loures e Odivelas</h1>
     </div>
     <div class="lingua" id="lingua" role="group" aria-label="Língua / Language">
       <button type="button" data-lingua="pt" lang="pt" aria-label="Português" title="Português">PT</button>
@@ -299,7 +299,7 @@
   // ---- Línguas ----
   // A chave é o texto em português. Os testes confirmam que nenhum texto fica sem tradução.
   var EN = {
-    "Cortes de água em Loures e Odivelas": "Water outages in Loures and Odivelas",
+    "Falta de água em Loures e Odivelas": "Water outages in Loures and Odivelas",
     "o aviso tem vários horários, veja nele o desta rua": "the notice has several times, check it for this street",
     "Essa rua só aparece nos avisos de {0}.": "That street only appears in notices for {0}.",
     "Não há nenhuma rua só com esse nome nos avisos. Se for mais comprido, continue a escrever.": "No street in the notices has exactly that name. If it is longer, keep typing.",
@@ -367,7 +367,7 @@
     ". Para falta de água, contacte os SIMAR.": ". If you have no water, contact SIMAR.",
     "Limites das freguesias: © colaboradores do": "Parish boundaries: ©",
     "♥ Apoiar no Liberapay": "♥ Support on Liberapay",
-    "Cortes de água hoje em Loures e Odivelas (avisos dos SIMAR)": "Water outages today in Loures and Odivelas (SIMAR notices)",
+    "Falta de água hoje em Loures e Odivelas (avisos dos SIMAR)": "Water outages today in Loures and Odivelas (SIMAR notices)",
     "hoje": "today",
     "ontem": "yesterday",
     "amanhã": "tomorrow",
@@ -496,7 +496,7 @@
   })();
   function traduzirFixos() {
     document.documentElement.lang = LINGUA;
-    document.title = t("Cortes de água hoje em Loures e Odivelas (avisos dos SIMAR)");
+    document.title = t("Falta de água hoje em Loures e Odivelas (avisos dos SIMAR)");
     fixos.forEach(function (f) {
       if (f.atributo) f.no.setAttribute(f.atributo, t(f.texto));
       else f.no.nodeValue = f.antes.replace(f.texto, function () { return t(f.texto); });
