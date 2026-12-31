@@ -626,6 +626,19 @@
   function juntar(nomes) {
     return nomes.length < 2 ? nomes.join("") : t("{0} e {1}", nomes.slice(0, -1).join(", "), nomes[nomes.length - 1]);
   }
+  // Onde é que falta a água, dentro do que se escolheu: um corte em Camarate não é "em Loures e Odivelas".
+  // Com mais de três localidades, ou alguma por identificar, fica o nome do que se escolheu.
+  function ondeFalta(avisos, sel, v) {
+    var zonas = [];
+    avisos.forEach(function (a) { a.zonas.forEach(function (z) { if (zonas.indexOf(z) < 0 && (!sel || sel.indexOf(z) >= 0)) zonas.push(z); }); });
+    if (sel && sel.length === 1 || !zonas.length || zonas.length > 3 || avisos.some(function (a) { return !a.zonas.length; })) return onde(v);
+    var partes = zonas.map(onde), antes = partes[0].split(" ")[0] + " ";
+    // "em Camarate, Unhos e Sacavém", mas "em Camarate e na Pontinha"
+    if (partes.every(function (x) { return x.indexOf(antes) === 0; }) && !zonas.some(function (z) { return CONCELHOS[z]; })) {
+      partes = partes.map(function (x, i) { return i ? x.slice(antes.length) : x; });
+    }
+    return juntar(partes);
+  }
   // Um aviso pode abranger várias localidades. Com uma escolhida, essa é o título e as outras vêm à parte.
   function locaisDe(a, sel) {
     if (!a.zonas.length) return { nome: t("Localidade por identificar"), outras: null };
@@ -750,20 +763,20 @@
       if (velho) linhas.push(t("Atenção: esta informação pode estar desatualizada."));
       var semLocal = sel && todos.every(function (c) { return !c.zonas.length; });
       if (semLocal) mostrarEstado("duvida", t("Há um corte sem localidade identificada"), [t("Veja o aviso para saber se o afeta.")].concat(linhas));
-      else mostrarEstado("corte", n === 1 ? t("Corte de água {0}", em) : t("{0} cortes de água {1}", n, em), linhas);
+      else mostrarEstado("corte", n === 1 ? t("Corte de água {0}", ondeFalta(todos, sel, v)) : t("{0} cortes de água {1}", n, ondeFalta(todos, sel, v)), linhas);
     } else if (velho) {
       mostrarEstado("duvida", t("Sem confirmação recente"), [t("Não consigo ler os avisos há mais de uma hora. Confirme com os SIMAR pelo {0}.", TELEFONE)].concat(linhas));
     } else if (porLer.length) {
       mostrarEstado("duvida", t("Há um aviso que não consegui interpretar"), [t("Leia o texto original na lista.")].concat(linhas));
     } else if (porVoltar.length) {
       linhas.push(t("Já passou a hora anunciada."), t("Os SIMAR ainda não confirmaram que a água voltou."));
-      mostrarEstado("duvida", t("Intervenção prolongada {0}", em), linhas);
+      mostrarEstado("duvida", t("Intervenção prolongada {0}", ondeFalta(porVoltar, sel, v)), linhas);
     } else if (talvez.length) {
       var ate = talvez.map(fimAtual);
       linhas.push(ate.every(Boolean) ? t("Os SIMAR avisam que o abastecimento pode falhar até {0}.", quando(ate.sort(function (a, b) { return new Date(a) - new Date(b); }).pop()))
         : t("Os SIMAR avisam que o abastecimento pode falhar."));
       ressalvas(talvez);
-      mostrarEstado("duvida", t("Possível falta de água {0}", em), linhas);
+      mostrarEstado("duvida", t("Possível falta de água {0}", ondeFalta(talvez, sel, v)), linhas);
     } else {
       proximo = programados.filter(proximoPeriodo)[0];
       if (proximo) {
@@ -774,8 +787,8 @@
       // Sem saber a data de um aviso, não se pode dizer que não há cortes.
       if (semData.length) {
         linhas.unshift(t("Há um aviso, mas não consegui ler a data. Leia-o na lista."));
-        mostrarEstado("duvida", t("Possível falta de água {0}", em), linhas);
-      } else if (consumo) mostrarEstado("duvida", antiga ? t("Restrição ao consumo da água por confirmar {0}", em) : t("Atenção ao consumo da água {0}", em), linhas);
+        mostrarEstado("duvida", t("Possível falta de água {0}", ondeFalta(semData, sel, v)), linhas);
+      } else if (consumo) mostrarEstado("duvida", antiga ? t("Restrição ao consumo da água por confirmar {0}", ondeFalta(restritos, sel, v)) : t("Atenção ao consumo da água {0}", ondeFalta(restritos, sel, v)), linhas);
       else mostrarEstado("ok", proximo ? t("Sem cortes a decorrer {0}", em) : t("Sem cortes anunciados {0}", em), linhas);
     }
     var visto = dados.ativos.verificado;

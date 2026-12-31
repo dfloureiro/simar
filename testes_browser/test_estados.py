@@ -53,6 +53,14 @@ ESCREVER_RUA = "const p = $('procurar'); p.value = '%s'; p.dispatchEvent(new Eve
 CENARIOS = {
     "sem_cortes": ("", dados(), [], [], ""),
     "avaria": ("zona=Unhos", dados([avaria("Unhos")]), [], [], ""),
+    "onde_uma": ("", dados([avaria("Camarate")]), [], [], ""),
+    "onde_tres": ("", dados([avaria("Camarate"), avaria("Unhos")], [aviso(1, ["Sacavém"], -1, 2)]), [], [], ""),
+    "onde_mistura": ("", dados([avaria("Camarate"), avaria("Pontinha")]), [], [], ""),
+    "onde_quatro": ("", dados([avaria(z) for z in ("Camarate", "Unhos", "Sacavém", "Bucelas")]), [], [], ""),
+    "onde_loures": ("", dados([avaria("Loures")]), [], [], ""),
+    "onde_concelho": ("zona=c:Loures", dados(avisos=[aviso(1, ["Unhos", "Pontinha"], -1, 2)]), [], [], ""),
+    "onde_sem_local": ("", dados([avaria("Camarate"), avaria("Unhos", zonas=[])]), [], [], ""),
+    "onde_ingles": ("lang=en", dados([avaria("Camarate"), avaria("Unhos")]), [], [], ""),
     "avaria_noutra_zona": ("zona=Bucelas", dados([avaria("Unhos")]), [], [], ""),
     "avaria_atrasada": ("", dados([avaria("Unhos", -1)]), [], [], ""),
     "avaria_adiada": ("", dados([avaria("Unhos", 3, previsoes=["2026-01-05T13:00:00+00:00", None, "2026-01-05T16:00:00+00:00"],
@@ -257,6 +265,14 @@ class Estados(unittest.TestCase):
         v = self.ver("rua_sem_horario")["ruaResultado"]
         self.assertIn("vários horários", v)
         self.assertNotIn("08:00", v)
+
+    def test_topo_diz_onde_falta_a_agua(self):
+        for nome, titulo in (("onde_uma", "Corte de água em Camarate"), ("onde_tres", "3 cortes de água em Camarate, Unhos e Sacavém"),
+                             ("onde_mistura", "2 cortes de água em Camarate e na Pontinha"), ("onde_quatro", "4 cortes de água em Loures e Odivelas"),
+                             ("onde_loures", "Corte de água na freguesia de Loures"), ("onde_concelho", "Corte de água em Unhos"),
+                             ("onde_sem_local", "2 cortes de água em Loures e Odivelas"), ("onde_ingles", "2 water outages in Camarate and Unhos")):
+            v = self.confirmar(nome, "corte")
+            self.assertTrue(v["resumo"].startswith(titulo + ("\n" if "\n" in v["resumo"] else "")), (nome, v["resumo"]))
 
     def test_prolongado(self):
         v = self.confirmar("prolongado", "duvida", "Intervenção prolongada", "ainda não confirmaram que a água voltou")
